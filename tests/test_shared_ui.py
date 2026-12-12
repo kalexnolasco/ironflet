@@ -15,7 +15,9 @@ import flet as ft
 import pytest
 
 import views.shared_ui as shared_ui
-from theme import DARK, LIGHT, set_palette
+from theme import PAPEL as LIGHT
+from theme import TINTA as DARK
+from theme import set_palette
 from views.shared_ui import (
     DIALOG_CHROME_H,
     DIALOG_MARGIN,

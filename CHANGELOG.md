@@ -4,7 +4,53 @@ Todos los cambios notables de IronFlet.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/) y el proyecto
 usa [SemVer](https://semver.org/).
 
-## [Sin publicar]
+## [1.0.0] — 2026-12-12
+
+**IronFlet nuevo entero: solo entrenar, con tu estilo, y sin perder ni una serie.**
+
+Rehecha desde la pantalla de entreno hacia fuera. Lo que la gente que la usa
+contaba —«el historial no se guarda bien», «a veces no puedo pasar al siguiente
+ejercicio», «se bloquea»— se reprodujo en el emulador (40 kg × 12 escritos,
+Siguiente, y el registro decía «0»), y la causa era el diseño, no un bug suelto.
+
+### Arreglado
+
+- **Cada serie se guarda al marcarla.** Tocar ✓ escribe el ejercicio en el
+  historial al momento (`sesion.py`). Ya no hay un botón Guardar por ejercicio
+  que olvidar, ni series «sin confirmar» que se pierden al pasar al siguiente,
+  ni el «ya guardado, no se puede registrar dos veces» que impedía añadir una
+  serie más.
+- **Siguiente siempre funciona.** Pasar de ejercicio no depende de nada: se puede
+  ir adelante, atrás o saltar a cualquiera desde la lista, en el orden que se quiera.
+- **Sin bloqueos.** La pantalla de entreno se pinta entera solo al cambiar de
+  ejercicio; marcar una serie, escribir un peso o contar el descanso tocan su
+  propio control. La vieja reconstruía 6.300 líneas de vista en cada toque.
+- Si Android cierra la app a mitad de entreno, al abrirla vuelves a la misma
+  pantalla con lo que estabas escribiendo.
+- Ya no pide permiso de notificaciones al instalar.
+
+### Cambiado
+
+- **Diseño nuevo, el de los vídeos de @alex.nolasc**: hoja `#f3f4f1` y tinta,
+  marcos de tinta sin sombras, verde `#0b7a3e` para lo hecho y lo que avanza,
+  amarillo señal `#f7c948` para lo que toca ahora; Bricolage Grotesque para los
+  títulos y Martian Mono para kilos, series y tiempos. Modo claro y oscuro.
+- **Logo nuevo**: «IF» sobre el verde de la marca, con la barra amarilla.
+- **Cuatro pestañas**: Hoy (qué toca y un botón para empezar), Plan (la rutina
+  fase a fase), Historial (por días y por ejercicio, con récords y gráfica) y
+  Ajustes. Entreno se abre a pantalla completa.
+- Hoy elige solo el día que toca: el siguiente al último que entrenaste.
+
+### Quitado
+
+- Todo lo que no es entrenar: el coach con IA, el peso corporal y las medidas,
+  las fotos de progreso, el calendario de Google, los recordatorios, el widget,
+  el cuerpo 3D, las guías de nutrición y los números de calorías y proteína.
+  Las tablas siguen en la base y en las copias de seguridad: no se borra nada
+  de nadie.
+- Pillow y flet-webview salen de la APK.
+
+### De la versión anterior sin publicar
 
 **Los ejercicios se mueven, se explican en español y enlazan a su vídeo.**
 

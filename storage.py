@@ -1651,6 +1651,24 @@ class Storage:
             s.commit()
         return len(existing)
 
+    def delete_workout_on(self, on_date: date | str, exercise: str) -> int:
+        """Borra las filas de `exercise` en ese día. Devuelve cuántas.
+
+        Lo usa la sesión de entreno al desmarcar la última serie de un
+        ejercicio: el historial tiene que decir lo mismo que la pantalla.
+        """
+        dia = _fecha(on_date)
+        with self._Session() as s:
+            filas = list(
+                s.scalars(
+                    select(Entreno).where(Entreno.fecha == dia, Entreno.ejercicio == exercise)
+                )
+            )
+            for fila in filas:
+                s.delete(fila)
+            s.commit()
+        return len(filas)
+
     # ── reads ─────────────────────────────────────────────────
     @staticmethod
     def _to_entries(filas) -> list[WorkoutEntry]:

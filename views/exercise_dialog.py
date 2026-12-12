@@ -163,8 +163,23 @@ def build_exercise_detail(page, key: str) -> ft.AlertDialog | None:
         run_spacing=6,
     )
 
-    instructions_header = "Paso a paso"
-    instructions_list = det.get("instructions") or []
+    # El paso a paso del Free Exercise DB está en inglés. Con «La clave» en
+    # español (todos los ejercicios de las rutinas) sobra; sin ella, es lo
+    # único que hay y se avisa del idioma.
+    instructions_list = [] if tecnica else (det.get("instructions") or [])
+    pasos: list[ft.Control] = []
+    if instructions_list:
+        pasos = [
+            ft.Container(height=12),
+            ft.Text("Paso a paso (en inglés)", size=12, color=C.accent, weight=ft.FontWeight.W_800),
+            ft.Container(height=6),
+            # Sin ancho fijo: es el texto más largo de la app y uno fijo lo cortaba.
+            ft.Text(
+                "\n\n".join(f"{i + 1}.  {s}" for i, s in enumerate(instructions_list)),
+                size=11,
+                color=C.text,
+            ),
+        ]
 
     body = ft.Column(
         [
@@ -196,16 +211,7 @@ def build_exercise_detail(page, key: str) -> ft.AlertDialog | None:
                 ],
             ),
             *_bloque_tecnica(tecnica),
-            ft.Container(height=12),
-            ft.Text(instructions_header, size=12, color=C.accent, weight=ft.FontWeight.W_800),
-            ft.Container(height=6),
-            # No width: the steps are the longest text in the app and a pinned
-            # one is what cut them off. The Column bounds them.
-            ft.Text(
-                "\n\n".join(f"{i + 1}.  {s}" for i, s in enumerate(instructions_list)),
-                size=11,
-                color=C.text,
-            ),
+            *pasos,
             ft.Container(height=6),
         ],
         scroll=ft.ScrollMode.AUTO,

@@ -21,7 +21,7 @@ from exercise_details import EXERCISE_DETAILS
 from exercise_images import EXERCISE_IMAGE
 from exercises import exercise_key
 from tecnica import TECNICA, tecnica_de
-from theme import LIGHT, set_palette
+from theme import PAPEL, set_palette
 from videos_tiktok import TIKTOK_URL, VIDEOS, video_de
 from views.exercise_dialog import build_exercise_detail
 
@@ -31,9 +31,9 @@ CLIPS = sorted(movimiento.DIR.glob("*.webp"))
 
 @pytest.fixture(autouse=True)
 def light_palette():
-    set_palette(LIGHT)
+    set_palette(PAPEL)
     yield
-    set_palette(LIGHT)
+    set_palette(PAPEL)
 
 
 def textos(node, seen=None):
@@ -141,6 +141,8 @@ def test_la_ficha_ensena_el_clip_la_clave_y_el_nombre_en_espanol():
     assert "EN MOVIMIENTO" in vistos
     assert "La clave" in vistos
     assert all(c in vistos for c in TECNICA["Smith_Machine_Bench_Press"][1])
+    # Con «La clave» en español no se enseña el paso a paso en inglés.
+    assert not any(str(t).startswith("Paso a paso") for t in vistos)
 
 
 def test_la_ficha_sin_clip_ni_tecnica_sigue_abriendo(monkeypatch):
@@ -170,20 +172,3 @@ def test_video_de_y_perfil():
     assert video_de("cambiatufisico", 1, 1)
     assert video_de("cambiatufisico", 7, 6) is None
     assert TIKTOK_URL.startswith("https://www.tiktok.com/@")
-
-
-def test_el_dia_del_plan_enlaza_su_video_y_se_lee_en_espanol():
-    from views.plan import PlanView
-
-    vista = PlanView.__new__(PlanView)
-    vista.page = MagicMock()
-    rutina = next(r for r in ROUTINES if r.id == "cambiatufisico")
-    dia = rutina.days_for_phase(1)[0]
-    vista._expanded_days = {dia.name}
-    url = video_de("cambiatufisico", 1, 1)
-    vistos = list(textos(vista._day_tile(dia, url)))
-    assert nombres_es.dia(dia.name) in vistos and dia.name not in vistos
-    assert "Mira el día en TikTok" in vistos
-    assert nombres_es.ejercicio("Smith Bench Press") in vistos
-    sin = list(textos(vista._day_tile(dia, None)))
-    assert "Mira el día en TikTok" not in sin

@@ -183,6 +183,9 @@ EPHEMERAL_PREF_KEYS: tuple[str, ...] = (
     DRAFT_PREF_KEY,
     "workout_log_date",
     "workout_notes",
+    # La sesión de 1.0 (`sesion.SESION_PREF`), escrito a mano por lo mismo que
+    # los de arriba: este módulo no importa nada pesado.
+    "sesion_v2",
 )
 
 #: Payload format. Bump on any shape change; unknown versions are discarded.

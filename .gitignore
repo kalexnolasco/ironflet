@@ -26,6 +26,8 @@ assets/exercises/
 # Playwright test artefacts
 .playwright-cli/
 *.png
+!assets/icon.png
+!assets/splash.png
 
 # IDE
 .idea/

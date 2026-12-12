@@ -1,167 +1,115 @@
-"""Design tokens and shared widget factories.
+"""El estilo de IronFlet: hoja y tinta, verde primero, amarillo señal.
 
-Colours used to be loose module constants, which is how 51 hardcoded hex values
-ended up scattered across the views and how the old dark palette shipped text at
-1.94:1 contrast — invisible in practice. Everything now goes through `C`, a
-proxy over the active palette, so swapping themes is one call and no view holds
-a colour of its own.
+Es el mismo lenguaje que los vídeos de @alex.nolasc (`tiktok/estilo/ESTILO.md`),
+llevado a la app:
 
-Every foreground/background pair in LIGHT meets WCAG AA (4.5:1 for body text,
-3:1 for large text and UI edges); the worst pair is 4.59:1. `tests/test_theme.py`
-recomputes the ratios so a "nicer" shade cannot silently drop below the line.
+- **Hoja y tinta.** Fondo de papel `#f3f4f1`, tinta `#0b0f0c`, marcos de tinta
+  con esquinas de 10 px. Sin sombras ni degradados.
+- **Verde primero** (`#0b7a3e`): la marca, lo que está hecho, el botón que avanza.
+- **Amarillo señal** (`#f7c948`): lo que toca *ahora* — la serie en curso, el
+  día de hoy, el descanso.
+- **Letra**: Bricolage Grotesque para títulos y texto, Martian Mono para lo que
+  se mide (kilos, repeticiones, series, tiempos).
+
+Ninguna vista escribe un color: todo pasa por `C`, que lee la paleta activa en
+el momento de pintar, así que cambiar de tema es una llamada. `tests/test_theme.py`
+recalcula el contraste WCAG de cada pareja texto/fondo de las dos paletas.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 import flet as ft
 
 
 @dataclass(frozen=True)
 class Palette:
-    """One theme. Field names describe the role, never the colour."""
+    """Un tema. Los nombres dicen el papel, nunca el color."""
 
     name: str
-    bg_page: str  # window background
-    bg_surface: str  # cards, dialogs, anything raised off the page
-    bg_sunken: str  # text inputs and wells, pressed *into* the surface
+    bg_page: str  # la hoja
+    bg_surface: str  # tarjetas y diálogos
+    bg_sunken: str  # campos de texto y huecos
     bg_nav: str
-    border: str  # decorative separators
-    border_strong: str  # focus rings and interactive outlines (needs 3:1)
+    border: str  # separadores finos
+    border_strong: str  # marcos de tinta
     text: str
     text_secondary: str
     text_muted: str
-    accent: str
-    accent_2: str
-    accent_soft: str  # tinted background behind an active chip
-    on_accent: str  # text sitting on top of accent
-    success: str
-    warning: str
+    accent: str  # verde marca
+    accent_soft: str  # fondo verde suave (hecho)
+    on_accent: str
+    signal: str  # amarillo: lo que toca ahora
+    on_signal: str
     danger: str
-    chart_bar: str
-    shadow: str
-    phase: tuple[str, ...] = field(default_factory=tuple)
+    on_danger: str
+    #: Un color por fase (1-7), para quien todavía los pida (`exercises.phase_color`).
+    phase: tuple[str, ...] = ()
 
 
-# Light is the default: this app is used in daylight, in a gym, on a phone.
-LIGHT = Palette(
-    name="light",
-    bg_page="#F4F6F8",
+PAPEL = Palette(
+    name="papel",
+    bg_page="#F3F4F1",
     bg_surface="#FFFFFF",
-    bg_sunken="#EDF0F4",
-    bg_nav="#FFFFFF",
-    border="#E2E7EC",
-    border_strong="#7A8492",
-    text="#14181D",
-    text_secondary="#454E5B",
-    text_muted="#5C6673",
-    accent="#C2410C",
-    accent_2="#BE123C",
-    accent_soft="#FFF0E6",
+    bg_sunken="#E8EAE5",
+    bg_nav="#F3F4F1",
+    border="#D3D7D0",
+    border_strong="#0B0F0C",
+    text="#0B0F0C",
+    text_secondary="#363C37",
+    text_muted="#585F59",
+    accent="#0B7A3E",
+    accent_soft="#DDEFE3",
     on_accent="#FFFFFF",
-    success="#15803D",
-    warning="#A16207",
-    danger="#B91C1C",
-    chart_bar="#E85D1A",
-    shadow="#0F172A",
-    # Seven hues spread around the wheel so phases stay distinguishable, all
-    # darkened enough to carry white text on a white card.
-    phase=("#0F766E", "#C2410C", "#6D28D9", "#A16207", "#BE185D", "#B91C1C", "#0E7490"),
+    signal="#F7C948",
+    on_signal="#0B0F0C",
+    danger="#B42318",
+    on_danger="#FFFFFF",
+    phase=("#0B7A3E", "#0B5F7A", "#5B3FA0", "#0B0F0C", "#A3245C", "#B42318", "#3D5A0B"),
 )
 
-# Kept because the tokens make it nearly free, and fixed so it also passes AA —
-# the shipped version had six failing pairs.
-DARK = Palette(
-    name="dark",
-    bg_page="#0A0A0B",
-    bg_surface="#111114",
-    bg_sunken="#17171B",
-    bg_nav="#101012",
-    border="#232329",
-    border_strong="#6E6E7C",
-    text="#FFFFFF",
-    text_secondary="#D5D5DC",
-    text_muted="#A0A0AC",
-    accent="#FF8A5C",
-    accent_2="#FF6B8A",
-    accent_soft="#2A1810",
-    on_accent="#15100C",
-    success="#4ADE80",
-    warning="#FBBF24",
+TINTA = Palette(
+    name="tinta",
+    bg_page="#0B0F0C",
+    bg_surface="#141A16",
+    bg_sunken="#1D2520",
+    bg_nav="#0B0F0C",
+    border="#2A332D",
+    border_strong="#E8EAE5",
+    text="#F3F4F1",
+    text_secondary="#C9CEC8",
+    text_muted="#9AA29B",
+    accent="#3DBE74",
+    accent_soft="#173524",
+    on_accent="#0B0F0C",
+    signal="#F7C948",
+    on_signal="#0B0F0C",
     danger="#F87171",
-    chart_bar="#FF8A5C",
-    shadow="#000000",
-    phase=("#2DD4BF", "#FB923C", "#A78BFA", "#FCD34D", "#F472B6", "#FB7185", "#38BDF8"),
+    on_danger="#0B0F0C",
+    phase=("#3DBE74", "#4CB6D8", "#A78BFA", "#F3F4F1", "#F472B6", "#F87171", "#A3D35C"),
 )
 
+PALETTES: dict[str, Palette] = {p.name: p for p in (PAPEL, TINTA)}
+DEFAULT_PALETTE = PAPEL
 
-# Modelled on symmetry.club, at Alex's request, from values sampled off the live
-# site rather than eyeballed: page `#121212`, surfaces `#1A1A1A`, one blue
-# accent `#3781FA` used at full strength for actions and at ~10-30% alpha for
-# tints and borders, `#9CA3AF` for secondary text, hairline low-alpha borders,
-# **no shadows at all**, and heavy rounding — pills and 24 px.
-#
-# TWO DELIBERATE DEVIATIONS, both because the source fails WCAG AA and this
-# repo's `tests/test_theme.py` will not let it through:
-#
-#   * White on `#3781FA` is **3.70:1**. Button labels are 14 px bold, which is
-#     not "large text", so the bar is 4.5. And there is no way to have both: to
-#     read as text on a `#121212` page the accent needs luminance >= 0.2022, to
-#     carry white it needs <= 0.1833. The ranges do not overlap. So `on_accent`
-#     is near-black, exactly as `DARK` already does with its light orange.
-#   * Their `#6B7280` body grey is **3.60:1** on a card. It is kept, but demoted
-#     to `border_strong` (a 3:1 role), and the text greys move up one step to
-#     `#D1D5DB` / `#9CA3AF`, which is where the site uses them most anyway.
-#
-# Worst text pair: 4.71:1.
-SYMMETRY = Palette(
-    name="symmetry",
-    bg_page="#121212",
-    bg_surface="#1A1A1A",
-    bg_sunken="#0E0E0E",
-    bg_nav="#121212",
-    # gray-700 at 50% composited over the page — the site draws depth with
-    # hairline borders and background tints instead of shadows.
-    border="#242A32",
-    border_strong="#6B7280",
-    text="#FFFFFF",
-    text_secondary="#D1D5DB",
-    text_muted="#9CA3AF",
-    accent="#3781FA",
-    # A LIGHTER blue, not a deeper one, and the constraint decided it rather
-    # than taste: `primary_button` paints a gradient between the two accents and
-    # the label on top is near-black, so a darker second stop drops that label
-    # to 3.70:1. This is one of the site's own blues (blue-400) and keeps the
-    # button reading as flat rather than as a novelty gradient.
-    accent_2="#60A5FA",
-    # The accent at 10% over the page. 16% looked better and dropped the accent
-    # sitting on it to 4.22:1.
-    accent_soft="#161D29",
-    on_accent="#04101F",
-    success="#4ADE80",
-    warning="#FBBF24",
-    danger="#F87171",
-    chart_bar="#3781FA",
-    shadow="#000000",
-    phase=("#2DD4BF", "#60A5FA", "#A78BFA", "#FCD34D", "#F472B6", "#FB7185", "#38BDF8"),
-)
+#: La preferencia que guarda el tema elegido (`papel` o `tinta`).
+THEME_PREF = "theme"
 
-
-#: THE DEFAULT IS NOW DARK, and that reverses a decision this file used to
-#: state the other way round ("this app is used in daylight, in a gym, on a
-#: phone"). Alex asked for the look of symmetry.club, which is dark, and it is
-#: his app. The daylight argument did not stop being true, so `LIGHT` is intact,
-#: fully tested, and one tap away in Settings → Appearance.
-DEFAULT_PALETTE = SYMMETRY
+# ── Letra ────────────────────────────────────────────────────────────────────
+#: Familias registradas en `page.fonts`; los ficheros viven en `assets/fonts`
+#: (OFL, versiones estáticas sacadas de las variables de los vídeos).
+FUENTES = {
+    "Titulo": "fonts/Bricolage-800.ttf",
+    "Texto": "fonts/Bricolage-500.ttf",
+    "Mono": "fonts/MartianMono-400.ttf",
+    "MonoB": "fonts/MartianMono-700.ttf",
+}
+TITULO, TEXTO, MONO, MONO_B = "Titulo", "Texto", "Mono", "MonoB"
 
 
 class _Proxy:
-    """Reads through to the active palette.
-
-    Views do `from theme import C` at import time; the attribute lookup happens
-    at render time, so `set_palette()` takes effect without reimporting anything.
-    """
+    """Lee la paleta activa en el momento de pintar."""
 
     _p: Palette = DEFAULT_PALETTE
 
@@ -180,41 +128,40 @@ def set_palette(paleta: Palette) -> None:
     _Proxy._p = paleta
 
 
-#: Every palette the app can be set to, keyed by the name stored in
-#: `preferencias`. Adding one here is all it takes to reach the Settings picker.
-PALETTES: dict[str, Palette] = {}
-
-
 def palette_for(name: str | None) -> Palette:
-    """The stored choice, or the default. Never raises on a stale name."""
+    """La paleta guardada, o la de siempre. Nunca falla con un nombre viejo."""
     return PALETTES.get((name or "").strip().lower(), DEFAULT_PALETTE)
 
 
 def apply_theme(page: ft.Page, paleta: Palette | None = None) -> None:
-    """Sets the palette AND the Material scheme.
+    """Paleta, modo, fondo, letra y esquema Material, todo a la vez.
 
-    All three assignments are needed: without an explicit ColorScheme, Flet
-    derives a tonal Material 3 palette from a seed colour and every dialog,
-    text field and dropdown comes out in shades that do not match anything.
+    Sin un `ColorScheme` explícito Flet inventa una paleta tonal a partir de
+    una semilla y los diálogos y campos salen en colores que no son los nuestros.
     """
     paleta = paleta or DEFAULT_PALETTE
     set_palette(paleta)
-    page.theme_mode = ft.ThemeMode.LIGHT if paleta.name == "light" else ft.ThemeMode.DARK
+    page.fonts = dict(FUENTES)
+    page.theme_mode = ft.ThemeMode.LIGHT if paleta is PAPEL else ft.ThemeMode.DARK
     page.bgcolor = paleta.bg_page
-    page.theme = ft.Theme(
-        color_scheme=ft.ColorScheme(
-            primary=paleta.accent,
-            on_primary=paleta.on_accent,
-            secondary=paleta.accent_2,
-            on_secondary=paleta.on_accent,
-            surface=paleta.bg_surface,
-            on_surface=paleta.text,
-            background=paleta.bg_page,
-            on_background=paleta.text,
-            error=paleta.danger,
-            outline=paleta.border_strong,
-        )
+    esquema = ft.ColorScheme(
+        primary=paleta.accent,
+        on_primary=paleta.on_accent,
+        secondary=paleta.signal,
+        on_secondary=paleta.on_signal,
+        surface=paleta.bg_surface,
+        on_surface=paleta.text,
+        error=paleta.danger,
+        outline=paleta.border_strong,
     )
+    tema = ft.Theme(
+        color_scheme=esquema,
+        font_family=TEXTO,
+        use_material3=True,
+        visual_density=ft.VisualDensity.COMFORTABLE,
+    )
+    page.theme = tema
+    page.dark_theme = tema
 
 
 class Space:
@@ -222,100 +169,192 @@ class Space:
 
 
 class Radius:
-    """Corner radii, sized after symmetry.club: pills and 24 px do the work.
+    """Esquinas de 10 px, como el marco de los vídeos; píldoras a 999."""
 
-    Sampled from the live site: `9999px` was the most common value by far (32
-    uses), then `24px` (21). Everything here moved up a step to match, which
-    restyles all ten screens at once — no view sets a radius of its own, the
-    same reason no view sets a colour.
-    """
-
-    sm, md, lg, xl, pill = 10, 14, 20, 24, 999
+    sm, md, lg, xl, pill = 6, 10, 10, 14, 999
 
 
-# ── widget factories ─────────────────────────────────────────
-# Defaults are None and resolved inside the call: a default evaluated in the
-# `def` would freeze the colour of whichever palette was active at import time.
+#: Grosor del marco de tinta. 2 px en el móvil (los 3 px del vídeo están
+#: pensados para 1080 px de ancho; en una tarjeta de 360 dp pesan demasiado).
+MARCO = 2
+
+
+# ── Piezas ───────────────────────────────────────────────────────────────────
+
+
+def titulo(text: str, size: int = 26, color: str | None = None, **kw) -> ft.Text:
+    """Un título: Bricolage 800, tinta."""
+    return ft.Text(text, size=size, font_family=TITULO, color=color or C.text, **kw)
+
+
+def texto(text: str, size: int = 14, color: str | None = None, **kw) -> ft.Text:
+    return ft.Text(text, size=size, font_family=TEXTO, color=color or C.text, **kw)
+
+
+def mono(text: str, size: int = 12, color: str | None = None, bold: bool = False, **kw) -> ft.Text:
+    """Lo que se mide: kilos, repeticiones, series, tiempos, contadores 01/07."""
+    return ft.Text(
+        text, size=size, font_family=MONO_B if bold else MONO, color=color or C.text, **kw
+    )
+
+
+def etiqueta(text: str, color: str | None = None) -> ft.Text:
+    """La etiqueta pequeña en mayúsculas sobre un bloque («HOY TOCA»)."""
+    return ft.Text(
+        text.upper(), size=10, font_family=MONO_B, color=color or C.text_muted, no_wrap=False
+    )
 
 
 def card(*controls, padding=16, margin=None, border_color=None, **kw) -> ft.Container:
+    """Una tarjeta: blanca, marco de tinta, esquinas de 10. Sin sombra."""
+    contenido = (
+        controls[0]
+        if len(controls) == 1 and not isinstance(controls[0], str)
+        else ft.Column(list(controls), spacing=6, tight=True)
+    )
     return ft.Container(
-        content=ft.Column(list(controls), spacing=6, tight=True),
+        content=contenido,
         bgcolor=kw.pop("bgcolor", C.bg_surface),
-        border=ft.border.all(1, border_color or C.border),
-        border_radius=kw.pop("border_radius", Radius.xl),
+        border=ft.border.all(kw.pop("border_width", MARCO), border_color or C.border_strong),
+        border_radius=kw.pop("border_radius", Radius.md),
         padding=padding,
         margin=margin,
         **kw,
     )
 
 
-def chip(text: str, color=None, bg=None, size=11) -> ft.Container:
+def pildora(text: str, bg: str | None = None, color: str | None = None, size: int = 10):
+    """Una píldora de texto mono: el esquema 3×12, «HECHO», la fase."""
     return ft.Container(
-        content=ft.Text(text, size=size, color=color or C.text_secondary),
-        bgcolor=bg or C.bg_sunken,
+        content=ft.Text(text, size=size, font_family=MONO_B, color=color or C.text),
+        bgcolor=bg or C.bg_surface,
+        border=ft.border.all(1.5, C.border_strong),
         border_radius=Radius.pill,
-        padding=ft.padding.symmetric(horizontal=8, vertical=4),
+        padding=ft.padding.symmetric(horizontal=9, vertical=3),
     )
 
 
-def primary_button(
-    text: str, on_click=None, expand=False, icon: str | None = None, **kw
+def chip(text: str, color=None, bg=None, size=11) -> ft.Container:
+    return pildora(text, bg=bg, color=color, size=size)
+
+
+def boton(
+    text: str,
+    on_click=None,
+    *,
+    icon: str | None = None,
+    tipo: str = "verde",
+    expand: bool | int = False,
+    alto: int = 52,
+    key: str | None = None,
+    disabled: bool = False,
 ) -> ft.Container:
+    """El botón de la casa. `tipo`: verde (avanza), señal (ahora), tinta, hueco.
+
+    Un `Container` con `ink`, no un `ElevatedButton`: los de Material traen
+    sombra, mayúsculas y un relleno que no cuadra con el marco de tinta.
+    """
+    fondo, letra = {
+        "verde": (C.accent, C.on_accent),
+        "señal": (C.signal, C.on_signal),
+        "tinta": (C.text, C.bg_page),
+        "hueco": (C.bg_surface, C.text),
+        "peligro": (C.danger, C.on_danger),
+    }[tipo]
     hijos: list[ft.Control] = []
     if icon:
-        hijos.append(ft.Icon(icon, color=C.on_accent, size=16))
-    hijos.append(ft.Text(text, color=C.on_accent, size=14, weight=ft.FontWeight.W_800))
+        hijos.append(ft.Icon(icon, color=letra, size=20))
+    hijos.append(ft.Text(text, color=letra, size=15, font_family=TITULO))
     return ft.Container(
-        content=ft.Row(hijos, alignment=ft.MainAxisAlignment.CENTER, spacing=6, tight=True),
-        gradient=ft.LinearGradient(
-            begin=ft.alignment.top_left,
-            end=ft.alignment.bottom_right,
-            colors=[C.accent, C.accent_2],
-        ),
-        border_radius=Radius.pill,
-        padding=ft.padding.symmetric(horizontal=20, vertical=14),
+        content=ft.Row(hijos, alignment=ft.MainAxisAlignment.CENTER, spacing=8, tight=True),
+        bgcolor=fondo,
+        border=ft.border.all(MARCO, C.border_strong),
+        border_radius=Radius.md,
+        height=alto,
+        padding=ft.padding.symmetric(horizontal=18),
         alignment=ft.alignment.center,
-        on_click=on_click,
+        on_click=None if disabled else on_click,
+        opacity=0.45 if disabled else 1,
         expand=expand,
         ink=True,
-        **kw,
+        key=key,
     )
 
 
-def ghost_button(text: str, on_click=None, expand=False, **kw) -> ft.Container:
+def primary_button(text: str, on_click=None, expand=False, icon: str | None = None, **kw):
+    return boton(text, on_click, icon=icon, expand=expand)
+
+
+def ghost_button(text: str, on_click=None, expand=False, **kw):
+    return boton(text, on_click, tipo="hueco", expand=expand, alto=44)
+
+
+def icono_boton(icon: str, on_click=None, *, tooltip: str | None = None, tam: int = 44, **kw):
+    """Un botón cuadrado de icono con marco de tinta (atrás, más, menos…)."""
     return ft.Container(
-        content=ft.Text(
-            text,
-            size=13,
-            weight=ft.FontWeight.W_700,
-            color=C.text_secondary,
-            text_align=ft.TextAlign.CENTER,
-        ),
-        border=ft.border.all(1, C.border_strong),
-        border_radius=Radius.pill,
-        padding=ft.padding.symmetric(horizontal=18, vertical=12),
+        content=ft.Icon(icon, size=22, color=kw.pop("color", C.text)),
+        width=tam,
+        height=tam,
+        bgcolor=kw.pop("bgcolor", C.bg_surface),
+        border=ft.border.all(MARCO, C.border_strong),
+        border_radius=Radius.md,
         alignment=ft.alignment.center,
         on_click=on_click,
-        expand=expand,
+        tooltip=tooltip,
         ink=True,
         **kw,
     )
 
 
 def section_title(text: str) -> ft.Text:
-    return ft.Text(text, size=16, weight=ft.FontWeight.W_700, color=C.text)
+    return titulo(text, size=18)
 
 
-def muted_text(text: str, size=11) -> ft.Text:
-    return ft.Text(text, size=size, color=C.text_muted)
+def muted_text(text: str, size=12) -> ft.Text:
+    return texto(text, size=size, color=C.text_muted)
 
 
-# The migration those aliases existed for is done: every view now reads through
-# `C`. They are gone on purpose rather than left as a courtesy — being module
-# constants bound to LIGHT at import time, any view that imported one silently
-# stopped following the active palette, which is how two dialogs ended up
-# painting a white card in dark mode.
+def barra_segmentos(total: int, hechos: int, actual: int | None = None, alto: int = 6) -> ft.Row:
+    """La barra tipo historias de los vídeos: un segmento por ejercicio.
+
+    Verde lo hecho, amarillo el que está en curso, hueco lo que falta.
+    """
+    segmentos = []
+    for i in range(max(total, 1)):
+        if actual is not None and i == actual:
+            color = C.signal
+        elif i < hechos if actual is None else False:
+            color = C.accent
+        else:
+            color = C.bg_sunken
+        segmentos.append(
+            ft.Container(
+                expand=True,
+                height=alto,
+                bgcolor=color,
+                border_radius=alto,
+                border=ft.border.all(1, C.border_strong),
+            )
+        )
+    return ft.Row(segmentos, spacing=3)
 
 
-PALETTES.update({p.name: p for p in (SYMMETRY, LIGHT, DARK)})
+def logo(tam: int = 28) -> ft.Control:
+    """La marca: el cuadro verde con la «I» de hierro y el nombre al lado."""
+    return ft.Row(
+        [
+            ft.Container(
+                content=ft.Text("IF", size=tam * 0.5, font_family=TITULO, color=C.on_accent),
+                width=tam,
+                height=tam,
+                bgcolor=C.accent,
+                border=ft.border.all(MARCO, C.border_strong),
+                border_radius=7,
+                alignment=ft.alignment.center,
+            ),
+            ft.Text("ironflet", size=tam * 0.72, font_family=TITULO, color=C.text),
+        ],
+        spacing=8,
+        tight=True,
+        vertical_alignment=ft.CrossAxisAlignment.CENTER,
+    )

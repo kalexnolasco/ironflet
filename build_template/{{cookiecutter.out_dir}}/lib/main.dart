@@ -218,21 +218,9 @@ Future<void> _syncNotifications() async {
     final android = _notifPlugin.resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin>();
 
-    // FIRST LAUNCH: ask for the notification permission right away, before
-    // any reminder exists. Alex's call, verbatim: "al instalar la apk, se
-    // debería pedir los permisos y así tenerlo". The flag file makes it one
-    // ask per install, not one per 3-second poll; a user who denies is not
-    // nagged again (Android would suppress the dialog anyway), and the
-    // status file below is what turns a denial into on-screen instructions.
-    final askedFlag = File(
-        path.join(File(_notifJsonPath).parent.path, "notif_perm_asked.flag"));
-    if (!await askedFlag.exists()) {
-      await askedFlag.writeAsString(DateTime.now().toIso8601String());
-      await android?.requestNotificationsPermission();
-      final exactNow =
-          await android?.canScheduleExactNotifications() ?? false;
-      await _writeNotifStatus(android, exactNow);
-    }
+    // 1.0: la app ya no tiene recordatorios, así que no se pide el permiso
+    // de notificaciones al instalar. Si algún día vuelven, se pide cuando
+    // exista el primero (abajo), no al abrir la app.
 
     final f = File(_notifJsonPath);
     if (!await f.exists()) {

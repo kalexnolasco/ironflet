@@ -50,7 +50,6 @@ from routine_builder import (
     user_routine_id,
 )
 from storage import Storage
-from views.routine_editor import RoutineEditorView
 
 BUILTIN_IDS = [r.id for r in ROUTINES if not is_user_routine(r.id)]
 
@@ -122,40 +121,6 @@ def test_format_round_trips_through_exercise_key():
         for name in names:
             for sets, reps in ((3, "10"), (5, "12,10,8,8,8"), (4, "8-10"), (5, "max")):
                 assert exercise_key(format_exercise(name, sets, reps)) == name
-
-
-def test_exercise_saved_by_the_editor_matches_data_py(store, page_mock):
-    """The headline: editor key == data.py key, for the same exercise.
-
-    Picked through the catalogue exactly as the picker dialog does it, then
-    written and read back through the database.
-    """
-    page_mock.data["store"] = store
-    # Exercises that exist both in the catalogue and in a data.py routine.
-    data_keys = {exercise_key(raw) for raw, _ in _all_builtin_exercise_strings()}
-    shared = [n for names in EXERCISE_CATALOG.values() for n in names if n in data_keys]
-    assert len(shared) > 20, "catalogue and routines barely overlap — check the fixture"
-
-    view = RoutineEditorView(page_mock, store)
-    view.on_show()
-    view._open_new()
-    view.draft.name = "Key check"
-    for name in shared:
-        view._add_exercise(0, name)
-    view._save()
-
-    stored = [r for r in ROUTINES if is_user_routine(r.id)]
-    assert len(stored) == 1
-    saved = [ex for d in stored[0].days_for_phase(1) for ex in d.exercises]
-    assert len(saved) == len(shared)
-
-    for rendered, name in zip(saved, shared, strict=True):
-        assert exercise_key(rendered) == name
-        # And the same exercise as data.py writes it collapses to the same key.
-        same_in_data = next(
-            raw for raw, _ in _all_builtin_exercise_strings() if exercise_key(raw) == name
-        )
-        assert exercise_key(rendered) == exercise_key(same_in_data)
 
 
 @pytest.mark.parametrize(
@@ -288,43 +253,6 @@ def test_active_routine_can_be_a_stored_one(store):
     assert active_routine().days_for_phase(1)  # what every view calls
 
 
-def test_the_existing_views_render_a_stored_routine(store, page_mock):
-    """The whole point: no view knows the difference.
-
-    Same walk as tests/test_smoke.py, but with a database routine active instead
-    of a constant — including the Plan phase detail, which is the screen that
-    reads the most fields off `Phase`.
-    """
-    from views.history import HistoryView
-    from views.home import HomeView
-    from views.plan import PlanView
-    from views.profile import ProfileView
-    from views.workout import WorkoutView
-
-    page_mock.data["store"] = store
-    pk = duplicate_builtin(store, "recomp-ppl-ul", "Alex's PPL")
-    set_active_routine(user_routine_id(pk))
-    routine = active_routine()
-    assert routine.name == "Alex's PPL"
-
-    for cls in (HomeView, PlanView, WorkoutView, HistoryView, ProfileView):
-        view = cls(page_mock, store)
-        view.on_show()
-        view.build()
-
-    plan = PlanView(page_mock, store)
-    for idx, phase in enumerate(routine.phases):
-        plan.selected_phase_idx = idx
-        plan._expanded_days = {d.name for d in routine.days_for_phase(phase.id)}
-        plan.build()
-
-    workout = WorkoutView(page_mock, store)
-    workout.phase_id = routine.phases[0].id
-    workout.day_idx = 0
-    workout.build()
-    assert workout._current_exercise_raw() != ""
-
-
 def test_sync_is_idempotent_and_keeps_the_builtins(store):
     before = [r.id for r in ROUTINES]
     # Was `women-home` (1 phase / 3 days) before that routine was removed. This
@@ -440,97 +368,3 @@ def test_sets_are_clamped(store):
 
 
 # ── the view ─────────────────────────────────────────────────
-
-
-def test_editor_view_builds_in_every_state(store, page_mock):
-    page_mock.data["store"] = store
-    view = RoutineEditorView(page_mock, store)
-    view.on_show()
-    view.build()  # empty library
-
-    duplicate_builtin(store, "recomp-ppl-ul")
-    view.on_show()
-    view.build()  # library with one routine
-
-    view._open_existing(routine_pk(user_routine_id(1)) or 1)
-
-
-def test_editor_view_full_flow(store, page_mock):
-    """New routine → phase → days → exercises → reorder → save."""
-    page_mock.data["store"] = store
-    view = RoutineEditorView(page_mock, store)
-    view.on_show()
-    view._open_new()
-    view.draft.name = "Flow"
-    view._add_day()
-    view._add_exercise(0, "Squat")
-    view._add_exercise(0, "Leg Press")
-    view._add_exercise(1, "Pull-ups")
-    view._add_phase()
-    view._add_exercise(0, "Deadlift")
-    view.build()  # editor renders with two phases
-
-    view._select_phase(0)
-    view._move_exercise(0, 0, 1)
-    view._move_day(0, 1)
-    view.build()
-
-    view._save()
-    assert view.mode == "list"
-    stored = list_user_routines(store)
-    assert len(stored) == 1
-    assert len(stored[0].phases) == 2
-    day_names = [d.name for d in stored[0].days_for_phase(1)]
-    assert day_names == ["Día 2", "Día 1"]  # el reordenado se mantuvo
-    first_day = stored[0].days_for_phase(1)[1].exercises
-    assert [exercise_key(e) for e in first_day] == ["Leg Press", "Squat"]
-
-
-def test_editor_refuses_to_save_an_empty_routine(store, page_mock):
-    page_mock.data["store"] = store
-    view = RoutineEditorView(page_mock, store)
-    view.on_show()
-    view._open_new()
-    view._save()
-    assert view.mode == "edit"
-    assert "ejercicio" in view.error
-    assert list_user_routines(store) == []
-
-    view._add_exercise(0, "Squat")
-    view.draft.name = "   "
-    view._save()
-    assert view.mode == "edit"
-    assert "nombre" in view.error
-    assert list_user_routines(store) == []
-
-
-def test_editor_never_leaves_a_routine_without_phases(store, page_mock):
-    page_mock.data["store"] = store
-    view = RoutineEditorView(page_mock, store)
-    view.on_show()
-    view._open_new()
-    view._remove_phase()
-    assert len(view.draft.phases) == 1
-    assert view.error
-
-
-def test_editor_back_unwinds_one_level(store, page_mock):
-    page_mock.data["store"] = store
-    view = RoutineEditorView(page_mock, store)
-    view.on_show()
-    assert view.handle_back() is False  # library: let main go Home
-    view._open_new()
-    assert view.handle_back() is True  # editor: back to the library
-    assert view.mode == "list"
-    assert view.handle_back() is False
-
-
-def test_picker_dialog_opens_and_filters(store, page_mock):
-    page_mock.data["store"] = store
-    view = RoutineEditorView(page_mock, store)
-    view.on_show()
-    view._open_new()
-    view._open_picker(0)
-    page_mock.open.assert_called_once()
-    dialog = page_mock.open.call_args[0][0]
-    assert dialog.title.value == "Añadir ejercicio"

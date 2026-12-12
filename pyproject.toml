@@ -1,7 +1,7 @@
 [project]
 name = "ironflet"
-version = "0.0.1"
-description = "App de Android para entrenos, comidas y progreso, con entrenador dentro. Python + Flet, todo local."
+version = "1.0.0"
+description = "App de Android para entrenar en el gimnasio: tu rutina, cada serie guardada al momento y tu progreso. Python + Flet, todo local."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10,<3.13"
@@ -88,22 +88,6 @@ dependencies = [
     "flet>=0.25,<0.30",
     "sqlalchemy>=2.0",
     "httpx>=0.27,<1",
-    # Trampa 25 (compiled code en la APK): pin EXACTO porque pypi.flet.dev
-    # publica pillow-11.1.0 con wheels cp312 android_24 para las cuatro ABIs
-    # (verificado 2026-08-21). Un rango dejaría al resolver elegir una versión
-    # sin wheel Android y el build fallaría con "no version satisfies".
-    "pillow==11.1.0",
-    # El control `webview` NO existe en el cliente Flutter de flet 0.28.3:
-    # `ft.WebView` está en el Python y la pantalla dice «Unknown control:
-    # webview». Este paquete es quien aporta el lado Dart —trae su
-    # `flutter/flet_webview`, que `flet build` recoge solo— y registra
-    # exactamente ese nombre de control, así que `ft.WebView` de siempre
-    # funciona sin cambiar una línea de la app.
-    #
-    # Pin EXACTO en 0.1.0 y no un rango: a partir de 0.80 el paquete exige
-    # `flet==0.86`, que es otra API entera. 0.1.0 pide `flet>=0.25.2` y es
-    # `py3-none-any`, así que no hay wheel de Android que buscar (trampa 25).
-    "flet-webview==0.1.0",
 ]
 
 [dependency-groups]
@@ -180,7 +164,7 @@ app.exclude = [
     "tests",
     "uv.lock",
     "__pycache__",
-    "components/__pycache__",
+    "pantallas/__pycache__",
     "scripts/__pycache__",
     "tests/__pycache__",
     "views/__pycache__",
@@ -242,7 +226,7 @@ template.url = "build_template"
 # (lib/main.dart -> FletApp(showAppStartupScreen:...) -> controls/page.dart).
 [tool.flet.app.startup_screen]
 show = true
-message = "Loading IronFlet…"
+message = "Cargando IronFlet…"
 
 # Must match theme.py: LIGHT.bg_page / DARK.bg_page. LIGHT is the default
 # palette, so a splash painted in the dark background flashed black before the
@@ -250,8 +234,8 @@ message = "Loading IronFlet…"
 # (per platform it looks at tool.flet.<platform>.splash.color, then falls back
 # here) — a flat `splash_color` under [tool.flet.android] is never read.
 [tool.flet.splash]
-color = "#F4F6F8"
-dark_color = "#0A0A0B"
+color = "#F3F4F1"
+dark_color = "#0B0F0C"
 
 [tool.flet.android]
 # TWO ARCHITECTURES, NOT THREE — this halves the APK for free.
@@ -318,7 +302,7 @@ dark_color = "#0A0A0B"
 #       every workout, weight and meal in a directory the new one cannot read.
 # Launcher-icon background layer, not the splash: it shows on the home screen
 # against the wallpaper, so it does not follow the app's page background.
-adaptive_icon_background = "#0A0A0B"
+adaptive_icon_background = "#0B7A3E"
 
 [tool.ruff]
 line-length = 100
