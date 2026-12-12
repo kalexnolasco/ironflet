@@ -19,6 +19,9 @@ from exercise_details import ES_META as _ES_META
 from exercise_details import ES_MUSCULO as _ES_MUSCULO
 from exercise_details import details_for
 from exercise_images import image_props
+from movimiento import clip_props
+from nombres_es import ejercicio as nombre_es
+from tecnica import tecnica_de
 from theme import C
 from views.shared_ui import dialog_height, dialog_width
 
@@ -36,6 +39,82 @@ _IMAGE_H = 180
 # lógica pura: no puede importar de `views/`.
 
 
+def _media(props: dict, en_movimiento: bool) -> ft.Control:
+    """La foto o el clip, con la etiqueta «en movimiento» cuando es el clip."""
+    if not props:
+        return ft.Container()
+    imagen = ft.Image(
+        **props,
+        fit=ft.ImageFit.COVER,
+        # `float("inf")` is Flet's "fill the parent", which is the opposite of
+        # a pinned width: the photo follows the dialog.
+        width=float("inf"),
+        height=_IMAGE_H,
+        # DECODE SMALL: the source is an 850×567 photo and `height` only scales
+        # the drawing. No `cache_width`: the width is the dialog's.
+        cache_height=_IMAGE_H * 2,
+        gapless_playback=True,
+        error_content=ft.Icon(ft.Icons.FITNESS_CENTER, color=C.text_muted, size=28),
+    )
+    capas: list[ft.Control] = [imagen]
+    if en_movimiento:
+        capas.append(
+            ft.Container(
+                content=ft.Text(
+                    "EN MOVIMIENTO", size=9, weight=ft.FontWeight.W_800, color=C.on_accent
+                ),
+                bgcolor=C.accent,
+                border_radius=999,
+                padding=ft.padding.symmetric(horizontal=8, vertical=3),
+                left=8,
+                bottom=8,
+            )
+        )
+    return ft.Container(
+        content=ft.Stack(capas, height=_IMAGE_H),
+        bgcolor=C.bg_sunken,
+        border_radius=10,
+        clip_behavior=ft.ClipBehavior.ANTI_ALIAS,
+    )
+
+
+def _bloque_tecnica(tecnica: tuple[str, list[str]] | None) -> list[ft.Control]:
+    """«La clave»: la frase y las tres claves numeradas, en español (tecnica.py)."""
+    if not tecnica:
+        return []
+    frase, claves = tecnica
+    filas: list[ft.Control] = []
+    for i, c in enumerate(claves, 1):
+        filas.append(
+            ft.Row(
+                [
+                    ft.Container(
+                        content=ft.Text(
+                            str(i), size=10, weight=ft.FontWeight.W_900, color=C.on_accent
+                        ),
+                        width=20,
+                        height=20,
+                        border_radius=10,
+                        bgcolor=C.accent,
+                        alignment=ft.alignment.center,
+                    ),
+                    # expand: el texto se parte dentro de la fila (trampa 27).
+                    ft.Text(c, size=12, weight=ft.FontWeight.W_700, color=C.text, expand=True),
+                ],
+                spacing=8,
+                vertical_alignment=ft.CrossAxisAlignment.CENTER,
+            )
+        )
+    return [
+        ft.Container(height=12),
+        ft.Text("La clave", size=12, color=C.accent, weight=ft.FontWeight.W_800),
+        ft.Container(height=4),
+        ft.Text(frase, size=12, color=C.text, weight=ft.FontWeight.W_600),
+        ft.Container(height=6),
+        *filas,
+    ]
+
+
 def build_exercise_detail(page, key: str) -> ft.AlertDialog | None:
     """The dialog for `key`, or None when there is nothing to show.
 
@@ -49,6 +128,10 @@ def build_exercise_detail(page, key: str) -> ft.AlertDialog | None:
     # resolves to nothing and the photo is a silent grey box. See the delivery
     # note in exercise_images.py.
     img_props = image_props(key)
+    # El clip manda sobre la foto: es la misma persona, moviéndose. Va dentro
+    # de la APK (movimiento.py), así que no depende de ninguna descarga.
+    clip = clip_props(key)
+    tecnica = tecnica_de(key)
 
     def chip_item(label: str, value: str) -> ft.Control:
         return ft.Container(
@@ -80,31 +163,12 @@ def build_exercise_detail(page, key: str) -> ft.AlertDialog | None:
         run_spacing=6,
     )
 
-    instructions_header = "Cómo se hace"
+    instructions_header = "Paso a paso"
     instructions_list = det.get("instructions") or []
 
     body = ft.Column(
         [
-            ft.Container(
-                # `float("inf")` is Flet's "fill the parent", which is the
-                # opposite of a pinned width: the photo follows the dialog.
-                content=ft.Image(
-                    **img_props,
-                    fit=ft.ImageFit.COVER,
-                    width=float("inf"),
-                    height=_IMAGE_H,
-                    # DECODE SMALL: the source is an 850×567 photo and `height`
-                    # only scales the drawing. No `cache_width` — the width is
-                    # the dialog's and is not known here.
-                    cache_height=_IMAGE_H * 2,
-                    error_content=ft.Icon(ft.Icons.FITNESS_CENTER, color=C.text_muted, size=28),
-                ),
-                bgcolor=C.bg_sunken,
-                border_radius=10,
-                clip_behavior=ft.ClipBehavior.ANTI_ALIAS,
-            )
-            if img_props
-            else ft.Container(),
+            _media(clip or img_props, en_movimiento=bool(clip)),
             ft.Container(height=10),
             chips_row,
             ft.Container(height=10),
@@ -131,6 +195,7 @@ def build_exercise_detail(page, key: str) -> ft.AlertDialog | None:
                     )
                 ],
             ),
+            *_bloque_tecnica(tecnica),
             ft.Container(height=12),
             ft.Text(instructions_header, size=12, color=C.accent, weight=ft.FontWeight.W_800),
             ft.Container(height=6),
@@ -151,7 +216,16 @@ def build_exercise_detail(page, key: str) -> ft.AlertDialog | None:
     dialog = ft.AlertDialog(
         modal=False,
         bgcolor=C.bg_surface,
-        title=ft.Text(key, size=16, weight=ft.FontWeight.W_900, color=C.text),
+        # Trampa 34: el título es lo que se lee, en español; la clave inglesa
+        # (la del historial) queda debajo, pequeña, para quien la busque.
+        title=ft.Column(
+            [
+                ft.Text(nombre_es(key), size=16, weight=ft.FontWeight.W_900, color=C.text),
+                ft.Text(key, size=10, color=C.text_muted, weight=ft.FontWeight.W_600),
+            ],
+            spacing=2,
+            tight=True,
+        ),
         content=ft.Container(
             content=body,
             width=dialog_width(page),

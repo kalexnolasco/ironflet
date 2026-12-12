@@ -37,6 +37,7 @@ from dates import day_name
 from exercise_details import details_for
 from exercise_images import image_props
 from exercises import exercise_key, phase_color
+from movimiento import ruta_clip
 from program_week import (
     ProgramWeek,
     StartSource,
@@ -60,6 +61,7 @@ from theme import (
     muted_text,
     primary_button,
 )
+from videos_tiktok import video_de
 from views.exercise_dialog import open_exercise_detail
 from views.shared_ui import db_error_screen, dialog_width, plural
 
@@ -864,9 +866,12 @@ class PlanView:
         # "Behind-Neck Lat Pulldown [4×10-12]" — and 250 px was measured on a
         # 420 px window: on anything narrower the name lost its scheme, and on
         # anything wider it left a dead strip before the info icon.
+        # Trampa 34: se pinta en español; el esquema que trae la rutina
+        # («[4×10-12]», el «*» de la serie al fallo) se conserva detrás.
+        resto = ex_raw.strip()[len(key) :] if ex_raw.strip().startswith(key) else ""
         name_widget = ft.Container(
             content=ft.Text(
-                ex_raw,
+                f"{nombres_es.ejercicio(key)}{resto}" if key else ex_raw,
                 size=12,
                 color=C.text,
                 weight=ft.FontWeight.W_500,
@@ -882,7 +887,14 @@ class PlanView:
                     thumb,
                     name_widget,
                     (
-                        ft.Icon(ft.Icons.INFO_OUTLINE, color=C.accent, size=16)
+                        # ▶ cuando el ejercicio tiene clip: la ficha lo enseña moviéndose.
+                        ft.Icon(
+                            ft.Icons.PLAY_CIRCLE_OUTLINE
+                            if ruta_clip(key)
+                            else ft.Icons.INFO_OUTLINE,
+                            color=C.accent,
+                            size=16,
+                        )
                         if has_detail
                         else ft.Container(width=16)
                     ),
@@ -897,13 +909,15 @@ class PlanView:
             ink=has_detail,
         )
 
-    def _day_tile(self, day) -> ft.Control:
+    def _day_tile(self, day, video: str | None = None) -> ft.Control:
         is_open = day.name in self._expanded_days
         header = ft.Container(
             content=ft.Row(
                 [
                     ft.Text(
-                        day.name,
+                        # Trampa 34: `day.name` es la clave de `entrenos.grupo`;
+                        # se pinta traducido y se sigue guardando en inglés.
+                        nombres_es.dia(day.name),
                         size=13,
                         weight=ft.FontWeight.W_700,
                         color=C.accent if is_open else C.text,
@@ -931,10 +945,13 @@ class PlanView:
         )
         children: list[ft.Control] = [header]
         if is_open:
+            filas = [self._exercise_row(ex) for ex in day.exercises]
+            if video:
+                filas.append(self._video_row(video))
             children.append(
                 ft.Container(
                     content=ft.Column(
-                        [self._exercise_row(ex) for ex in day.exercises],
+                        filas,
                         spacing=2,
                         tight=True,
                     ),
@@ -948,6 +965,32 @@ class PlanView:
             border_radius=12,
             margin=ft.margin.only(bottom=6),
             clip_behavior=ft.ClipBehavior.ANTI_ALIAS,
+        )
+
+    def _video_row(self, url: str) -> ft.Control:
+        """«Mira el día en TikTok»: el vídeo con los ejercicios, las series y la técnica."""
+        return ft.Container(
+            content=ft.Row(
+                [
+                    ft.Icon(ft.Icons.PLAY_CIRCLE, color=C.on_accent, size=18),
+                    ft.Text(
+                        "Mira el día en TikTok",
+                        size=12,
+                        weight=ft.FontWeight.W_800,
+                        color=C.on_accent,
+                        expand=True,
+                    ),
+                    ft.Icon(ft.Icons.OPEN_IN_NEW, color=C.on_accent, size=14),
+                ],
+                spacing=8,
+                vertical_alignment=ft.CrossAxisAlignment.CENTER,
+            ),
+            bgcolor=C.accent,
+            border_radius=10,
+            padding=ft.padding.symmetric(horizontal=12, vertical=10),
+            margin=ft.margin.only(top=6),
+            on_click=lambda _: self.page.launch_url(url),
+            ink=True,
         )
 
     def _open_detail(self, key: str):
@@ -1055,7 +1098,14 @@ class PlanView:
         if self.subview == "distribution" and rotates:
             body = self._distribution(pw, phase)
         else:
-            body = ft.Column([self._day_tile(d) for d in days], spacing=6, tight=True)
+            body = ft.Column(
+                [
+                    self._day_tile(d, video_de(routine.id, phase.id, n))
+                    for n, d in enumerate(days, 1)
+                ],
+                spacing=6,
+                tight=True,
+            )
 
         return ft.Column(
             [

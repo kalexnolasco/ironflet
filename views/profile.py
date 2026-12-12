@@ -38,6 +38,7 @@ from theme import (
     primary_button,
     section_title,
 )
+from videos_tiktok import TIKTOK_HANDLE, TIKTOK_URL
 from views.shared_ui import (
     db_error_card,
     db_error_screen,
@@ -1744,6 +1745,48 @@ class ProfileView:
         )
         return card(*rows, padding=14)
 
+    def _tiktok_section(self) -> ft.Control:
+        """La cuenta de TikTok donde están los vídeos de las rutinas de la app.
+
+        Cada rutina tiene su vídeo allí, hecho con las mismas fotos y los mismos
+        nombres que ves aquí; esta fila es la puerta de vuelta.
+        """
+        return ft.Container(
+            content=ft.Row(
+                [
+                    ft.Icon(ft.Icons.PLAY_CIRCLE, color=C.accent, size=18),
+                    ft.Container(
+                        content=ft.Column(
+                            [
+                                ft.Text(
+                                    "Las rutinas en vídeo",
+                                    size=12,
+                                    color=C.text_secondary,
+                                    weight=ft.FontWeight.W_700,
+                                ),
+                                ft.Text(
+                                    f"TikTok · {TIKTOK_HANDLE}", size=10, color=C.text_secondary
+                                ),
+                            ],
+                            spacing=1,
+                            tight=True,
+                        ),
+                        expand=True,
+                    ),
+                    ft.Icon(ft.Icons.OPEN_IN_NEW, color=C.text_muted, size=16),
+                ],
+                spacing=10,
+                vertical_alignment=ft.CrossAxisAlignment.CENTER,
+            ),
+            bgcolor=C.bg_surface,
+            border=ft.border.all(1, C.border),
+            border_radius=10,
+            padding=ft.padding.symmetric(horizontal=12, vertical=10),
+            margin=ft.margin.only(bottom=6),
+            on_click=lambda _: self.page.launch_url(TIKTOK_URL),
+            ink=True,
+        )
+
     def _guides_section(self) -> ft.Control:
         st = asset_manager.status()
         installed = st.complete
@@ -2432,6 +2475,10 @@ class ProfileView:
                 section_title("Copia de seguridad"),
                 ft.Container(height=4),
                 self._backup_section(),
+                ft.Container(height=14),
+                section_title("Vídeos"),
+                ft.Container(height=4),
+                self._tiktok_section(),
                 ft.Container(height=14),
                 section_title("Datos"),
                 ft.Container(height=4),

@@ -4,6 +4,30 @@ Todos los cambios notables de IronFlet.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/) y el proyecto
 usa [SemVer](https://semver.org/).
 
+## [Sin publicar]
+
+**Los ejercicios se mueven, se explican en español y enlazan a su vídeo.**
+
+### Añadido
+
+- **El ejercicio en movimiento.** La ficha de los 70 ejercicios de las rutinas
+  incluidas enseña a la persona haciendo la repetición entera, en bucle, con la
+  etiqueta «EN MOVIMIENTO». Son WebP animados de 280 px (14 MB en total) que
+  viajan dentro de la APK (`assets/movimiento/`, `movimiento.py`): no dependen
+  de ninguna descarga. En el Plan, el icono ▶ marca qué ejercicios lo tienen.
+- **«La clave», en español.** Una frase y tres claves numeradas por ejercicio
+  (`tecnica.py`), encima del paso a paso. Es la misma fuente que usan los vídeos
+  de TikTok de las rutinas.
+- **El día, en TikTok.** Un día de rutina con vídeo publicado enseña «Mira el día
+  en TikTok» al abrirlo (`videos_tiktok.py`), y Ajustes → Vídeos enlaza la
+  cuenta @alex.nolasc.
+
+### Cambiado
+
+- La ficha del ejercicio se titula en español (el nombre inglés, la clave del
+  historial, queda debajo en pequeño), y el Plan pinta en español los nombres de
+  los días y de los ejercicios, que salían en inglés (trampa 34).
+
 ## [0.0.1] — 2026-09-17
 
 **El cuerpo, en 3D de verdad.**

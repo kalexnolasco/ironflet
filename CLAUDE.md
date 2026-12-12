@@ -715,6 +715,20 @@ Composite/superset names (containing `+`, or prefixed `Bi-set:` / `SS:` / `Trise
 
 `EXERCISE_IMAGE` is also the key into `exercise_details.py`: `details_for()` looks the slug up there. So changing a slug moves the photo **and** the muscle data, and a slug the details table does not carry silently drops that exercise out of `sets_per_muscle_group`. Change one, check the other — that is how `Behind-Neck Lat Pulldown` briefly lost its muscles while gaining the right photo. `Bulgarian Split Squat` maps to nothing on purpose: the 500-exercise source has no such movement, and a confidently wrong photo is worse than none.
 
+#### El ejercicio en movimiento y «La clave» — `movimiento.py`, `tecnica.py`
+
+Al revés que las fotos, los clips **sí van dentro de la APK**: `assets/movimiento/<slug>.webp`, 70 WebP animados
+(280 px, 10 fps, 14 MB), y esa carpeta no está en `app.exclude`. `clip_props(key)` los da en base64, por la misma
+razón que `image_props` en el teléfono. Se generan en `tiktok/rutinas/movimiento/` (vídeo IA de OpenRouter a partir
+de las dos fotos del Free Exercise DB) y se recomprimen para aquí; un clip nuevo es un slug nuevo, nada más.
+
+`tecnica.py` es la técnica en español por slug (frase + tres claves ≤ 33 caracteres), escrita a mano: no hay
+traducción automática de `exercise_details`. La lee también el generador de vídeos de TikTok, así que la ficha y el
+vídeo dicen lo mismo. `tests/test_movimiento_tecnica.py` exige un clip por ejercicio con foto de las rutinas
+incluidas y una técnica por clip.
+
+`videos_tiktok.py` guarda a mano el enlace de cada día publicado; un día sin vídeo no enseña el botón.
+
 ## Traps
 
 Things that break quietly if you do not know them:
@@ -914,11 +928,11 @@ Pinned to `flet[all]>=0.25,<0.30` — `flet[all]`, not plain `flet`, because web
 
 ## Tests
 
-`.venv/bin/python -m pytest -q` — **2112 tests**, `testpaths = ["tests"]`, `asyncio_mode = "auto"`:
+`.venv/bin/python -m pytest -q` — **2198 tests**, `testpaths = ["tests"]`, `asyncio_mode = "auto"`:
 
-`test_abdomen.py`, `test_agent.py`, `test_analytics.py`, `test_asset_manager.py`, `test_backup.py`, `test_catalogo.py`, `test_chart_baseline.py`, `test_column_migration.py`, `test_cuerpo.py`, `test_cuerpo3d.py`, `test_day_screen.py`, `test_data_view_counts.py`, `test_dialog_layout.py`, `test_draft_dates.py`, `test_draft_substitution.py`, `test_exercise_images.py`, `test_exercise_key.py`, `test_extras.py`, `test_flet_reconnect.py`, `test_fotos.py`, `test_gcal.py`, `test_gym_tools.py`, `test_health.py`, `test_help_dialog.py`, `test_history_notes.py`, `test_history_view.py`, `test_home_view.py`, `test_image_delivery.py`, `test_interfaz_en_espanol.py`, `test_layout_movil.py`, `test_medidas_y_objetivo.py`, `test_memoria.py`, `test_nombres_es.py`, `test_notificaciones.py`, `test_percent_table.py`, `test_prefill_por_fecha.py`, `test_profile_db_down.py`, `test_puente_dart.py`, `test_program_week.py`, `test_repaso.py`, `test_progression.py`, `test_routine_builder.py`, `test_rutinas_nuevas.py`, `test_session_duration.py`, `test_session_plan.py`, `test_set_types.py`, `test_shared_ui.py`, `test_smoke.py`, `test_sqlite_backend.py`, `test_storage_metrics.py`, `test_substitutions.py`, `test_theme.py`, `test_timer_sound.py`, `test_weight_trend.py`, `test_widget.py`, `test_workout_date.py`, `test_workout_draft.py`, `test_workout_exercise_date.py`, `test_workout_extras_view.py`, `test_workout_notes.py`, `test_workout_notes_swap.py`, `test_workout_plan_rows.py`, `test_workout_resume.py`, `test_workout_session_time.py`, `test_workout_tools.py`, `test_workout_zen.py`.
+`test_abdomen.py`, `test_agent.py`, `test_analytics.py`, `test_asset_manager.py`, `test_backup.py`, `test_catalogo.py`, `test_chart_baseline.py`, `test_column_migration.py`, `test_cuerpo.py`, `test_cuerpo3d.py`, `test_day_screen.py`, `test_data_view_counts.py`, `test_dialog_layout.py`, `test_draft_dates.py`, `test_draft_substitution.py`, `test_exercise_images.py`, `test_exercise_key.py`, `test_extras.py`, `test_flet_reconnect.py`, `test_fotos.py`, `test_gcal.py`, `test_gym_tools.py`, `test_health.py`, `test_help_dialog.py`, `test_history_notes.py`, `test_history_view.py`, `test_home_view.py`, `test_image_delivery.py`, `test_interfaz_en_espanol.py`, `test_layout_movil.py`, `test_medidas_y_objetivo.py`, `test_memoria.py`, `test_movimiento_tecnica.py`, `test_nombres_es.py`, `test_notificaciones.py`, `test_percent_table.py`, `test_prefill_por_fecha.py`, `test_profile_db_down.py`, `test_puente_dart.py`, `test_program_week.py`, `test_repaso.py`, `test_progression.py`, `test_routine_builder.py`, `test_rutinas_nuevas.py`, `test_session_duration.py`, `test_session_plan.py`, `test_set_types.py`, `test_shared_ui.py`, `test_smoke.py`, `test_sqlite_backend.py`, `test_storage_metrics.py`, `test_substitutions.py`, `test_theme.py`, `test_timer_sound.py`, `test_weight_trend.py`, `test_widget.py`, `test_workout_date.py`, `test_workout_draft.py`, `test_workout_exercise_date.py`, `test_workout_extras_view.py`, `test_workout_notes.py`, `test_workout_notes_swap.py`, `test_workout_plan_rows.py`, `test_workout_resume.py`, `test_workout_session_time.py`, `test_workout_tools.py`, `test_workout_zen.py`.
 
-A clean run is `2112 passed, 1 skipped` and needs **nothing installed but the dev group** — no Docker, no server. The single skip is a network test in `test_asset_manager.py` (opt in with `IRONFLET_NETWORK_TESTS=1`). Until 0.12 this section warned to judge a run by its skip count, because 211 tests — everything touching storage — skipped silently without PostgreSQL; that trap is gone with the server.
+A clean run is `2197 passed, 1 skipped` and needs **nothing installed but the dev group** — no Docker, no server. The single skip is a network test in `test_asset_manager.py` (opt in with `IRONFLET_NETWORK_TESTS=1`). Until 0.12 this section warned to judge a run by its skip count, because 211 tests — everything touching storage — skipped silently without PostgreSQL; that trap is gone with the server.
 
 `tests/conftest.py` gives each pytest process its own SQLite file in the system temp dir, for the same reason it used to create a database per pid: the fixtures wipe rows, and two concurrent runs deleting each other's data mid-query produced red runs with a different set of failures each time, in files unrelated to whatever was being changed.
 
