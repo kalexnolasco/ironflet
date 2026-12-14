@@ -48,8 +48,11 @@ BOT = RAIZ.parent / "agente" / "entrenador" / "entrenos.py"
 # por «Bench Press» y aquí es `Barbell Bench Press`— para que una sentadilla
 # hecha en PHUL caiga en el mismo historial que la de CambiaTuFísico. Si
 # CLAVES hubiera subido, alguna rutina habría abierto una historia paralela.
-CADENAS_ESPERADAS = 275
-CLAVES_ESPERADAS = 100
+# 2026-12-14: los seis planes de IronFlet (planes.py) suben CADENAS de 275 a 358 y CLAVES de 100 a 103: casi todo
+# con los nombres de siempre (una sentadilla de cualquier plan cae en el mismo historial); los tres nuevos,
+# `Close-Grip Bench Press`, `Flat Machine Press` y `Machine Row`, ya estaban en el catálogo y en EXERCISE_IMAGE.
+CADENAS_ESPERADAS = 358
+CLAVES_ESPERADAS = 103
 
 
 def cadenas_de_ejercicio() -> set[str]:

@@ -1,0 +1,46 @@
+"""Los planes de IronFlet (planes.py): todo lo que prescriben lo entiende la app."""
+
+import data  # noqa: F401 - primero: data registra los planes
+import planes
+from exercise_images import EXERCISE_IMAGE
+from exercises import exercise_key
+from progression import parse_scheme
+from tecnica import tecnica_de
+
+
+def _ejercicios():
+    for r in planes.PLANES:
+        for f in r.phases:
+            for d in r.days_for_phase(f.id):
+                for x in d.exercises:
+                    yield r, f, x
+
+
+def test_estan_en_la_app_y_delante():
+    assert [r.id for r in data.ROUTINES[: len(planes.PLANES)]] == [r.id for r in planes.PLANES]
+
+
+def test_cada_ejercicio_tiene_su_tecnica_y_su_esquema():
+    malos = [
+        x
+        for _, f, x in _ejercicios()
+        if exercise_key(x) not in EXERCISE_IMAGE
+        or not tecnica_de(exercise_key(x))
+        or "[" not in x
+        or not parse_scheme(x, f.scheme).is_known()
+    ]
+    assert malos == []
+
+
+def test_cada_plan_tiene_para_quien_y_dias_por_semana():
+    ids = {r.id for r in planes.PLANES}
+    assert set(planes.PARA_QUIEN) == ids == set(planes.DIAS_SEMANA)
+
+
+def test_las_fases_van_seguidas():
+    for r in planes.PLANES:
+        siguiente = 1
+        for f in r.phases:
+            primera, _, ultima = f.weeks.partition("-")
+            assert int(primera) == siguiente, (r.id, f.weeks)
+            siguiente = int(ultima or primera) + 1

@@ -471,7 +471,9 @@ def test_resolve_muscles_recovers_most_of_the_missing_keys():
     unknown = {k for k in keys if resolve_muscles(k).status == "unknown"}
     # Must equal CLAVES_ESPERADAS in tests/test_exercise_key.py, which carries
     # the recalculation command. Both are the collapsed key set of data.ROUTINES.
-    assert len(keys) == 100
+    # 2026-12-14: los planes de IronFlet (planes.py) prescriben tres nombres que ya estaban en el catálogo
+    # (`Close-Grip Bench Press`, `Flat Machine Press`, `Machine Row`): 100 → 103, con `unknown` igual.
+    assert len(keys) == 103
     # Recalculate: {k for k in keys if resolve_muscles(k).status == "unknown"}
     assert len(unknown) == 8
     assert "Bulgarian Split Squat" in unknown

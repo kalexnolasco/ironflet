@@ -143,7 +143,8 @@ def test_casi_todos_los_de_casa_son_nombres_que_alguna_rutina_usa():
     sueltos = [
         e.nombre for e in catalogo.todos() if e.de_la_casa and e.nombre.lower() not in conocidos
     ]
-    assert len(sueltos) == 4, f"esperaba 4 mitades de bi-set, hay {len(sueltos)}: {sueltos}"
+    # 2026-12-14: el plan de fuerza (planes.py) prescribe `Close-Grip Bench Press`, una de las cuatro: quedan 3.
+    assert len(sueltos) == 3, f"esperaba 3 mitades de bi-set, hay {len(sueltos)}: {sueltos}"
 
 
 def test_en_un_empate_de_slug_gana_el_nombre_que_se_prescribe():

@@ -8,6 +8,12 @@ usa [SemVer](https://semver.org/).
 
 ### Añadido
 
+- **Seis planes nuestros, uno por perfil** (`planes.py`): empezar desde cero,
+  ganar músculo intermedio y avanzado, fuerza, perder grasa sin perder músculo
+  y poco tiempo. Van delante del resto de rutinas en Ajustes.
+- **La web de los planes**, [gym.kalexnolasco.com](https://gym.kalexnolasco.com),
+  hecha con los mismos datos (`web/generar.py`) y publicada en GitHub Pages. Sin
+  fotos de ejercicios: las de Free Exercise DB no son de dominio público.
 - **Harness para trabajar con Claude Code, todo en español**: `AGENTS.md` como
   guía (sustituye a `CLAUDE.md`), siete skills en `docs/agents/` (centro,
   pantallas, datos, rutinas, emulador, versión e idioma), tres agentes en

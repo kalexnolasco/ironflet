@@ -1119,6 +1119,13 @@ ROUTINES: list[Routine] = [
 ]
 
 
+# Los planes de IronFlet (planes.py), los nuestros, van delante. planes.py importa las clases de aquí: se importa
+# siempre a través de data, nunca antes que él.
+from planes import PLANES  # noqa: E402
+
+ROUTINES[0:0] = PLANES
+
+
 _active_routine_id = "cambiatufisico"
 
 

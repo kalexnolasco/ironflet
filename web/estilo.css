@@ -130,6 +130,7 @@ main > section { margin-top: 56px; }
 
 .ejercicio { display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--borde); }
 .ejercicio:last-child { border-bottom: 0; }
+.ejercicio.sin-clip { grid-template-columns: 1fr; }
 .clip { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; border: 1px solid var(--borde); background: var(--hundido); display: block; }
 .ejercicio .cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .ejercicio strong { font-size: 1.05rem; }
@@ -141,10 +142,10 @@ main > section { margin-top: 56px; }
   .clip { width: 72px; height: 72px; }
 }
 
-.rotacion .tabla { overflow-x: auto; border: var(--marco); border-radius: var(--radio); background: var(--blanco); }
-.rotacion table { border-collapse: collapse; width: 100%; min-width: 36rem; font-size: 0.92rem; }
-.rotacion th, .rotacion td { padding: 10px 12px; border-bottom: 1px solid var(--borde); text-align: left; }
-.rotacion thead th { font-family: var(--mono); font-size: 0.75rem; background: var(--hundido); }
+.rotacion .tabla, .comparar .tabla { overflow-x: auto; border: var(--marco); border-radius: var(--radio); background: var(--blanco); }
+.rotacion table, .comparar table { border-collapse: collapse; width: 100%; min-width: 36rem; font-size: 0.92rem; }
+.rotacion th, .rotacion td, .comparar th, .comparar td { padding: 10px 12px; border-bottom: 1px solid var(--borde); text-align: left; }
+.rotacion thead th, .comparar thead th { font-family: var(--mono); font-size: 0.75rem; background: var(--hundido); }
 .rotacion tbody th { font-family: var(--mono); font-size: 0.75rem; white-space: nowrap; }
 
 footer { border-top: var(--marco); padding: 24px 16px 40px; font-size: 0.88rem; color: var(--tinta-2); max-width: 68rem; margin: 0 auto; }
@@ -152,3 +153,10 @@ footer p { margin: 0 0 8px; }
 
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+.comparar td { vertical-align: top; }
+.comparar td:nth-child(2), .comparar td:nth-child(3), .comparar td:nth-child(4) { font-family: var(--mono); text-align: center; }
+.comparar tbody th { font-weight: 800; white-space: nowrap; }
+.comparar tbody th a { color: var(--verde); }
+.comparar tbody tr:last-child > * { border-bottom: 0; }
+.tarjeta .chip { align-self: flex-start; margin-bottom: 10px; }

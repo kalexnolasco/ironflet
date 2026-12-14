@@ -5,7 +5,7 @@ name: Web
 on:
   push:
     branches: [main]
-    paths: ["web/**", "data.py", "nombres_es.py", "tecnica.py", "set_types.py", "progression.py", "exercises.py", "exercise_images.py", "assets/movimiento/**", "assets/fonts/**", "VERSION", ".github/workflows/web.yml"]
+    paths: ["web/**", "planes.py", "data.py", "nombres_es.py", "tecnica.py", "set_types.py", "progression.py", "exercises.py", "exercise_images.py", "assets/movimiento/**", "assets/fonts/**", "VERSION", ".github/workflows/web.yml"]
   workflow_dispatch:
 
 permissions:

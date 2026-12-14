@@ -39,11 +39,14 @@ datos viven en tu móvil.**
 Descarga el APK de [Releases](https://github.com/kalexnolasco/ironflet/releases)
 desde el móvil y ábrelo (Android te pedirá permitir instalar desde el navegador).
 
-## La web del plan
+## La web y los planes
 
-[gym.kalexnolasco.com](https://gym.kalexnolasco.com) enseña las mismas rutinas que la pestaña Plan, fase a fase,
-con la clave y el clip de cada ejercicio. `web/generar.py` la hace con los datos de la app (`python3 web/generar.py`
-la deja en `web/_site/`) y el flujo `Web` la publica en GitHub Pages en cada cambio de `main`.
+[gym.kalexnolasco.com](https://gym.kalexnolasco.com) enseña los seis planes de IronFlet (`planes.py`), uno por
+perfil: empezar desde cero, ganar músculo (intermedio y avanzado), fuerza, perder grasa sin perder músculo y poco
+tiempo. Son nuestros, con sus tablas completas, y la app los lleva delante del resto de rutinas. `web/generar.py`
+hace la web con los mismos datos (`python3 web/generar.py` la deja en `web/_site/`) y el flujo `Web` la publica en
+GitHub Pages en cada cambio de `main`. La web no lleva fotos de ejercicios: las de Free Exercise DB no son de dominio
+público (su README lo avisa), solo sus datos.
 
 ## Vídeos
 
