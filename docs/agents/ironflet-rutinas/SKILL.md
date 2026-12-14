@@ -1,6 +1,6 @@
 ---
 name: ironflet-rutinas
-description: "Rutinas y ejercicios de IronFlet: las 8 rutinas de data.py (Routine, fases, days_by_phase, esquemas [4×8-10]), el catálogo de 875 ejercicios (catalogo.py, Free Exercise DB), los nombres en español (nombres_es.py), «La clave» de técnica (tecnica.py), los clips en movimiento dentro de la APK (movimiento.py, assets/movimiento/), las fotos (exercise_images.py) y los enlaces a los vídeos de TikTok de @alex.nolasc (videos_tiktok.py). Úsala para «añade una rutina», «añade un ejercicio», «este nombre sale en inglés», «falta la técnica», «enlaza el vídeo del día»."
+description: "Rutinas y ejercicios de IronFlet: las 8 rutinas de data.py (Routine, fases, days_by_phase, esquemas [4×8-10]), el catálogo de 875 ejercicios (catalogo.py, Free Exercise DB), los nombres en español (nombres_es.py), «La clave» de técnica (tecnica.py), los dibujos en movimiento dentro de la APK (scripts/dibujar_ejercicios.py, movimiento.py, assets/movimiento/), el mapa nombre → slug (exercise_images.py) y los enlaces a los vídeos de TikTok de @alex.nolasc (videos_tiktok.py). Úsala para «añade una rutina», «añade un ejercicio», «este nombre sale en inglés», «falta la técnica», «enlaza el vídeo del día»."
 when_to_use: "Antes de editar data.py, catalogo.py, nombres_es.py, tecnica.py, movimiento.py, videos_tiktok.py o exercise_images.py."
 ---
 
@@ -29,15 +29,16 @@ Una cadena de ejercicio puede llevar esquema y etiquetas: `"Squat [5×12,10,8,8,
 
 ### Añadir un ejercicio
 
-- Nombre inglés canónico y, si tiene foto, su slug en `exercise_images.EXERCISE_IMAGE` (Free Exercise
-  DB). Un nombre compuesto (`+`, `SS:`) no lleva foto, a propósito.
+- Nombre inglés canónico y su slug en `exercise_images.EXERCISE_IMAGE`. Un nombre compuesto (`+`, `SS:`) no
+  lleva dibujo, a propósito.
 - Su nombre en español en `nombres_es.EXACTOS` (o que lo componga bien `_componer`).
 - Su técnica en `tecnica.TECNICA[slug]`: una frase y **tres claves de ≤ 33 caracteres**, escritas a
   mano. Con técnica, la ficha no enseña el paso a paso en inglés.
-- Su clip: `assets/movimiento/<slug>.webp` (WebP animado, 280 px, ~10 fps). Se generan en
-  `~/Documents/20-Areas/Personal/tiktok/rutinas/movimiento/` con OpenRouter: **gastar créditos necesita
-  el sí de Alex**.
-- `tests/test_movimiento_tecnica.py` exige clip y técnica para cada ejercicio con foto de las rutinas.
+- Su dibujo: posturas A y B en `scripts/dibujar_ejercicios.py` (`EJ[slug]`), y
+  `.venv/bin/python scripts/dibujar_ejercicios.py <slug>` escribe `assets/movimiento/<slug>.webp`. Nada de fotos ni
+  vídeos de terceros.
+- `tests/test_movimiento_tecnica.py` y `tests/test_exercise_images.py` exigen dibujo y técnica para cada ejercicio
+  con slug de las rutinas.
 
 ## Español
 

@@ -1,10 +1,9 @@
 """Los 876 ejercicios de la Free Exercise DB, buscables desde la app.
 
-Alex pidió «más ejercicios, pueden haber miles». La sorpresa fue que ya
-estaban: la app lleva desde 0.6 bajando imágenes de
-[Free Exercise DB](https://github.com/yuhonas/free-exercise-db) (Unlicense,
-dominio público) — 876 movimientos con músculo, equipo, nivel y foto. Lo que
-faltaba no era la fuente, era que la app los conociese: `EXERCISE_CATALOG`
+Alex pidió «más ejercicios, pueden haber miles». Los datos (no las fotos) de
+[Free Exercise DB](https://github.com/yuhonas/free-exercise-db) son Unlicense:
+876 movimientos con músculo, equipo y nivel. Lo que faltaba era que la app los
+conociese: `EXERCISE_CATALOG`
 lista 67 nombres escritos a mano y ese era todo el vocabulario del selector.
 
 ## Qué viaja en el APK y qué no
@@ -13,9 +12,9 @@ lista 67 nombres escritos a mano y ese era todo el vocabulario del selector.
 mecánica. **Las instrucciones se quedaron fuera** (700 de los 873 KB del
 original) porque no las pinta nadie todavía.
 
-Las **imágenes no viajan**: 876 × 2 fotos × 72 KB son 126 MB, cuatro veces
-más grande que la app entera. Se bajan una a una la primera vez que hacen
-falta, por el camino que `asset_manager` ya tenía para reparar el tarball.
+Las **fotos de la base no se usan**: su README avisa de que no son de dominio
+público. Los ejercicios de las rutinas llevan nuestro dibujo
+(`assets/movimiento`); los demás del catálogo, un icono.
 
 ## La regla que evita partir el historial
 
@@ -323,9 +322,8 @@ def por_nombre(nombre: str) -> Ejercicio | None:
 def slug_de(nombre: str) -> str:
     """El slug de la imagen para un nombre, mirando primero la tabla de casa.
 
-    `exercise_images.image_props` sigue siendo quien decide cómo se pinta; esto
-    solo resuelve el slug para los ejercicios que solo conoce el catálogo
-    grande, que no están en `EXERCISE_IMAGE`.
+    Resuelve también los ejercicios que solo conoce el catálogo grande, que no
+    están en `EXERCISE_IMAGE`.
     """
     from exercise_images import EXERCISE_IMAGE
 

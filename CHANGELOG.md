@@ -12,8 +12,11 @@ usa [SemVer](https://semver.org/).
   ganar músculo intermedio y avanzado, fuerza, perder grasa sin perder músculo
   y poco tiempo. Van delante del resto de rutinas en Ajustes.
 - **La web de los planes**, [gym.kalexnolasco.com](https://gym.kalexnolasco.com),
-  hecha con los mismos datos (`web/generar.py`) y publicada en GitHub Pages. Sin
-  fotos de ejercicios: las de Free Exercise DB no son de dominio público.
+  hecha con los mismos datos (`web/generar.py`) y publicada en GitHub Pages, con
+  los mismos dibujos de los ejercicios que la app.
+- **Dibujos propios de los ejercicios** (`scripts/dibujar_ejercicios.py`): un
+  muñeco de líneas en tinta y verde hace una repetición de cada uno de los 70
+  ejercicios. Sustituyen a los clips sacados de las fotos de Free Exercise DB.
 - **Harness para trabajar con Claude Code, todo en español**: `AGENTS.md` como
   guía (sustituye a `CLAUDE.md`), siete skills en `docs/agents/` (centro,
   pantallas, datos, rutinas, emulador, versión e idioma), tres agentes en
@@ -22,6 +25,14 @@ usa [SemVer](https://semver.org/).
   antes de `git push`, una release o gastar OpenRouter. `tests/test_harness.py`
   los vigila.
 - `scripts/emulador/`: arrancar, instalar, capturar y tocar en el emulador.
+
+### Quitado
+
+- **Las fotos de Free Exercise DB**: ni en la app ni en la web. Su README avisa
+  de que no son de dominio público (solo los datos lo son). Fuera también su
+  descarga (`asset_manager.py`), el paquete de la release
+  (`scripts/build_exercise_bundle.py`) y sus tests. Los clips pasan de 14 MB a
+  unos 2 MB.
 
 ### Arreglado
 

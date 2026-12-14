@@ -1,10 +1,9 @@
 """El ejercicio en movimiento: un WebP animado por ejercicio, dentro de la APK.
 
-Los 70 ejercicios de las rutinas incluidas tienen un clip corto (ida y vuelta = una repetición) hecho a partir de
-las dos fotos del Free Exercise DB (dominio público). Pesan 14 MB en total (280 px, 10 fps), así que viajan en
-`assets/movimiento/<slug>.webp` y no se descargan: a diferencia de `assets/exercises/` (que se baja en tiempo de
-ejecución a otro directorio, ver `exercise_images.py`), esta carpeta **no** está en `app.exclude` y llega al
-teléfono junto al código.
+Los 70 ejercicios de las rutinas incluidas tienen un clip corto (ida y vuelta = una repetición): un muñeco de
+líneas dibujado por nosotros con `scripts/dibujar_ejercicios.py`, en la tinta y el verde de la app. No hay fotos de
+terceros. Pesan unos 2 MB en total (300 × 210 px), viajan en `assets/movimiento/<slug>.webp` (esta carpeta **no**
+está en `app.exclude`) y no se descarga nada.
 
 Se pintan en base64, igual que las fotos en la APK: es lo que está verificado que Android dibuja (una URL relativa
 a assets no se resuelve en la APK, trampa 10). Flutter anima el WebP solo.

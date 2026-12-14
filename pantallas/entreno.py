@@ -17,12 +17,12 @@ import flet as ft
 
 import nombres_es
 import sesion as S
-from exercise_images import image_props
 from movimiento import clip_props
 from pantallas.comun import aviso, confirmar
 from set_types import SetType
 from theme import (
     MARCO,
+    PAPEL,
     C,
     Radius,
     boton,
@@ -702,13 +702,13 @@ class Entreno:
 
     # ── pintar ──
     def _media(self, clave: str) -> ft.Control:
-        props = clip_props(clave) or image_props(clave, thumb=True)
+        props = clip_props(clave)
         if not props:
             contenido = ft.Icon(ft.Icons.FITNESS_CENTER, color=C.text_muted, size=30)
         else:
             contenido = ft.Image(
                 **props,
-                fit=ft.ImageFit.COVER,
+                fit=ft.ImageFit.CONTAIN,
                 width=96,
                 height=96,
                 gapless_playback=True,
@@ -720,7 +720,7 @@ class Entreno:
             content=contenido,
             width=96,
             height=96,
-            bgcolor=C.bg_sunken,
+            bgcolor=PAPEL.bg_page if props else C.bg_sunken,
             border=ft.border.all(MARCO, C.border_strong),
             border_radius=Radius.md,
             clip_behavior=ft.ClipBehavior.ANTI_ALIAS,

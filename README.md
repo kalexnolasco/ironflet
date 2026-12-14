@@ -45,8 +45,7 @@ desde el móvil y ábrelo (Android te pedirá permitir instalar desde el navegad
 perfil: empezar desde cero, ganar músculo (intermedio y avanzado), fuerza, perder grasa sin perder músculo y poco
 tiempo. Son nuestros, con sus tablas completas, y la app los lleva delante del resto de rutinas. `web/generar.py`
 hace la web con los mismos datos (`python3 web/generar.py` la deja en `web/_site/`) y el flujo `Web` la publica en
-GitHub Pages en cada cambio de `main`. La web no lleva fotos de ejercicios: las de Free Exercise DB no son de dominio
-público (su README lo avisa), solo sus datos.
+GitHub Pages en cada cambio de `main`. Cada ejercicio se ve con nuestro dibujo en movimiento, el mismo que en la app.
 
 ## Vídeos
 
@@ -67,7 +66,8 @@ make apk     # el APK de Android
 La guía técnica (arquitectura, estilo y trampas conocidas) está en
 [AGENTS.md](AGENTS.md), con sus skills en `docs/agents/`; los cambios, en [CHANGELOG.md](CHANGELOG.md).
 
-Las fotos de los ejercicios son de [Free Exercise DB](https://github.com/yuhonas/free-exercise-db)
-(dominio público). Letras Bricolage Grotesque y Martian Mono (OFL).
+Los dibujos de los ejercicios son nuestros (`scripts/dibujar_ejercicios.py`); no hay fotos de terceros. El catálogo
+de 875 ejercicios usa los datos de [Free Exercise DB](https://github.com/yuhonas/free-exercise-db) (Unlicense), no sus
+fotos. Letras Bricolage Grotesque y Martian Mono (OFL).
 
 Licencia MIT.

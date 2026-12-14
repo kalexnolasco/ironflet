@@ -18,11 +18,10 @@ import flet as ft
 from exercise_details import ES_META as _ES_META
 from exercise_details import ES_MUSCULO as _ES_MUSCULO
 from exercise_details import details_for
-from exercise_images import image_props
 from movimiento import clip_props
 from nombres_es import ejercicio as nombre_es
 from tecnica import tecnica_de
-from theme import C
+from theme import PAPEL, C
 from views.shared_ui import dialog_height, dialog_width
 
 #: Ceiling for the body, not a size: `dialog_height` cuts it to the window.
@@ -40,12 +39,13 @@ _IMAGE_H = 180
 
 
 def _media(props: dict, en_movimiento: bool) -> ft.Control:
-    """La foto o el clip, con la etiqueta «en movimiento» cuando es el clip."""
+    """El dibujo en movimiento, con su etiqueta."""
     if not props:
         return ft.Container()
     imagen = ft.Image(
         **props,
-        fit=ft.ImageFit.COVER,
+        # CONTAIN: el dibujo entero, sin recortar; el papel del dibujo rellena el resto.
+        fit=ft.ImageFit.CONTAIN,
         # `float("inf")` is Flet's "fill the parent", which is the opposite of
         # a pinned width: the photo follows the dialog.
         width=float("inf"),
@@ -72,7 +72,7 @@ def _media(props: dict, en_movimiento: bool) -> ft.Control:
         )
     return ft.Container(
         content=ft.Stack(capas, height=_IMAGE_H),
-        bgcolor=C.bg_sunken,
+        bgcolor=PAPEL.bg_page,  # el papel del dibujo, también en el tema oscuro
         border_radius=10,
         clip_behavior=ft.ClipBehavior.ANTI_ALIAS,
     )
@@ -124,12 +124,8 @@ def build_exercise_detail(page, key: str) -> ft.AlertDialog | None:
     det = details_for(key)
     if not det:
         return None
-    # `image_props`, not `image_for`: on the phone an assets-relative URL
-    # resolves to nothing and the photo is a silent grey box. See the delivery
-    # note in exercise_images.py.
-    img_props = image_props(key)
-    # El clip manda sobre la foto: es la misma persona, moviéndose. Va dentro
-    # de la APK (movimiento.py), así que no depende de ninguna descarga.
+    # El dibujo en movimiento, dentro de la APK (movimiento.py): no depende de
+    # ninguna descarga.
     clip = clip_props(key)
     tecnica = tecnica_de(key)
 
@@ -183,7 +179,7 @@ def build_exercise_detail(page, key: str) -> ft.AlertDialog | None:
 
     body = ft.Column(
         [
-            _media(clip or img_props, en_movimiento=bool(clip)),
+            _media(clip, en_movimiento=bool(clip)),
             ft.Container(height=10),
             chips_row,
             ft.Container(height=10),

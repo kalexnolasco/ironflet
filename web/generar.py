@@ -21,6 +21,7 @@ sys.path.insert(0, str(RAIZ))
 import data  # noqa: E402, F401 - primero: data registra los planes (planes.py se importa a través de él)
 import nombres_es  # noqa: E402
 from exercises import exercise_key  # noqa: E402
+from movimiento import ruta_clip  # noqa: E402
 from planes import DIAS_SEMANA, PARA_QUIEN, PLANES  # noqa: E402
 from progression import parse_scheme  # noqa: E402
 from set_types import describir_descanso, describir_esquema  # noqa: E402
@@ -36,8 +37,9 @@ e = html.escape
 
 
 def clip(clave: str) -> str | None:
-    """Ninguna foto: las de Free Exercise DB no son de dominio público (su README lo avisa: solo los datos lo son)."""
-    return None
+    """El fichero del dibujo en movimiento del ejercicio (`scripts/dibujar_ejercicios.py`), o None si no tiene."""
+    ruta = ruta_clip(clave)
+    return ruta.name if ruta else None
 
 
 def pagina(titulo: str, descripcion: str, cuerpo: str, raiz: str, canonica: str) -> str:
@@ -80,7 +82,7 @@ def fila(k: int, raw: str, fase) -> str:
     tec = tecnica_de(clave)
     archivo = clip(clave)
     media = (
-        f'<img class="clip" src="../../movimiento/{e(archivo)}" alt="{e(nombre)}, en movimiento" loading="lazy" width="96" height="96">'
+        f'<img class="clip" src="../../movimiento/{e(archivo)}" alt="{e(nombre)}, en movimiento" loading="lazy" width="120" height="84">'
         if archivo
         else ""
     )

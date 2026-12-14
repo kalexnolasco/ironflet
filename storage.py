@@ -109,9 +109,7 @@ def sqlite_path() -> Path:
     """Absolute path of the mobile database file.
 
     `FLET_APP_STORAGE_DATA` is the app-private directory Flet guarantees is
-    writable and survives app updates — the same variable `asset_manager.py`
-    uses, resolved the same way, so the downloaded exercise frames and the
-    database end up under one root. Falls back to the working directory when
+    writable and survives app updates. Falls back to the working directory when
     the variable is absent (running from source), which is where a developer
     would look for it anyway.
     """

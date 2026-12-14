@@ -144,12 +144,8 @@ app.module = "main"
 # ship the other four. A new package directory needs its `__pycache__` added
 # here by hand.
 #
-# `assets/exercises` is excluded on purpose and is NOT an oversight: those
-# 9.2 MB are downloaded at runtime by asset_manager.py, which on Android reads
-# them from `FLET_APP_STORAGE_DATA/assets/exercises` — a different, writable
-# path that the bundled copy never satisfies. Shipping them would be dead
-# weight the app cannot read, and would also make the APK size depend on
-# whether whoever built it happened to have run the downloader first.
+# `assets/exercises` held third-party photos the app no longer uses; it stays
+# excluded so a stale local copy can never ride along in the APK.
 app.exclude = [
     ".venv",
     ".git",
