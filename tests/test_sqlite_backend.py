@@ -103,8 +103,8 @@ def test_json_sets_survive_verbatim(store):
     tripped through `json.dumps`/`json.loads`. Floats must not become strings,
     ints must not become floats, and the optional `rir`/`type` keys — absent on
     everything the Telegram coach writes — must come back exactly as stored.
-    The unknown key is deliberate: `CLAUDE.md` requires readers to tolerate keys
-    they do not know, so the column must not drop them either.
+    The unknown key is deliberate: readers must tolerate keys they do not know
+    (skill `ironflet-datos`), so the column must not drop them either.
     """
     sets = [
         {"weight": 60.0, "reps": 10, "type": "warmup"},

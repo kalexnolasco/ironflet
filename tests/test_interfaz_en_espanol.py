@@ -18,7 +18,7 @@ falsos positivos con los nombres de ejercicio, que están en inglés a propósit
 
 ## Lo que está en inglés a propósito
 
-Lo dice `CLAUDE.md` y la trampa 22 lo repite: nombres de ejercicios y sus
+Lo dicen `AGENTS.md` (trampa 2) y la skill `ironflet-idioma`: nombres de ejercicios y sus
 claves, `TrainingDay.name`, las claves de tipo de serie, las cadenas
 `scheme`/`rest` de las fases. Nada de eso pasa por los argumentos que este
 fichero mira, salvo cuando una vista los pinta — y para eso están

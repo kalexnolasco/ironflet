@@ -78,7 +78,7 @@ classifiers = [
 # `sqlalchemy` is pure Python, `flet` ships its own native side through the
 # Flutter half, and `sqlite3` is in the stdlib CPython that serious-python
 # embeds. Adding anything with a `.so` puts the bet back — check
-# https://pypi.flet.dev/ FIRST, and see trap #23 in CLAUDE.md.
+# https://pypi.flet.dev/ FIRST, and see trap 10 in AGENTS.md.
 #
 # NO API KEY IS COMPILED IN. An APK is a zip; `unzip` plus `strings` reads any
 # constant out of it in seconds. Alex types his OpenRouter key once into
@@ -161,6 +161,13 @@ app.exclude = [
     # of the Python app, so shipping its 1.2 MB of Dart inside app.zip would be
     # dead weight on the phone.
     "build_template",
+    # Lo que no es la app: el harness de Claude Code, su documentación, las
+    # herramientas de desarrollo y `dist/`, donde se dejan las APK hechas
+    # (una APK dentro de la siguiente le sumó 39 MB).
+    ".claude",
+    "docs",
+    "dist",
+    "scripts",
     "tests",
     "uv.lock",
     "__pycache__",

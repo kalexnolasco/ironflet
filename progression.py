@@ -71,7 +71,7 @@ from typing import Any
 # project's single policy for reading rows written by three different programs
 # (this app, the Telegram coach, restored backups). Re-implementing them here
 # would mean two float-coercion policies that must agree forever — precisely the
-# duplication CLAUDE.md keeps warning about. Import, do not copy.
+# duplication this project avoids. Import, do not copy.
 from analytics import _as_date, _field, _num
 from analytics import working_sets as _working_sets
 from exercises import exercise_key
@@ -599,7 +599,7 @@ _EQUIPMENT_PATTERNS: tuple[tuple[Equipment, tuple[tuple[str, ...], ...]], ...] =
 #:
 #: A keyword list rather than `analytics.resolve_muscles`, on purpose: the
 #: details table has real holes (Bulgarian Split Squat maps to nothing at all,
-#: by design — see CLAUDE.md), and a silent miss there would hand a squat the
+#: by design — see substitutions.py), and a silent miss there would hand a squat the
 #: upper-body increment. A wrong increment is a wrong bar; a keyword list is
 #: at least visible and testable.
 _LOWER_BODY_TOKENS: tuple[tuple[str, ...], ...] = (
@@ -912,7 +912,7 @@ def _set_weight(one_set: dict) -> float:
     """A set's load. Missing or unparseable reads as 0 — i.e. bodyweight.
 
     Rows written by the Telegram coach are not guaranteed to carry every key
-    (CLAUDE.md trap 4), and a pull-up logged with no weight is a real set.
+    (old rows and restored backups may lack one), and a pull-up logged with no weight is a real set.
     """
     value = _num(one_set.get("weight"))
     return float(value) if value is not None and value > 0 else 0.0

@@ -34,8 +34,11 @@ assets/exercises/
 .vscode/
 *.swp
 
-# Local Claude Code config (skills, scheduled tasks, etc.)
-.claude/
+# Claude Code: el harness compartido va en git; lo personal, no
+.claude/settings.local.json
+.claude/scheduled_tasks*
+.claude/worktrees/
+.claude/hooks/__pycache__/
 
 # macOS
 .DS_Store

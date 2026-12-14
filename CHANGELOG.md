@@ -4,6 +4,29 @@ Todos los cambios notables de IronFlet.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/) y el proyecto
 usa [SemVer](https://semver.org/).
 
+## [Sin publicar]
+
+### Añadido
+
+- **Harness para trabajar con Claude Code, todo en español**: `AGENTS.md` como
+  guía (sustituye a `CLAUDE.md`), siete skills en `docs/agents/` (centro,
+  pantallas, datos, rutinas, emulador, versión e idioma), tres agentes en
+  `.claude/agents/` (revisor, probador en el emulador y revisor de rutinas) y
+  hooks que bloquean `--no-verify`, `git add -A` y el APK de dos ABI, y preguntan
+  antes de `git push`, una release o gastar OpenRouter. `tests/test_harness.py`
+  los vigila.
+- `scripts/emulador/`: arrancar, instalar, capturar y tocar en el emulador.
+
+### Arreglado
+
+- El APK ya no empaqueta lo que no es la app: `dist/` (una APK hecha dentro de la
+  siguiente le sumaba 39 MB), `docs/`, `.claude/` y `scripts/`.
+
+### Quitado
+
+- `scripts/probar_en_emulador.sh` (paquete y SDK viejos), `scripts/forja.mjs` y
+  `scripts/claves.json` (el cuerpo 3D ya no está en la app).
+
 ## [1.0.0] — 2026-12-12
 
 **IronFlet nuevo entero: solo entrenar, con tu estilo, y sin perder ni una serie.**

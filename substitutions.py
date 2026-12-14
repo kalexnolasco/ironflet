@@ -12,8 +12,8 @@ Three things live here and nothing else does:
    exercises are equivalent when they train the same muscles through the same
    kind of movement; the derivation and its exceptions are documented below.
 2. **The scope** (`Scope.TODAY` / `Scope.PHASE`), persisted in `preferencias`
-   as JSON under one key. No new column, no migration — see CLAUDE.md on why
-   adding one is a two-repository operation.
+   as JSON under one key. No new column, no migration — a column must be
+   nullable and go through `add_missing_columns()` (AGENTS.md, trap 8).
 3. **What to show when the substitute has no history**, which is the normal
    case and, right now, the only case: nothing has been logged yet.
 
@@ -102,8 +102,7 @@ class Scope(str, Enum):
 
 #: Patterns assigned by hand, because the derivation cannot reach them.
 #:
-#: * Bulgarian Split Squat has no entry at all. CLAUDE.md records why it has no
-#:   image: the 500-exercise source catalogue has no such movement, and a
+#: * Bulgarian Split Squat has no entry at all, and no image: the 500-exercise source catalogue has no such movement, and a
 #:   confidently wrong photo is worse than none. Without this line it can
 #:   neither be substituted nor offered, which would be a silent hole in a
 #:   routine that prescribes it.

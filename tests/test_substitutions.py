@@ -250,7 +250,7 @@ def test_combination_entries_neither_offer_nor_accept():
 
 
 def test_bulgarian_split_squat_is_classified_by_hand():
-    """It has no entry in the details table at all — CLAUDE.md says why."""
+    """It has no entry in the details table at all — substitutions.py says why."""
     from exercise_details import details_for
 
     assert details_for("Bulgarian Split Squat") is None

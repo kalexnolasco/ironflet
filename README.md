@@ -56,7 +56,7 @@ make apk     # el APK de Android
 ```
 
 La guía técnica (arquitectura, estilo y trampas conocidas) está en
-[CLAUDE.md](CLAUDE.md); los cambios, en [CHANGELOG.md](CHANGELOG.md).
+[AGENTS.md](AGENTS.md), con sus skills en `docs/agents/`; los cambios, en [CHANGELOG.md](CHANGELOG.md).
 
 Las fotos de los ejercicios son de [Free Exercise DB](https://github.com/yuhonas/free-exercise-db)
 (dominio público). Letras Bricolage Grotesque y Martian Mono (OFL).
