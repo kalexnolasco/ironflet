@@ -1,0 +1,41 @@
+# La web del plan (gym.kalexnolasco.com): web/generar.py la hace con los datos de la app y GitHub Pages la sirve.
+# DNS: un registro CNAME «gym» -> kalexnolasco.github.io en el registrador del dominio.
+name: Web
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", "data.py", "nombres_es.py", "tecnica.py", "set_types.py", "progression.py", "exercises.py", "exercise_images.py", "assets/movimiento/**", "assets/fonts/**", "VERSION", ".github/workflows/web.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python3 web/generar.py _site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

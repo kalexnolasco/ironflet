@@ -42,3 +42,6 @@ assets/exercises/
 
 # macOS
 .DS_Store
+
+# La web generada (web/generar.py)
+web/_site/

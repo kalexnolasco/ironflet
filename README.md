@@ -39,6 +39,12 @@ datos viven en tu móvil.**
 Descarga el APK de [Releases](https://github.com/kalexnolasco/ironflet/releases)
 desde el móvil y ábrelo (Android te pedirá permitir instalar desde el navegador).
 
+## La web del plan
+
+[gym.kalexnolasco.com](https://gym.kalexnolasco.com) enseña las mismas rutinas que la pestaña Plan, fase a fase,
+con la clave y el clip de cada ejercicio. `web/generar.py` la hace con los datos de la app (`python3 web/generar.py`
+la deja en `web/_site/`) y el flujo `Web` la publica en GitHub Pages en cada cambio de `main`.
+
 ## Vídeos
 
 Cada día de la rutina CambiaTuFísico tiene su vídeo con la técnica en

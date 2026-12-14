@@ -169,6 +169,8 @@ app.exclude = [
     "dist",
     "scripts",
     "tests",
+    # la web del plan (gym.kalexnolasco.com): se publica aparte
+    "web",
     "uv.lock",
     "__pycache__",
     "pantallas/__pycache__",
