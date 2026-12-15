@@ -6,6 +6,10 @@ usa [SemVer](https://semver.org/).
 
 ## [Sin publicar]
 
+## [1.1.0] — 2026-12-15
+
+**Seis planes nuestros, uno por perfil, y dibujos propios de cada ejercicio, sin fotos de terceros.**
+
 ### Añadido
 
 - **Seis planes nuestros, uno por perfil** (`planes.py`): empezar desde cero,

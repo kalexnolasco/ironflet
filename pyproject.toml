@@ -1,6 +1,6 @@
 [project]
 name = "ironflet"
-version = "1.0.0"
+version = "1.1.0"
 description = "App de Android para entrenar en el gimnasio: tu rutina, cada serie guardada al momento y tu progreso. Python + Flet, todo local."
 readme = "README.md"
 license = { file = "LICENSE" }
