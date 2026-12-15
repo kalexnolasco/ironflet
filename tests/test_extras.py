@@ -191,13 +191,16 @@ def test_sin_dia_no_hay_nada_que_ampliar(store):
 # ── el borrador, donde se perderían las series ───────────────────────────
 
 
-def test_el_borrador_conserva_las_series_de_un_extra(store):
+def test_el_borrador_conserva_las_series_de_un_extra(store, monkeypatch):
     """El fallo que este módulo casi mete: `fit_to_routine` tira las filas cuya
     clave no esté en la rutina, y un extra nunca lo está. Sin `extra_keys`, dos
     series escritas en un extra desaparecían al reabrir la app — en silencio,
     porque perder un borrador se lee como «no había nada guardado»."""
+    import data
     from workout_draft import WorkoutDraft, fit_to_routine
 
+    # Una rutina retirada sigue resolviendo borradores: el test la fija, ya no es la de por defecto.
+    monkeypatch.setattr(data, "_active_routine_id", "cambiatufisico")
     borrador = WorkoutDraft(
         routine_id="cambiatufisico",
         phase_id=1,

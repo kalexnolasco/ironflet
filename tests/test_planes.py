@@ -44,3 +44,19 @@ def test_las_fases_van_seguidas():
             primera, _, ultima = f.weeks.partition("-")
             assert int(primera) == siguiente, (r.id, f.weeks)
             siguiente = int(ultima or primera) + 1
+
+
+def test_la_app_solo_ofrece_nuestros_planes():
+    """Las rutinas viejas siguen en el código (historial, copias), pero no se eligen."""
+    ofrecidas = [r.id for r in data.ofrecidas()]
+    assert ofrecidas == [r.id for r in planes.PLANES]
+    assert "cambiatufisico" in data.RETIRADAS
+    assert not any("cambia" in r.name.lower() for r in data.ofrecidas())
+
+
+def test_una_rutina_retirada_pasa_al_plan_por_defecto():
+    assert data.rutina_vigente("cambiatufisico") == data.PLAN_POR_DEFECTO
+    assert data.rutina_vigente(None) == data.PLAN_POR_DEFECTO
+    assert data.rutina_vigente("no-existe") == data.PLAN_POR_DEFECTO
+    assert data.rutina_vigente("if-fuerza") == "if-fuerza"
+    assert data.PLAN_POR_DEFECTO in {r.id for r in planes.PLANES}

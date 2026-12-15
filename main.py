@@ -17,7 +17,7 @@ import flet as ft
 
 import flet_reconnect
 import sesion as S
-from data import set_active_routine
+from data import rutina_vigente, set_active_routine
 from routine_builder import ensure_tables, sync_user_routines
 from storage import Storage
 from theme import MARCO, THEME_PREF, C, Radius, apply_theme, mono, palette_for
@@ -191,7 +191,13 @@ def main(page: ft.Page):
     _release_previous_session(store)
     ensure_tables(store)
     sync_user_routines(store)
-    set_active_routine(store.get_pref("routine", "cambiatufisico") or "cambiatufisico")
+    guardada = store.get_pref("routine")
+    vigente = rutina_vigente(guardada)
+    if vigente != guardada:
+        # Una rutina retirada (o ninguna): pasa a nuestro plan por defecto y empieza por su primera fase.
+        store.set_pref("routine", vigente)
+        S.fijar_fase(store, None)
+    set_active_routine(vigente)
     apply_theme(page, palette_for(store.get_pref(THEME_PREF)))
 
     app = App(page, store)

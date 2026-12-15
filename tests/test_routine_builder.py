@@ -19,7 +19,14 @@ from unittest.mock import MagicMock
 import pytest
 from sqlalchemy.engine import make_url
 
-from data import EXERCISE_CATALOG, ROUTINES, Routine, active_routine, set_active_routine
+from data import (
+    EXERCISE_CATALOG,
+    PLAN_POR_DEFECTO,
+    ROUTINES,
+    Routine,
+    active_routine,
+    set_active_routine,
+)
 from exercises import exercise_key
 from routine_builder import (
     DraftDay,
@@ -269,8 +276,8 @@ def test_sync_is_idempotent_and_keeps_the_builtins(store):
 def test_deleting_the_active_routine_falls_back(store):
     # Was `women-strength`. `upper-lower` is its exact structural twin — 2 phases
     # of 4 days each — so the copy being deleted is the same size and shape as
-    # before. It must also not be ROUTINES[0], since the fallback asserted below
-    # is precisely "the active routine reverts to ROUTINES[0]"; it is not.
+    # before. The fallback asserted below is our default plan, not a retired
+    # routine.
     pk = duplicate_builtin(store, "upper-lower")
     rid = user_routine_id(pk)
     set_active_routine(rid)
@@ -278,8 +285,8 @@ def test_deleting_the_active_routine_falls_back(store):
 
     assert delete_routine(store, pk) is True
     assert not any(is_user_routine(r.id) for r in ROUTINES)
-    assert active_routine().id == ROUTINES[0].id
-    assert store.get_pref("routine") == ROUTINES[0].id
+    assert active_routine().id == PLAN_POR_DEFECTO
+    assert store.get_pref("routine") == PLAN_POR_DEFECTO
     assert delete_routine(store, pk) is False  # second delete is a no-op
 
 

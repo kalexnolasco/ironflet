@@ -1123,10 +1123,29 @@ ROUTINES: list[Routine] = [
 # siempre a través de data, nunca antes que él.
 from planes import PLANES  # noqa: E402
 
+#: Las rutinas de antes de los planes. Siguen aquí para que el historial, las copias y los borradores que las nombran
+#: sigan teniendo sentido, pero la app ya no las ofrece: solo se eligen nuestros planes y las rutinas de cada uno.
+RETIRADAS: frozenset[str] = frozenset(r.id for r in ROUTINES)
+
 ROUTINES[0:0] = PLANES
 
+#: El plan de quien abre la app por primera vez o venía de una rutina retirada.
+PLAN_POR_DEFECTO = "if-intermedio"
 
-_active_routine_id = "cambiatufisico"
+
+def ofrecidas() -> list[Routine]:
+    """Las rutinas que se pueden elegir: nuestros planes y las que cada uno se hace."""
+    return [r for r in ROUTINES if r.id not in RETIRADAS]
+
+
+def rutina_vigente(rid: str | None) -> str:
+    """El id que debe quedar activo: el guardado si se sigue ofreciendo; si no, el plan por defecto."""
+    if rid and rid not in RETIRADAS and any(r.id == rid for r in ROUTINES):
+        return rid
+    return PLAN_POR_DEFECTO
+
+
+_active_routine_id = PLAN_POR_DEFECTO
 
 
 def set_active_routine(rid: str) -> None:

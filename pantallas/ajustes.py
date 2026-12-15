@@ -9,13 +9,13 @@ from pathlib import Path
 import flet as ft
 
 import backup
-from data import ROUTINES, active_routine
+from data import active_routine, ofrecidas
 from pantallas.comun import aviso, confirmar
 from theme import MARCO, THEME_PREF, C, Radius, boton, card, etiqueta, mono, texto, titulo
 from videos_tiktok import TIKTOK_HANDLE, TIKTOK_URL
 from views.shared_ui import dialog_width
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 REPO_URL = "https://github.com/kalexnolasco/ironflet"
 
 
@@ -62,7 +62,7 @@ class Ajustes:
             aviso(page, "Rutina cambiada.", tipo="ok")
 
         filas = []
-        for r in ROUTINES:
+        for r in ofrecidas():
             activa = r.id == actual
             filas.append(
                 ft.Container(

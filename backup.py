@@ -104,7 +104,7 @@ from pathlib import Path
 from sqlalchemy import delete, select
 from sqlalchemy.orm import sessionmaker
 
-from data import set_active_routine
+from data import rutina_vigente, set_active_routine
 from nutrition import MEALS, Food, FoodLogEntry, NutritionTarget, Serving
 from routine_builder import (
     DEFAULT_SETS,
@@ -1351,7 +1351,10 @@ def _restore_active_routine(store: Storage) -> None:
     """
     rid = store.get_pref("routine")
     if rid:
-        set_active_routine(rid)
+        vigente = rutina_vigente(rid)
+        if vigente != rid:
+            store.set_pref("routine", vigente)
+        set_active_routine(vigente)
 
 
 # ── files ────────────────────────────────────────────────────

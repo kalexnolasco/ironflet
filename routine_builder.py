@@ -554,9 +554,9 @@ def delete_routine(store: Storage, pk: int) -> bool:
     was_active = active_routine().id == user_routine_id(pk)
     sync_user_routines(store)
     if was_active:
-        from data import set_active_routine
+        from data import PLAN_POR_DEFECTO, set_active_routine
 
-        fallback = ROUTINES[0].id
+        fallback = PLAN_POR_DEFECTO
         set_active_routine(fallback)
         store.set_pref("routine", fallback)
     return True

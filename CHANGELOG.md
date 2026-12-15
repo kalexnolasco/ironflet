@@ -6,6 +6,18 @@ usa [SemVer](https://semver.org/).
 
 ## [Sin publicar]
 
+## [1.1.1] — 2026-12-15
+
+**La app solo ofrece nuestros seis planes.**
+
+### Arreglado
+
+- La 1.1.0 añadió los planes pero dejaba elegida la rutina vieja y seguía
+  ofreciendo las rutinas de antes. Ahora «Cambiar de rutina» solo lista los
+  seis planes (y las rutinas que cada uno se crea), y quien tenía guardada una
+  rutina retirada pasa al abrir a «Ganar músculo · intermedio». El historial no
+  cambia: las rutinas viejas siguen en el código para leerlo.
+
 ## [1.1.0] — 2026-12-15
 
 **Seis planes nuestros, uno por perfil, y dibujos propios de cada ejercicio, sin fotos de terceros.**
