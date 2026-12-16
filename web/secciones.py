@@ -88,10 +88,13 @@ def indice_ejercicios(datos: dict) -> str:
 
 def ficha(x: dict) -> str:
     m, r, a = x["musculos"], x["recorrido"], x["adaptar"]
-    mus = lambda xs: "".join(
-        f"<li><b>{e(y['musculo'][0].upper() + y['musculo'][1:])}</b>: {e(y['donde'])}</li>"
-        for y in xs
-    )  # noqa: E731
+
+    def mus(xs: list[dict]) -> str:
+        return "".join(
+            f"<li><b>{e(y['musculo'][0].upper() + y['musculo'][1:])}</b>: {e(y['donde'])}</li>"
+            for y in xs
+        )
+
     postura = "".join(
         f"<div><h3>{v}</h3>"
         + (
