@@ -49,6 +49,12 @@ GitHub Pages en cada cambio de `main`. Cada ejercicio se ve con nuestro dibujo e
 portada lleva una sentadilla en 3D con nuestro maniquí (`web/sentadilla-3d.webp`), hecha con Blender a partir de un
 cuerpo de MakeHuman (CC0).
 
+La web tiene además dos secciones (`web/secciones.py`):
+
+- **Ejercicios**: la técnica de 70 ejercicios, por grupo y por músculo (`web/ejercicios.json`).
+- **Mi evolución**: el registro de entrenos de Alex (`web/evolucion.json`). Sus fotos pasan antes por
+  `web/foto_evolucion.py`, que les quita los metadatos, como el lugar donde se hicieron.
+
 ## Vídeos
 
 Cada día de la rutina CambiaTuFísico tiene su vídeo con la técnica en

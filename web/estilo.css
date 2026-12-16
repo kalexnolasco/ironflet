@@ -46,7 +46,11 @@ small { font-weight: 500; color: var(--gris); font-size: 0.6em; }
 .marca img { border-radius: 8px; border: var(--marco); }
 .barra nav { display: flex; align-items: center; gap: 14px; font-size: 0.95rem; }
 .barra nav a:not(.boton) { color: var(--tinta); text-decoration: none; }
-@media (max-width: 34rem) { .barra nav a:not(.boton) { display: none; } }
+@media (max-width: 34rem) {
+  .barra { flex-wrap: wrap; gap: 4px 12px; }
+  .barra nav { width: 100%; justify-content: space-between; gap: 8px; font-size: 0.9rem; white-space: nowrap; }
+  .barra nav a:not(.boton) { padding: 8px 0; }
+}
 
 main { max-width: 68rem; margin: 0 auto; padding: 0 16px 48px; }
 main > section { margin-top: 56px; }
@@ -168,3 +172,32 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--amarillo); out
 .comparar tbody th a { color: var(--verde); }
 .comparar tbody tr:last-child > * { border-bottom: 0; }
 .tarjeta .chip { align-self: flex-start; margin-bottom: 10px; }
+
+/* técnica y evolución */
+.dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 14px; }
+.saltos { display: flex; gap: 10px; }
+#grupo, #musculo { scroll-margin-top: 90px; }
+.grupos { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 14px; }
+.grupo, .bloque { background: var(--blanco); border: var(--marco); border-radius: var(--radio); padding: 18px; }
+.grupo ul, .dentro ul { list-style: none; margin: 0; padding: 0; }
+.grupo li, .dentro li { border-top: 1px solid var(--borde); }
+.grupo a, .dentro a { display: inline-block; padding: 9px 0; }
+.dentro { padding: 12px 16px; }
+.dentro h4 { margin: 8px 0 4px; color: var(--gris); }
+.zona { margin: 28px 0 0; }
+.no { font-family: var(--mono); font-size: 0.7rem; background: var(--amarillo); padding: 2px 6px; border-radius: 5px; }
+.bloque li { margin: 6px 0; }
+.bloque > ul, .bloque > ol { padding-left: 1.3em; margin: 10px 0; max-width: 46rem; }
+article.bloque { margin: 14px 0; }
+.reglas p + p { margin-top: 8px; }
+.reglas ul { margin: 0; padding-left: 1.1em; }
+.reglas h3 { overflow-wrap: anywhere; }
+.aviso { font-size: 0.92rem; color: var(--tinta-2); background: var(--hundido); border-radius: 10px; padding: 12px 14px; max-width: 46rem; }
+main > .bloque { margin-top: 20px; }
+.grupo h3 small { font-size: 0.8em; }
+.aviso.fuerte a { color: var(--tinta); }
+.aviso.fuerte { font-size: 1rem; color: var(--tinta); background: var(--amarillo); border: var(--marco); }
+.fotos { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 12px; max-width: 46rem; }
+.fotos figure { margin: 0; }
+.fotos img { display: block; width: 100%; height: auto; border: var(--marco); border-radius: var(--radio); }
+.fotos figcaption { font-size: 0.88rem; color: var(--tinta-2); margin-top: 4px; }

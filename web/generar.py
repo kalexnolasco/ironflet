@@ -17,6 +17,9 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import secciones  # noqa: E402
 
 import data  # noqa: E402, F401 - primero: data registra los planes (planes.py se importa a través de él)
 import nombres_es  # noqa: E402
@@ -60,7 +63,7 @@ def pagina(titulo: str, descripcion: str, cuerpo: str, raiz: str, canonica: str)
 <body>
 <header class="barra">
   <a class="marca" href="{raiz}"><img src="{raiz}icon.png" alt="" width="32" height="32"><span>IronFlet</span></a>
-  <nav><a href="{raiz}#planes">Planes</a><a href="{raiz}#progresar">Cómo progresar</a><a class="boton chico" href="{RELEASES}">Descargar</a></nav>
+  <nav><a href="{raiz}#planes">Planes</a><a href="{raiz}ejercicios/">Ejercicios</a><a href="{raiz}evolucion/">Mi evolución</a><a class="boton chico" href="{RELEASES}">Descargar</a></nav>
 </header>
 <main>
 {cuerpo}
@@ -203,6 +206,11 @@ def portada() -> str:
   </div>
 </section>
 
+<section class="dos">
+  <a class="tarjeta" href="ejercicios/"><h2>Técnica de cada ejercicio</h2><p>Cómo ajustar la máquina, cómo colocarte, dónde parar y qué errores evitar. Por grupo y por músculo.</p><span class="ir">Ver los ejercicios →</span></a>
+  <a class="tarjeta" href="evolucion/"><h2>Mi evolución</h2><p>Lo que entreno, con qué máquinas y cómo voy cambiando desde el primer día.</p><span class="ir">Ver mi registro →</span></a>
+</section>
+
 <section id="progresar" class="progresar">
   <h2>Cómo progresar en cualquier plan</h2>
   <div class="reglas">
@@ -266,9 +274,10 @@ def generar(destino: Path) -> None:
             ),
             encoding="utf-8",
         )
+    fichas = secciones.escribir(destino, pagina)
     (destino / "CNAME").write_text(DOMINIO + "\n", encoding="utf-8")
     (destino / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"{destino}: {len(PLANES)} planes, {len(usados)} clips")
+    print(f"{destino}: {len(PLANES)} planes, {len(usados)} clips, {fichas} ejercicios")
 
 
 if __name__ == "__main__":
