@@ -163,12 +163,21 @@ def portada() -> str:
         f'<a class="tarjeta" href="planes/{r.id}/"><span class="chip">{_dias(r)} días · {_semanas_total(r)} semanas</span><h3>{e(r.name)}</h3><p>{e(PARA_QUIEN[r.id])}</p><span class="ir">Ver el plan →</span></a>'
         for r in PLANES
     )
-    return f"""<section class="hero">
+    return f"""<section class="hero con-3d">
+  <div>
   <p class="antetitulo">Planes de gimnasio abiertos</p>
   <h1>Elige tu plan.<br><span class="verde">Apunta cada serie.</span></h1>
   <p class="entrada">Seis planes nuestros, uno para cada momento: empezar, ganar músculo, fuerza, perder grasa o
   entrenar con poco tiempo. Con sus tablas completas y gratis, y la app IronFlet para seguirlos en el gimnasio.</p>
   <p class="acciones"><a class="boton" href="#planes">Ver los planes</a><a class="boton claro" href="{RELEASES}">Descargar la app (Android)</a></p>
+  </div>
+  <figure class="escena">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="sentadilla-3d-fija.webp">
+      <img src="sentadilla-3d.webp" width="640" height="640" alt="Maniquí blanco haciendo una sentadilla con barra, con los cuádriceps marcados en amarillo">
+    </picture>
+    <figcaption>Sentadilla con barra · <mark>en amarillo, lo que trabaja</mark></figcaption>
+  </figure>
 </section>
 
 <section id="planes">
@@ -220,7 +229,8 @@ def generar(destino: Path) -> None:
     (destino / "movimiento").mkdir(parents=True)
     (destino / "fuentes").mkdir()
     web = Path(__file__).resolve().parent
-    shutil.copy(web / "estilo.css", destino / "estilo.css")
+    for f in ("estilo.css", "sentadilla-3d.webp", "sentadilla-3d-fija.webp"):
+        shutil.copy(web / f, destino / f)
     shutil.copy(RAIZ / "assets" / "icon.png", destino / "icon.png")
     for f in FUENTES:
         shutil.copy(RAIZ / "assets" / "fonts" / f, destino / "fuentes" / f)

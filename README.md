@@ -45,7 +45,9 @@ desde el móvil y ábrelo (Android te pedirá permitir instalar desde el navegad
 perfil: empezar desde cero, ganar músculo (intermedio y avanzado), fuerza, perder grasa sin perder músculo y poco
 tiempo. Son nuestros, con sus tablas completas, y la app los lleva delante del resto de rutinas. `web/generar.py`
 hace la web con los mismos datos (`python3 web/generar.py` la deja en `web/_site/`) y el flujo `Web` la publica en
-GitHub Pages en cada cambio de `main`. Cada ejercicio se ve con nuestro dibujo en movimiento, el mismo que en la app.
+GitHub Pages en cada cambio de `main`. Cada ejercicio se ve con nuestro dibujo en movimiento, el mismo que en la app. La
+portada lleva una sentadilla en 3D con nuestro maniquí (`web/sentadilla-3d.webp`), hecha con Blender a partir de un
+cuerpo de MakeHuman (CC0).
 
 ## Vídeos
 

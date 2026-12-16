@@ -53,6 +53,14 @@ main > section { margin-top: 56px; }
 
 .hero { margin-top: 40px; }
 .hero.pequeno h1 { font-size: clamp(2rem, 6vw, 3.2rem); }
+/* la portada, con el maniquí en 3D */
+.con-3d { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+.con-3d h1 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); }
+.escena { margin: 0; background: var(--verde); border: var(--marco); border-radius: var(--radio); box-shadow: 6px 6px 0 var(--tinta); overflow: hidden; }
+.escena img { display: block; width: 100%; height: auto; }
+.escena figcaption { padding: 10px 14px; background: var(--blanco); border-top: var(--marco); font-size: 0.9rem; font-weight: 600; }
+.escena mark { background: var(--amarillo); color: var(--tinta); padding: 1px 6px; border-radius: 5px; }
+@media (max-width: 46rem) { .con-3d { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
 .antetitulo { font-family: var(--mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--verde); margin: 0 0 10px; font-weight: 700; }
 .entrada { font-size: 1.15rem; max-width: 42rem; color: var(--tinta-2); }
 .verde { color: var(--verde); }

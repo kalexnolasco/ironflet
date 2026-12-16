@@ -6,6 +6,11 @@ usa [SemVer](https://semver.org/).
 
 ## [Sin publicar]
 
+### Añadido
+
+- **La portada de la web tiene una sentadilla en 3D** con nuestro maniquí y los colores de la marca. En amarillo, el
+  músculo que trabaja. Con «reducir movimiento» activado se ve una imagen fija.
+
 ## [1.1.1] — 2026-12-15
 
 **La app solo ofrece nuestros seis planes.**
