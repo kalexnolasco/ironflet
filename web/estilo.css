@@ -208,3 +208,32 @@ main > .bloque { margin-top: 20px; }
 .video figcaption { font-size: 0.88rem; color: var(--tinta-2); margin-top: 8px; }
 .video .rojo { color: #b3261e; }
 .video .naranja { color: #9a5200; }
+
+/* dibujo animado de la técnica */
+.dibujo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px 20px; margin: 0 0 2.5rem; }
+.dibujo noscript { grid-column: 1 / -1; }
+.dib-vista { background: #0b6a37; color: #fff; border: var(--marco); border-radius: var(--radio); overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; }
+.dib-vista svg { display: block; width: 100%; height: 100%; }
+.dib-vista p { position: absolute; left: 14px; top: 8px; margin: 0; font-size: 0.9rem; font-weight: 600; }
+.dib-grande { box-shadow: var(--sombra); aspect-ratio: 1; padding: 30px 8px 8px; }
+.dib-lado { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.dib-chica { flex: 1 1 14rem; min-height: 14rem; padding: 32px 8px 8px; }
+.dib-chica svg { position: absolute; inset: 32px 8px 8px; width: calc(100% - 16px); height: calc(100% - 40px); }
+.dib-mandos { background: var(--blanco); border: var(--marco); border-radius: var(--radio); padding: 16px 18px; }
+.dib-fase { margin: 0; font-size: 1.4rem; line-height: 1.15; font-weight: 800; }
+.dib-aire { margin: 2px 0 12px; color: var(--tinta-2); min-height: 3em; }
+.dib-fila { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.dib-fila button { min-height: 48px; min-width: 8.2rem; padding: 0 18px; border: var(--marco); border-radius: 999px; background: var(--verde); color: #fff; font: 800 1rem "Bricolage", system-ui, sans-serif; cursor: pointer; }
+.dib-fila label { flex: 1 1 10rem; font-size: 0.9rem; color: var(--tinta-2); }
+.dib-fila input { display: block; width: 100%; height: 32px; margin: 0; accent-color: var(--verde); }
+.dib-fila button:focus-visible, .dib-fila input:focus-visible, .mini:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+.dib-mandos dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 10px; margin: 12px 0 0; }
+.dib-mandos dl div { background: var(--hundido); border-radius: 10px; padding: 8px 12px; }
+.dib-mandos dt { font-size: 0.88rem; color: var(--tinta-2); }
+.dib-mandos dd { margin: 0; font: 700 1.3rem var(--mono); }
+.dib-leyenda { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; margin: 0; padding: 0; font-size: 0.95rem; }
+.dib-leyenda li { display: flex; align-items: center; gap: 8px; }
+.dib-leyenda span { width: 16px; height: 16px; border: var(--marco); border-radius: 4px; flex: none; }
+.clip.mini { display: block; height: auto; background: #0b6a37; aspect-ratio: 1; overflow: hidden; padding: 4px; }
+.mini svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 760px) { .dibujo { grid-template-columns: minmax(0, 1fr); } }

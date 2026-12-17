@@ -1,6 +1,7 @@
 """Dos secciones de la web: la técnica de los ejercicios y la evolución de Alex. Las llama `generar.py`.
 
 - `ejercicios.json`: las fichas. Se escribe desde la carpeta de trabajo (`ironflet-3d`, «tecnica»), no a mano.
+- `dibujos/`: los dibujos animados de la técnica (su `LEEME.md` explica el formato).
 - `videos/<id>.mp4` y `.webp`: el vídeo de la técnica, solo de los ejercicios aprobados.
 - `evolucion.json`: lo que entrena Alex. Las fotos van en `web/evolucion/` y se preparan con `foto_evolucion.py`.
 """
@@ -87,6 +88,24 @@ def indice_ejercicios(datos: dict) -> str:
 <section id="musculo"><h2>Por músculo</h2>{por_musculo}</section>"""
 
 
+def dibujo(x: dict) -> str:
+    """El dibujo animado de la técnica (`web/dibujos/ejercicios/<id>.js`, con el motor de `web/dibujos/motor.js`)."""
+    if not (WEB / "dibujos" / "ejercicios" / f"{x['id']}.js").exists():
+        return ""
+    return f"""<section class="dibujo" data-dibujo="{x["id"]}"><noscript><p>El dibujo animado necesita JavaScript. Debajo tienes la técnica escrita.</p></noscript></section>
+<script src="../../dibujos.js"></script><script>Dibujo.arranca()</script>"""
+
+
+def programa_dibujos() -> str:
+    """Todo lo que necesita el navegador para dibujar, en un solo fichero: motor, ejercicios y qué músculos pinta."""
+    partes = [(WEB / "dibujos" / "motor.js").read_text(encoding="utf-8")]
+    partes += [
+        p.read_text(encoding="utf-8") for p in sorted((WEB / "dibujos" / "ejercicios").glob("*.js"))
+    ]
+    musculos = {x["id"]: x["vista"] for x in _json("ejercicios.json")["ejercicios"]}
+    return "\n".join(partes) + f"\nDibujo.MUSCULOS = {json.dumps(musculos, ensure_ascii=False)};\n"
+
+
 def video(x: dict) -> str:
     """El vídeo de la técnica, si ya está hecho y aprobado: `web/videos/<id>.mp4` y su primera imagen en `.webp`."""
     if not (WEB / "videos" / f"{x['id']}.mp4").exists():
@@ -149,6 +168,7 @@ def ficha(x: dict) -> str:
   <p class="entrada">{e(x["resumen"])}</p>
   {alerta}
 </section>
+{dibujo(x)}
 {video(x)}
 <section class="bloque"><h2>Qué trabaja</h2><ul><li>Principal:<ul>{mus(m["principal"])}</ul></li>{f"<li>Ayudan:<ul>{mus(m['ayudan'])}</ul></li>" if m["ayudan"] else ""}</ul></section>
 <section class="bloque"><h2>Antes de empezar</h2><p>{e(x["equipo"])}</p>{_lista(x["montaje"])}</section>
@@ -274,6 +294,7 @@ def escribir(destino: Path, pagina, datos_evolucion: dict | None = None) -> int:
         guarda(
             f"ejercicios/{x['id']}", f"{x['nombre']}: técnica · IronFlet", x["resumen"], ficha(x)
         )
+    (destino / "dibujos.js").write_text(programa_dibujos(), encoding="utf-8")
     (destino / "videos").mkdir(exist_ok=True)
     for f in (WEB / "videos").iterdir():
         (destino / "videos" / f.name).write_bytes(f.read_bytes())

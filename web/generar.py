@@ -10,6 +10,7 @@ esquemas y descansos de `set_types.py` y los clips de `assets/movimiento/`, y es
 from __future__ import annotations
 
 import html
+import json
 import re
 import shutil
 import sys
@@ -37,6 +38,9 @@ VERSION = (RAIZ / "VERSION").read_text(encoding="utf-8").strip()
 FUENTES = ("Bricolage-500.ttf", "Bricolage-800.ttf", "MartianMono-400.ttf", "MartianMono-700.ttf")
 
 e = html.escape
+
+
+CLAVES = json.loads((Path(__file__).resolve().parent / "claves.json").read_text(encoding="utf-8"))
 
 
 def clip(clave: str) -> str | None:
@@ -83,21 +87,25 @@ def fila(k: int, raw: str, fase) -> str:
     esquema = parse_scheme(raw, fase.scheme)
     etiqueta = esquema.label() if esquema.is_known() else ""
     tec = tecnica_de(clave)
-    archivo = clip(clave)
-    media = (
-        f'<img class="clip" src="../../movimiento/{e(archivo)}" alt="{e(nombre)}, en movimiento" loading="lazy" width="120" height="84">'
-        if archivo
-        else ""
-    )
+    ficha = CLAVES.get(clave)
+    archivo = None if ficha else clip(clave)
+    media = ""
+    if ficha:
+        media = f'<a class="clip mini" data-mini="{ficha}" href="../../ejercicios/{ficha}/" aria-label="Técnica de {e(nombre)}"></a>'
+        nombre_html = f'<a href="../../ejercicios/{ficha}/">{e(nombre)}</a>'
+    else:
+        nombre_html = e(nombre)
+        if archivo:
+            media = f'<img class="clip" src="../../movimiento/{e(archivo)}" alt="{e(nombre)}, en movimiento" loading="lazy" width="120" height="84">'
     detalle = ""
     if tec:
         resumen, puntos = tec
         detalle = f'<p class="clave">{e(resumen)}</p>' + (
             "<ul>" + "".join(f"<li>{e(p)}</li>" for p in puntos) + "</ul>" if puntos else ""
         )
-    return f"""<li class="ejercicio{"" if archivo else " sin-clip"}">
+    return f"""<li class="ejercicio{"" if media else " sin-clip"}">
   {media}
-  <div><div class="cab"><span class="num">{k:02d}</span><strong>{e(nombre)}</strong><span class="esquema">{e(etiqueta)}</span></div>{detalle}</div>
+  <div><div class="cab"><span class="num">{k:02d}</span><strong>{nombre_html}</strong><span class="esquema">{e(etiqueta)}</span></div>{detalle}</div>
 </li>"""
 
 
@@ -146,7 +154,8 @@ def rutina_html(r) -> str:
   {f'<nav class="fases">{indice}</nav>' if indice else ""}
 </section>
 {rotacion}
-{"".join(fases)}"""
+{"".join(fases)}
+<script src="../../dibujos.js"></script><script>Dibujo.arranca()</script>"""
 
 
 def _dias(r) -> int:
@@ -248,6 +257,7 @@ def generar(destino: Path) -> None:
         for f in r.phases
         for d in r.days_for_phase(f.id)
         for x in d.exercises
+        if exercise_key(x) not in CLAVES
     } - {None}
     for archivo in sorted(usados):
         shutil.copy(RAIZ / "assets" / "movimiento" / archivo, destino / "movimiento" / archivo)

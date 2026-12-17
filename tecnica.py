@@ -285,7 +285,7 @@ TECNICA: dict[str, tuple[str, list[str]]] = {
         ["Rodilla alineada con la máquina", "Talones abajo y atrás", "Vuelve despacio"],
     ),
     "Smith_Machine_Incline_Bench_Press": (
-        "Banco inclinado en multipower: baja a la parte alta del pecho.",
+        "Banco inclinado: baja la barra a la parte alta del pecho.",
         ["Banco a 30-45°", "Barra a la parte alta del pecho", "Empuja sin rebotar"],
     ),
     "Smith_Machine_Overhead_Shoulder_Press": (

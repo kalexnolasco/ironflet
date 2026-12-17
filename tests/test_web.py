@@ -2,6 +2,8 @@
 
 import json
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -43,7 +45,7 @@ def test_hay_una_pagina_por_ejercicio(sitio):
         x["id"]
         for x in json.loads((WEB / "ejercicios.json").read_text(encoding="utf-8"))["ejercicios"]
     ]
-    assert len(ids) == len(set(ids)) == 70
+    assert len(ids) == len(set(ids)) == 74
     indice = (sitio / "ejercicios" / "index.html").read_text(encoding="utf-8")
     for i in ids:
         assert (sitio / "ejercicios" / i / "index.html").exists()
@@ -74,6 +76,36 @@ def test_solo_hay_video_de_ejercicios_aprobados(sitio):
         assert ("<video" in h) == (i in con_video)
         if i in con_video:
             assert f'poster="../../videos/{i}.webp"' in h
+
+
+def test_cada_ejercicio_tiene_su_dibujo(sitio):
+    datos = json.loads((WEB / "ejercicios.json").read_text(encoding="utf-8"))["ejercicios"]
+    ids = {x["id"] for x in datos}
+    assert {p.stem for p in (WEB / "dibujos" / "ejercicios").glob("*.js")} == ids
+    programa = (sitio / "dibujos.js").read_text(encoding="utf-8")
+    for i in ids:
+        assert re.search(rf"registra\(\s*['\"]{i}['\"]", programa), i
+        h = (sitio / "ejercicios" / i / "index.html").read_text(encoding="utf-8")
+        assert f'data-dibujo="{i}"' in h
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="hace falta node")
+def test_los_dibujos_pasan_su_comprobacion():
+    r = subprocess.run(
+        ["node", "prueba/comprueba.mjs"], cwd=WEB / "dibujos", capture_output=True, text=True
+    )
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_los_planes_llevan_a_la_ficha_de_cada_ejercicio(sitio):
+    ids = {
+        x["id"]
+        for x in json.loads((WEB / "ejercicios.json").read_text(encoding="utf-8"))["ejercicios"]
+    }
+    assert set(generar.CLAVES.values()) <= ids
+    for p in (sitio / "planes").glob("*/index.html"):
+        h = p.read_text(encoding="utf-8")
+        assert h.count('<li class="ejercicio') == h.count("data-mini=") > 0, p
 
 
 def test_evolucion_con_datos(tmp_path):

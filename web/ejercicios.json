@@ -68,7 +68,7 @@
     "rodillas": "Dobladas unos 90°, apuntando hacia donde miran los pies.",
     "cadera_y_espalda": "Glúteos y espalda alta apoyados en el banco plano. Curva natural y pequeña en la zona lumbar, sin arquear de más.",
     "hombros_y_escapulas": "Escápulas juntas y hacia abajo, pegadas al banco. Hombros lejos de las orejas. No se adelantan al tocar.",
-    "codos_y_brazos": "Codos doblados 90-105°, a 45-60° del tronco, a la altura del banco o un poco por debajo. Antebrazo vertical visto de lado.",
+    "codos_y_brazos": "Codos doblados 90-125° según lo largos que sean tus brazos, a 45-60° del tronco, a la altura del banco o un poco por debajo. Antebrazo vertical visto de lado.",
     "munecas_y_agarre": "Agarre cerrado, pulgares alrededor de la barra y palmas hacia los pies. Cada mano queda 5-8 cm por fuera de la punta del hombro. Muñecas rectas. La barra roza el pecho a la altura de los pezones.",
     "cabeza": "Apoyada en el banco, mirando al techo, con el cuello relajado."
    },
@@ -83,7 +83,7 @@
    ],
    "recorrido": {
     "trayectoria": "Curva suave: de encima de los hombros a la línea de los pezones, y vuelta. La barra va siempre horizontal y nunca pasa sobre el cuello con los codos doblados.",
-    "angulos": "Inicio: codos 5-10°, brazos a unos 90° del tronco vistos de lado. Final: codos 90-105°, brazos separados 45-60° del tronco.",
+    "angulos": "Inicio: codos 5-10°, brazos a unos 90° del tronco vistos de lado. Final: codos 90-125° según lo largos que sean tus brazos, brazos separados 45-60° del tronco.",
     "tope": "Abajo, al rozar el pecho. Si el hombro molesta o se adelanta, 2-5 cm antes. Arriba, con los brazos casi rectos."
    },
    "no_se_mueve": [
@@ -245,7 +245,7 @@
     "rodillas": "Dobladas unos 90°, apuntando hacia donde miran los pies.",
     "cadera_y_espalda": "Glúteos y espalda alta apoyados en el banco plano. Curva natural y pequeña en la zona lumbar, sin arquear de más.",
     "hombros_y_escapulas": "Escápulas juntas y hacia abajo, pegadas al banco. Hombros lejos de las orejas.",
-    "codos_y_brazos": "Codos doblados 90-105°, a 45-60° del tronco, justo debajo de la barra vistos de lado.",
+    "codos_y_brazos": "Codos doblados 90-125° según lo largos que sean tus brazos, a 45-60° del tronco, justo debajo de la barra vistos de lado.",
     "munecas_y_agarre": "Agarre cerrado, pulgares alrededor de la barra y palmas hacia los pies. Cada mano queda 5-8 cm por fuera de la punta del hombro. Muñecas rectas. La barra roza el pecho en la línea de los pezones.",
     "cabeza": "Apoyada en el banco, mirando al techo, con el cuello relajado."
    },
@@ -259,7 +259,7 @@
    ],
    "recorrido": {
     "trayectoria": "Línea recta vertical marcada por los raíles. La barra no puede ir hacia la cabeza: por eso la posición del banco es lo más importante.",
-    "angulos": "Inicio: codos 5-10°, brazos a unos 75-80° del tronco vistos de lado. Final: codos 90-105°, brazos separados 45-60° del tronco.",
+    "angulos": "Inicio: codos 5-10°, brazos a unos 75-80° del tronco vistos de lado. Final: codos 90-125° según lo largos que sean tus brazos, brazos separados 45-60° del tronco.",
     "tope": "Abajo, al rozar el pecho; los topes quedan 2-3 cm más abajo. Arriba, con los brazos casi rectos."
    },
    "no_se_mueve": [
@@ -572,7 +572,7 @@
     "rodillas": "Dobladas unos 90°, apuntando hacia donde miran los pies.",
     "cadera_y_espalda": "Glúteos y espalda alta apoyados en el banco inclinado 30°. Curva natural y pequeña en la zona lumbar, sin arquear de más.",
     "hombros_y_escapulas": "Escápulas juntas y hacia abajo, pegadas al banco. Hombros lejos de las orejas.",
-    "codos_y_brazos": "Codos doblados 90-105°, a 45-60° del tronco, debajo de la barra vistos de lado.",
+    "codos_y_brazos": "Codos doblados 95-135° según lo largos que sean tus brazos, a 45-60° del tronco, debajo de la barra vistos de lado.",
     "munecas_y_agarre": "Agarre cerrado, pulgares alrededor de la barra y palmas hacia los pies. Cada mano queda 5-8 cm por fuera de la punta del hombro. Muñecas rectas. La barra roza el pecho alto, entre clavículas y pezones.",
     "cabeza": "Apoyada en el banco, mirando al techo, con el cuello relajado."
    },
@@ -586,7 +586,7 @@
    ],
    "recorrido": {
     "trayectoria": "Línea recta vertical por los raíles, sobre el pecho alto y lejos del cuello.",
-    "angulos": "Banco 30°. Inicio: codos 5-10°, brazos a unos 110-115° del tronco vistos de lado. Final: codos 90-105°, brazos separados 45-60° del tronco.",
+    "angulos": "Banco 30°. Inicio: codos 5-10°, brazos a unos 110-115° del tronco vistos de lado. Final: codos 95-135° según lo largos que sean tus brazos, brazos separados 45-60° del tronco.",
     "tope": "Abajo, al rozar el pecho alto; topes 2-3 cm más abajo. Arriba, casi recto."
    },
    "no_se_mueve": [
@@ -1333,7 +1333,7 @@
     "rodillas": "Rectas y en el aire.",
     "cadera_y_espalda": "En línea recta con hombros y talones. Abdomen y glúteos apretados.",
     "hombros_y_escapulas": "Hombros lejos de las orejas. Las escápulas se acercan de forma natural. Pecho a 3-5 cm del suelo.",
-    "codos_y_brazos": "Codos doblados 90-105°, hacia atrás y afuera, a unos 45° del tronco. Antebrazos casi verticales.",
+    "codos_y_brazos": "Codos doblados 90-120° según lo largos que sean tus brazos, hacia atrás y afuera, a unos 45° del tronco. Antebrazos casi verticales.",
     "munecas_y_agarre": "Las palmas siguen planas en el mismo sitio, a los lados del pecho y no de la cara.",
     "cabeza": "En línea con la espalda, mirando al suelo un poco por delante de las manos."
    },
@@ -1347,7 +1347,7 @@
    ],
    "recorrido": {
     "trayectoria": "El cuerpo baja y sube como una tabla que gira sobre las puntas de los pies. El pecho va hacia el suelo, entre las manos.",
-    "angulos": "Inicio: codos 5-10°, brazos a unos 70° del tronco vistos de lado. Final: codos 90-105°, brazos separados unos 45° del tronco. Cadera y rodillas 0° (estiradas) siempre.",
+    "angulos": "Inicio: codos 5-10°, brazos a unos 70° del tronco vistos de lado. Final: codos 90-120° según lo largos que sean tus brazos, brazos separados unos 45° del tronco. Cadera y rodillas 0° (estiradas) siempre.",
     "tope": "Abajo, con el pecho a 3-5 cm del suelo. Arriba, con los brazos casi rectos."
    },
    "no_se_mueve": [
@@ -1779,6 +1779,174 @@
     {
      "url": "https://pubmed.ncbi.nlm.nih.gov/33049982/",
      "apoya": "El pectoral alto trabaja más con el banco a 30°; por encima de 45° trabaja más el hombro"
+    }
+   ]
+  },
+  {
+   "id": "press_inclinado_con_barra",
+   "nombre": "Press inclinado con barra",
+   "grupo": "Pecho",
+   "basico": false,
+   "aprobado": false,
+   "resumen": "Press con barra en un banco a 30°; da más trabajo a la parte alta del pecho.",
+   "equipo": "Banco regulable con respaldo a 30° sobre la horizontal y asiento un poco levantado, dentro de una jaula con ganchos y barras de seguridad. Barra recta con discos iguales y cierres.",
+   "montaje": [
+    "Respaldo a 30° (más cerca de tumbado que de sentado) y bien bloqueado.",
+    "Asiento un poco levantado para no resbalar.",
+    "Ganchos a una altura que deje sacar la barra con los codos un poco doblados, sin despegar los hombros.",
+    "Barras de seguridad un poco por debajo del pecho alto: si fallas, la barra descansa en ellas y no en ti.",
+    "Manos algo más abiertas que los hombros, a la misma distancia del centro.",
+    "Primera serie con la barra vacía."
+   ],
+   "inicio": {
+    "pies": "Los dos apoyados enteros en el suelo, algo más abiertos que la cadera. No se levantan.",
+    "rodillas": "Dobladas unos 90-100°, apuntando hacia donde miran los pies.",
+    "cadera_y_espalda": "Glúteos y espalda alta apoyados en el banco inclinado 30°. Curva natural y pequeña en la zona lumbar, sin arquear de más.",
+    "hombros_y_escapulas": "Escápulas juntas y hacia abajo, pegadas al banco. Hombros lejos de las orejas.",
+    "codos_y_brazos": "Brazos casi rectos (codos 5-15°), sin bloquear de golpe. Verticales, con la barra encima de los hombros.",
+    "munecas_y_agarre": "Agarre cerrado, con el pulgar alrededor de la barra y las palmas hacia los pies. Manos algo más abiertas que los hombros. Muñecas rectas.",
+    "cabeza": "Apoyada en el banco, mirando al techo, con el cuello relajado."
+   },
+   "final": {
+    "pies": "Los dos apoyados enteros en el suelo, algo más abiertos que la cadera. No se levantan.",
+    "rodillas": "Dobladas unos 90-100°, apuntando hacia donde miran los pies.",
+    "cadera_y_espalda": "Glúteos y espalda alta apoyados en el banco inclinado 30°. Curva natural y pequeña en la zona lumbar, sin arquear de más.",
+    "hombros_y_escapulas": "Escápulas juntas y hacia abajo, pegadas al banco. Hombros lejos de las orejas.",
+    "codos_y_brazos": "Codos doblados unos 110-130°, debajo de la barra y a 45-60° del tronco. Antebrazos casi verticales.",
+    "munecas_y_agarre": "La barra roza el pecho alto, un poco por debajo de las clavículas, o se queda a 1-2 cm. Muñecas rectas, encima de los codos.",
+    "cabeza": "Apoyada en el banco, mirando al techo, con el cuello relajado."
+   },
+   "pasos": [
+    "Túmbate con los ojos casi debajo de la barra, junta las escápulas y apoya bien los pies.",
+    "Saca la barra de los ganchos y llévala encima de los hombros. Esa es la posición de inicio.",
+    "Coge aire y baja la barra en 3 s hacia el pecho alto.",
+    "Mantén los codos debajo de la barra, a 45-60° del tronco.",
+    "Roza el pecho sin rebotar, o para 1-2 cm antes.",
+    "Suelta el aire y empuja hacia arriba y un poco hacia atrás, hasta tener la barra otra vez encima de los hombros.",
+    "Al acabar, lleva la barra a los postes con los brazos casi rectos y luego bájala a los ganchos."
+   ],
+   "recorrido": {
+    "trayectoria": "Vista de lado, una línea casi vertical: baja de encima de los hombros al pecho alto, un poco hacia los pies, y vuelve.",
+    "angulos": "Banco 30°. 0° = codo recto. Inicio: codos 5-15°, brazos verticales. Final: codos 110-130°, brazos separados 45-60° del tronco.",
+    "tope": "Abajo, al rozar el pecho alto o 1-2 cm antes, sin rebotar. Arriba, casi recto."
+   },
+   "no_se_mueve": [
+    "Cabeza, espalda alta y glúteos sobre el banco",
+    "Pies en el suelo",
+    "Escápulas juntas",
+    "Muñecas rectas",
+    "El respaldo"
+   ],
+   "respiracion": "Coge aire y baja; suelta el aire al empujar. No aguantes el aire varias repeticiones.",
+   "ritmo": "Bajada 3 s, pausa de menos de 1 s, subida 1-2 s.",
+   "musculos": {
+    "principal": [
+     {
+      "musculo": "Pectoral mayor, parte alta (clavicular)",
+      "donde": "Franja alta del pecho, justo debajo de las clavículas"
+     }
+    ],
+    "ayudan": [
+     {
+      "musculo": "Deltoides anterior",
+      "donde": "Parte delantera del hombro"
+     },
+     {
+      "musculo": "Tríceps",
+      "donde": "Cara de atrás del brazo, entre el hombro y el codo (nunca la cara delantera, que es el bíceps)"
+     }
+    ]
+   },
+   "errores": [
+    {
+     "fallo": "Entrenar solo, sin barras de seguridad ni ayudante",
+     "riesgo": "La barra puede quedarse encima del pecho o del cuello.",
+     "correccion": "Pon las barras de seguridad un poco por debajo del pecho alto."
+    },
+    {
+     "fallo": "Bajar la barra hacia el cuello",
+     "riesgo": "Golpe en la garganta y hombro en mala posición.",
+     "correccion": "Llévala al pecho alto, por debajo de las clavículas."
+    },
+    {
+     "fallo": "Agarre sin el pulgar",
+     "riesgo": "La barra puede resbalar y caer.",
+     "correccion": "Rodea la barra con el pulgar."
+    },
+    {
+     "fallo": "Codos a 90° del tronco",
+     "riesgo": "Más tensión en el hombro.",
+     "correccion": "Ciérralos a 45-60°."
+    },
+    {
+     "fallo": "Rebotar la barra en el pecho",
+     "riesgo": "Golpe en las costillas y pérdida de control.",
+     "correccion": "Baja en 3 s y roza sin apoyar el peso."
+    },
+    {
+     "fallo": "Arquear mucho la lumbar o levantar los glúteos",
+     "riesgo": "Sobrecarga lumbar.",
+     "correccion": "Glúteos al banco, pies planos y menos peso."
+    },
+    {
+     "fallo": "Respaldo a más de 45°",
+     "riesgo": "El hombro hace más trabajo que el pecho.",
+     "correccion": "Vuelve a 30°."
+    }
+   ],
+   "seguridad": [
+    "Hazlo siempre con barras de seguridad bien puestas o con un ayudante detrás de la cabeza. Compruébalas antes con la barra vacía.",
+    "Usa menos peso que en el press plano.",
+    "Pon los cierres. Si entrenas solo y sin barras de seguridad, usa mancuernas o máquina.",
+    "Para si notas dolor punzante, hormigueo, mareo, un chasquido con dolor o pérdida de fuerza. El cansancio del músculo es normal; el dolor en la articulación no.",
+    "Si tienes o has tenido una lesión o dolor de hombro, codo o muñeca, consulta antes a un médico o fisioterapeuta."
+   ],
+   "adaptar": {
+    "mas_facil": [
+     "Solo la barra, o una más corta y ligera",
+     "Press inclinado en máquina",
+     "Press inclinado en multipower"
+    ],
+    "mas_dificil": [
+     "Pausa de 1 s abajo, sin apoyar el peso",
+     "Bajada de 4 s"
+    ],
+    "sin_esta_maquina": [
+     "Press inclinado con mancuernas",
+     "Press inclinado en máquina",
+     "Flexiones con los pies en alto, si ya dominas las normales"
+    ]
+   },
+   "confianza": "alta",
+   "vista": {
+    "principal": [
+     "Pecho alto"
+    ],
+    "ayudan": [
+     "Hombro delantero",
+     "Tríceps"
+    ]
+   },
+   "fuentes": [
+    {
+     "url": "https://www.nasm.org/resource-center/exercise-library/incline-barbell-bench-press",
+     "apoya": "Agarre algo más abierto que los hombros, pies planos, escápulas juntas, bajada al pecho alto y no pasar de 45°"
+    },
+    {
+     "url": "https://barbend.com/incline-barbell-bench-press-guide/",
+     "apoya": "Banco de 30-45°, antebrazos verticales abajo, pecho alto sin rebotar y codos sin abrir"
+    },
+    {
+     "url": "https://catalystathletics.com/exercise/847/Incline-Bench-Press/",
+     "apoya": "Antebrazos casi verticales abajo, codos cerca del cuerpo y agarre no muy ancho"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33049982/",
+     "apoya": "El pectoral alto trabaja más con el banco a 30°; por encima de 45° trabaja más el hombro"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38974522/",
+     "apoya": "En press plano, escápulas juntas y agarre de menos de 1,5 veces los hombros bajan la carga del hombro"
     }
    ]
   },
@@ -5164,6 +5332,174 @@
     {
      "url": "https://pubmed.ncbi.nlm.nih.gov/23096062/",
      "apoya": "De pie y con mancuernas trabaja más el deltoides medio que sentado; compara barra y mancuernas"
+    }
+   ]
+  },
+  {
+   "id": "elevaciones_laterales_en_polea",
+   "nombre": "Elevaciones laterales en polea",
+   "grupo": "Hombro",
+   "basico": false,
+   "aprobado": false,
+   "resumen": "De pie, de lado a una polea baja, se sube un brazo hacia fuera hasta la altura del hombro; trabaja el lado del hombro.",
+   "equipo": "Polea con la altura en el punto más bajo y un agarre de una mano (estribo). Se hace un brazo cada vez.",
+   "montaje": [
+    "Baja la polea al punto más bajo y engancha el estribo.",
+    "Ponte de lado a la máquina, a un paso (40-50 cm). Trabaja el brazo de fuera, el más lejano a la máquina.",
+    "El cable cruza por delante de los muslos.",
+    "Apoya la otra mano en el poste de la máquina, a la altura del pecho.",
+    "Empieza con la placa más ligera (1-5 kg). Si hay discos pequeños para añadir, úsalos."
+   ],
+   "inicio": {
+    "pies": "Planos en el suelo, separados entre el ancho de la cadera y el de los hombros. La máquina queda a un lado.",
+    "rodillas": "Casi rectas, sin bloquear. No se doblan para ayudar.",
+    "cadera_y_espalda": "Tronco vertical, sin ladearse hacia la máquina ni hacia fuera. Abdomen firme, costillas abajo y curva lumbar natural.",
+    "hombros_y_escapulas": "Hombros abajo, lejos de las orejas, y a la misma altura.",
+    "codos_y_brazos": "Brazo de trabajo colgando junto al cuerpo, con el codo un poco doblado (10-30°). El otro brazo se apoya en el poste.",
+    "munecas_y_agarre": "Mano delante del muslo de su lado, con la palma hacia el cuerpo. Muñeca recta. El cable está tenso.",
+    "cabeza": "Recta, en línea con la espalda, mirando al frente."
+   },
+   "final": {
+    "pies": "Planos en el suelo, en el mismo sitio.",
+    "rodillas": "Casi rectas, sin bloquear. No se doblan para ayudar.",
+    "cadera_y_espalda": "Tronco vertical, sin ladearse. Abdomen firme, costillas abajo y curva lumbar natural.",
+    "hombros_y_escapulas": "Hombros abajo. No se encogen.",
+    "codos_y_brazos": "Brazo a un lado y 15-30° por delante del cuerpo, con el mismo doblez del codo. Codo a la altura del hombro o un poco por debajo.",
+    "munecas_y_agarre": "Mano a la altura del codo o un poco más baja. Palma hacia el suelo, sin que el pulgar quede más bajo que el meñique. Muñeca recta.",
+    "cabeza": "Recta, en línea con la espalda, mirando al frente."
+   },
+   "pasos": [
+    "Coge el estribo con la mano de fuera, ponte recto y apoya la otra mano en el poste.",
+    "Baja los hombros y pon firme el abdomen.",
+    "Suelta el aire y sube el brazo hacia fuera, guiando con el codo.",
+    "Para cuando el codo llegue a la altura del hombro o justo antes.",
+    "Coge aire y baja en 3 s, frenando el cable.",
+    "Para con la mano delante del muslo, sin que las placas descansen del todo.",
+    "Acaba las repeticiones, date la vuelta y haz lo mismo con el otro brazo."
+   ],
+   "recorrido": {
+    "trayectoria": "Un arco hacia fuera y un poco por delante del cuerpo: de delante del muslo a la altura del hombro. El cable pasa siempre por delante del cuerpo.",
+    "angulos": "0° = codo recto. Codo 10-30° siempre. Inicio: brazo a 0-10° del tronco. Final: brazo a 80-90° del tronco y 15-30° por delante.",
+    "tope": "Arriba, a la altura del hombro o justo antes, nunca más alto. Abajo, con la mano delante del muslo y el cable aún tenso."
+   },
+   "no_se_mueve": [
+    "Tronco, sin balanceo ni ladearse",
+    "Rodillas y pies",
+    "Ángulo del codo",
+    "Cuello",
+    "Muñeca",
+    "La mano apoyada en el poste no tira"
+   ],
+   "respiracion": "Suelta el aire al subir y cógelo al bajar.",
+   "ritmo": "Subida 2 s, pausa de menos de 1 s, bajada 3 s.",
+   "musculos": {
+    "principal": [
+     {
+      "musculo": "Deltoides medio",
+      "donde": "Lado de fuera del hombro"
+     }
+    ],
+    "ayudan": [
+     {
+      "musculo": "Supraespinoso",
+      "donde": "Debajo del trapecio, encima del omóplato; no se ve desde fuera"
+     },
+     {
+      "musculo": "Trapecio superior",
+      "donde": "Entre el cuello y el hombro, por detrás"
+     },
+     {
+      "musculo": "Deltoides anterior",
+      "donde": "Parte delantera del hombro"
+     }
+    ]
+   },
+   "errores": [
+    {
+     "fallo": "Subir el brazo por encima del hombro",
+     "riesgo": "Se asocia a signos de pinzamiento del hombro.",
+     "correccion": "Para a 80-90°."
+    },
+    {
+     "fallo": "Pulgar hacia el suelo arriba",
+     "riesgo": "Deja menos espacio dentro del hombro.",
+     "correccion": "Pulgar igual de alto que el meñique o un poco más."
+    },
+    {
+     "fallo": "Ladear o balancear el tronco",
+     "riesgo": "Sobrecarga lumbar y el hombro deja de trabajar.",
+     "correccion": "Quita peso y quédate vertical."
+    },
+    {
+     "fallo": "Encoger el hombro",
+     "riesgo": "Tensión en el cuello.",
+     "correccion": "Hombro lejos de la oreja y menos peso."
+    },
+    {
+     "fallo": "Dejar que el cable tire del brazo al bajar",
+     "riesgo": "Tirón en el hombro.",
+     "correccion": "Baja en 3 s."
+    },
+    {
+     "fallo": "Doblar y estirar el codo",
+     "riesgo": "El brazo ayuda y el hombro trabaja menos.",
+     "correccion": "Mantén el mismo doblez toda la repetición."
+    },
+    {
+     "fallo": "Tirar del poste con la otra mano",
+     "riesgo": "El cuerpo se ladea.",
+     "correccion": "Apoya la mano solo para el equilibrio."
+    }
+   ],
+   "seguridad": [
+    "Comprueba que el estribo está bien enganchado y la placa bien metida.",
+    "No sueltes el estribo de golpe: acompáñalo hasta la polea.",
+    "Si aparece molestia en el hombro, para más abajo; si sigue, deja el ejercicio.",
+    "Para si notas dolor punzante, hormigueo, mareo, un chasquido con dolor o pérdida de fuerza. El cansancio del músculo es normal; el dolor en la articulación no.",
+    "Si tienes o has tenido una lesión o dolor de hombro, codo o muñeca, consulta antes a un médico o fisioterapeuta."
+   ],
+   "adaptar": {
+    "mas_facil": [
+     "Subir solo hasta 60-70°",
+     "Mancuerna muy ligera o banda elástica suave"
+    ],
+    "mas_dificil": [
+     "Pausa de 1 s arriba",
+     "Más repeticiones antes que más peso"
+    ],
+    "sin_esta_maquina": [
+     "Elevaciones laterales con mancuernas",
+     "Elevaciones laterales en máquina",
+     "Banda elástica pisada con el pie del lado de la máquina"
+    ]
+   },
+   "confianza": "alta",
+   "vista": {
+    "principal": [
+     "Hombro lateral"
+    ],
+    "ayudan": [
+     "Trapecio y romboides",
+     "Hombro delantero",
+     "Serrato y manguito"
+    ]
+   },
+   "fuentes": [
+    {
+     "url": "https://www.healthline.com/nutrition/cable-lateral-raise",
+     "apoya": "De pie junto a la máquina, brazo de fuera cruzando el cuerpo, codo a 10-30°, hasta el hombro, respiración y mano libre en la máquina"
+    },
+    {
+     "url": "https://catalystathletics.com/exercise/811/Cable-Lateral-Raise/",
+     "apoya": "Polea baja, un brazo cada vez, hombro libre hacia la máquina y tronco firme"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12277279/",
+     "apoya": "Subida hasta 90°; tras 8 semanas, polea y mancuerna dan un crecimiento parecido del deltoides medio"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24077379/",
+     "apoya": "Subir los brazos más de 90° se asocia a signos de pinzamiento del hombro. Es una asociación en 77 hombres, no prueba la causa"
     }
    ]
   },
@@ -9503,6 +9839,355 @@
     {
      "url": "https://pubmed.ncbi.nlm.nih.gov/24345718/",
      "apoya": "La inclinación de la espinilla cambia el recorrido y la carga."
+    }
+   ]
+  },
+  {
+   "id": "empuje_de_cadera",
+   "nombre": "Empuje de cadera con barra",
+   "grupo": "Pierna",
+   "basico": false,
+   "aprobado": false,
+   "resumen": "Con la espalda alta apoyada en un banco, se sube una barra con la cadera hasta dejar el cuerpo recto; trabaja sobre todo los glúteos.",
+   "equipo": "Banco plano firme de 30-40 cm de alto que no resbale, barra recta con discos iguales y cierres, y una almohadilla gruesa para la barra.",
+   "montaje": [
+    "Apoya el banco contra una pared o en topes para que no se mueva, y ponlo atravesado detrás de ti.",
+    "Pon la almohadilla en el centro de la barra.",
+    "Siéntate en el suelo con el borde del banco justo por debajo de los omóplatos.",
+    "Haz rodar la barra por encima de las piernas hasta el pliegue de la cadera. Con discos grandes (45 cm) pasa sin apretar; con discos pequeños, pide ayuda.",
+    "Pies separados como las caderas o un poco más. Arriba, las espinillas tienen que quedar verticales: prueba sin peso y ajusta los pies.",
+    "Empieza con la barra vacía o sin barra."
+   ],
+   "inicio": {
+    "pies": "Planos en el suelo, separados como las caderas o un poco más, con las puntas algo hacia fuera. Todo el pie apoyado.",
+    "rodillas": "Dobladas unos 110°, en línea con las puntas de los pies.",
+    "cadera_y_espalda": "Cadera doblada unos 85° y cerca del suelo, con los glúteos a 5-10 cm. Espalda recta, inclinada unos 45°, con el borde del banco justo por debajo de los omóplatos.",
+    "hombros_y_escapulas": "Hombros por encima del banco, bajos y relajados.",
+    "codos_y_brazos": "Codos doblados y abiertos a los lados. Solo sujetan la barra.",
+    "munecas_y_agarre": "Manos en la barra, por fuera de las caderas, con agarre cerrado. La barra va en el pliegue de la cadera, sobre la almohadilla; nunca sobre la tripa.",
+    "cabeza": "Barbilla un poco metida, mirando al frente."
+   },
+   "final": {
+    "pies": "En el mismo sitio, planos, con los talones apretando el suelo.",
+    "rodillas": "Dobladas unos 90°, encima de los tobillos y en línea con las puntas. Espinillas verticales.",
+    "cadera_y_espalda": "Cadera estirada. Tronco y muslos forman una línea casi horizontal, como una mesa. Costillas abajo, abdomen firme y zona lumbar sin arquear.",
+    "hombros_y_escapulas": "La espalda alta, apoyada en el banco, sin resbalar.",
+    "codos_y_brazos": "Codos algo doblados. Sujetan la barra, no la empujan.",
+    "munecas_y_agarre": "Las manos impiden que la barra ruede. Sigue en el pliegue de la cadera.",
+    "cabeza": "Barbilla metida, mirando hacia las rodillas. La cabeza no se cae hacia atrás."
+   },
+   "pasos": [
+    "Con la barra en el pliegue de la cadera, mete un poco la barbilla, baja las costillas y pon firme el abdomen.",
+    "Coge aire.",
+    "Empuja el suelo con los talones y sube la cadera mientras sueltas el aire.",
+    "La espalda gira sobre el borde del banco; no resbala hacia arriba ni hacia abajo.",
+    "Para cuando tronco y muslos estén en línea, paralelos al suelo. Aprieta los glúteos 1 segundo.",
+    "Coge aire y baja en 2-3 segundos, sin dejar caer la barra.",
+    "Para con los glúteos cerca del suelo, sin sentarte, y repite.",
+    "Al acabar, baja hasta el suelo y haz rodar la barra hacia los pies."
+   ],
+   "recorrido": {
+    "trayectoria": "La cadera y la barra suben casi en vertical, con un arco suave, porque el tronco gira sobre el borde del banco.",
+    "angulos": "0° = articulación estirada. Cadera: unos 85° abajo, 0-10° arriba. Rodilla: unos 110° abajo, unos 90° arriba. Tronco: inclinado unos 45° abajo, horizontal arriba. Espinillas verticales arriba.",
+    "tope": "Arriba, cuando la cadera está estirada y el cuerpo queda horizontal; subir más solo arquea la espalda. Abajo, con los glúteos a 5-10 cm del suelo."
+   },
+   "no_se_mueve": [
+    "Los pies no se mueven ni se levantan los talones",
+    "El punto de la espalda apoyado en el banco",
+    "El banco",
+    "La zona lumbar no se arquea",
+    "La barra no rueda hacia la tripa",
+    "Las rodillas no se abren ni se cierran"
+   ],
+   "respiracion": "Coge aire abajo. Suéltalo al subir.",
+   "ritmo": "Subida 1-2 s, pausa de 1 s arriba, bajada 2-3 s.",
+   "musculos": {
+    "principal": [
+     {
+      "musculo": "Glúteo mayor",
+      "donde": "nalgas"
+     }
+    ],
+    "ayudan": [
+     {
+      "musculo": "Isquiotibiales",
+      "donde": "parte trasera del muslo"
+     },
+     {
+      "musculo": "Cuádriceps",
+      "donde": "parte delantera del muslo, de la cadera a la rodilla"
+     }
+    ]
+   },
+   "errores": [
+    {
+     "fallo": "Arquear la zona lumbar para subir más",
+     "riesgo": "Sobrecarga de la espalda baja.",
+     "correccion": "Costillas abajo y para cuando el cuerpo esté recto."
+    },
+    {
+     "fallo": "El banco resbala o se vuelca",
+     "riesgo": "Caída con la barra encima.",
+     "correccion": "Apóyalo en una pared y compruébalo sin peso."
+    },
+    {
+     "fallo": "La barra se apoya en la tripa o sin almohadilla",
+     "riesgo": "Golpe, presión y moratones.",
+     "correccion": "Ponla en el pliegue de la cadera, con almohadilla y sujeta con las manos."
+    },
+    {
+     "fallo": "Las rodillas se juntan",
+     "riesgo": "Giro y carga lateral en la rodilla.",
+     "correccion": "Llévalas hacia las puntas de los pies y quita peso."
+    },
+    {
+     "fallo": "Dejar caer la cabeza hacia atrás",
+     "riesgo": "Tensión en el cuello y más arco en la espalda.",
+     "correccion": "Barbilla metida, mirada hacia las rodillas."
+    },
+    {
+     "fallo": "Pies muy lejos o muy cerca",
+     "riesgo": "Lejos trabaja más la parte de atrás del muslo; cerca, la de delante.",
+     "correccion": "Ajusta los pies hasta que las espinillas queden verticales arriba."
+    },
+    {
+     "fallo": "Quedarse a medias arriba",
+     "riesgo": "La cadera no llega a estirarse.",
+     "correccion": "Quita peso hasta poder parar 1 segundo con el cuerpo recto."
+    }
+   ],
+   "seguridad": [
+    "Pon siempre los cierres y prueba el montaje con la barra vacía.",
+    "Con discos pequeños la barra aplasta las piernas al pasar: que te ayuden dos personas a ponerla y quitarla.",
+    "Si no puedes subir, baja hasta el suelo y haz rodar la barra hacia los pies. No intentes salir por un lado.",
+    "Para si notas dolor en la espalda, la ingle o la rodilla, hormigueo en las piernas, mareo o falta de aire que no es normal.",
+    "Si estás embarazada, te has operado hace poco de la tripa o la cadera, o tienes una hernia o dolor de espalda, consulta antes con un profesional sanitario."
+   ],
+   "adaptar": {
+    "mas_facil": [
+     "Puente de glúteo en el suelo, sin peso",
+     "El mismo movimiento sin barra",
+     "Una mancuerna en la cadera en vez de la barra"
+    ],
+    "mas_dificil": [
+     "Pausa de 2-3 segundos arriba",
+     "Más repeticiones antes que más peso"
+    ],
+    "sin_esta_maquina": [
+     "Máquina de empuje de cadera",
+     "Puente de glúteo con mancuerna"
+    ]
+   },
+   "confianza": "alta",
+   "vista": {
+    "principal": [
+     "Glúteo"
+    ],
+    "ayudan": [
+     "Cuádriceps",
+     "Femoral (isquiotibiales)"
+    ]
+   },
+   "fuentes": [
+    {
+     "url": "https://us.humankinetics.com/blogs/excerpt/barbell-glute-hip-thrust",
+     "apoya": "Banco de 30-40 cm, almohadilla, pies como las caderas, piernas a 90°, cadera paralela al suelo, barbilla metida y bajada"
+    },
+    {
+     "url": "https://www.healthline.com/health/fitness-exercise/hip-thrusts",
+     "apoya": "Banco justo por debajo de los omóplatos, barra en el pliegue, costillas abajo, zona lumbar neutra y efecto de los pies"
+    },
+    {
+     "url": "https://barbend.com/hip-thrust/",
+     "apoya": "Tronco paralelo al suelo, rodilla a 90° y errores de la espalda"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8006986/",
+     "apoya": "Ángulos y recorrido medidos; el mayor esfuerzo está en la cadera"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26214739/",
+     "apoya": "Más actividad de glúteo e isquiotibial que en la sentadilla, y parecida de cuádriceps"
+    }
+   ]
+  },
+  {
+   "id": "zancadas_con_barra",
+   "nombre": "Zancadas con barra",
+   "grupo": "Pierna",
+   "basico": false,
+   "aprobado": false,
+   "resumen": "Con una barra en la espalda alta, dar un paso largo, bajar y volver al sitio; trabaja muslos, glúteos y equilibrio.",
+   "equipo": "Barra recta con discos iguales y cierres, y una jaula o soporte para cogerla y dejarla. Deja al menos 2 m libres por delante.",
+   "montaje": [
+    "Aprende antes la zancada sin peso y después con mancuernas.",
+    "Pon la barra en el soporte un poco por debajo de la altura de los hombros, para sacarla estirando las piernas.",
+    "Apóyala en la parte alta de la espalda, sobre el músculo, nunca en el cuello.",
+    "Agárrala algo más abierta que los hombros, sácala y da dos o tres pasos cortos hacia atrás.",
+    "Paso de 80-95 cm, más o menos el largo de tu pierna, con los pies en dos líneas paralelas.",
+    "Empieza con la barra vacía o con una más ligera."
+   ],
+   "inicio": {
+    "pies": "Uno al lado del otro, separados como las caderas, planos y con las puntas al frente.",
+    "rodillas": "Estiradas sin bloquear.",
+    "cadera_y_espalda": "Cadera estirada y nivelada. Espalda recta con su curva natural, abdomen firme.",
+    "hombros_y_escapulas": "Escápulas juntas y hacia abajo, para hacer una repisa de músculo donde descansa la barra.",
+    "codos_y_brazos": "Codos doblados, apuntando hacia abajo y un poco atrás.",
+    "munecas_y_agarre": "Agarre cerrado, algo más abierto que los hombros. Las manos aprietan la barra contra la espalda.",
+    "cabeza": "En línea con la espalda. Mirada al frente."
+   },
+   "final": {
+    "pies": "El de delante, un paso largo por delante y plano. El de atrás, en el sitio de salida, sobre la parte delantera del pie y con el talón levantado.",
+    "rodillas": "La de delante, doblada unos 95-100°, encima del pie y hacia la punta. La de atrás, doblada unos 90-100°, a 3-5 cm del suelo.",
+    "cadera_y_espalda": "Pelvis nivelada y mirando al frente. Tronco casi vertical, inclinado 5-10° desde la cadera, con la espalda recta.",
+    "hombros_y_escapulas": "Nivelados y mirando al frente. La barra sigue en el mismo sitio.",
+    "codos_y_brazos": "Igual que al inicio.",
+    "munecas_y_agarre": "Igual que al inicio. La barra queda horizontal.",
+    "cabeza": "En línea con la espalda. Mirada al frente."
+   },
+   "pasos": [
+    "Saca la barra, da dos o tres pasos atrás y junta los pies a la anchura de las caderas.",
+    "Coge aire y pon firme el abdomen.",
+    "Da un paso largo hacia delante, sin cruzar la línea del otro pie.",
+    "Apoya primero el talón y enseguida todo el pie.",
+    "Baja la cadera hacia el suelo, recta, doblando las dos rodillas.",
+    "Para con el muslo de delante casi paralelo al suelo y la rodilla de atrás a 3-5 cm de él.",
+    "Empuja fuerte con todo el pie de delante, suelta el aire y lleva ese pie junto al otro.",
+    "Recupera el equilibrio y repite con la otra pierna. Al acabar, avanza hasta tocar el soporte y deja la barra."
+   ],
+   "recorrido": {
+    "trayectoria": "La barra va hacia delante con el paso, baja casi en vertical, y vuelve hacia atrás y arriba. El pie de atrás no cambia de sitio.",
+    "angulos": "0° = articulación estirada. Rodilla de delante: casi recta al inicio, 95-100° abajo. Rodilla de atrás: casi recta al inicio, 90-100° abajo. Cadera de delante: casi recta al inicio, 90-100° abajo. Tronco: casi vertical al inicio, 5-10° hacia delante abajo.",
+    "tope": "La rodilla de atrás se queda a 3-5 cm del suelo. No golpea ni se apoya."
+   },
+   "no_se_mueve": [
+    "El pie de atrás no cambia de sitio (solo se levanta el talón)",
+    "El pie de delante no resbala ni gira una vez apoyado",
+    "La pelvis no se ladea ni gira",
+    "La espalda mantiene su forma",
+    "La barra no rueda ni se inclina"
+   ],
+   "respiracion": "Coge aire antes del paso y mantén firme el abdomen al bajar. Suéltalo al empujar para volver.",
+   "ritmo": "Paso y bajada en 2 s, para menos de 1 s, vuelta en 1-2 s. Queda quieto 1 s antes del siguiente paso.",
+   "musculos": {
+    "principal": [
+     {
+      "musculo": "Cuádriceps",
+      "donde": "parte delantera del muslo, de la cadera a la rodilla"
+     },
+     {
+      "musculo": "Glúteo mayor",
+      "donde": "nalgas"
+     }
+    ],
+    "ayudan": [
+     {
+      "musculo": "Isquiotibiales",
+      "donde": "parte trasera del muslo"
+     },
+     {
+      "musculo": "Aductores",
+      "donde": "cara interior del muslo"
+     },
+     {
+      "musculo": "Gemelos (gastrocnemio)",
+      "donde": "parte alta y trasera de la pantorrilla, los dos bultos bajo la rodilla"
+     }
+    ]
+   },
+   "errores": [
+    {
+     "fallo": "La rodilla de delante se va hacia dentro",
+     "riesgo": "Giro y carga lateral en la rodilla.",
+     "correccion": "Quita peso y llévala hacia la punta del pie."
+    },
+    {
+     "fallo": "Echar el tronco hacia delante o redondear la espalda",
+     "riesgo": "La barra tira de ti, carga la espalda y pierdes el equilibrio.",
+     "correccion": "Abdomen firme, pecho alto y menos peso."
+    },
+    {
+     "fallo": "Apoyar la barra en el cuello",
+     "riesgo": "Presión sobre los huesos del cuello.",
+     "correccion": "Bájala a la repisa de músculo de la espalda alta."
+    },
+    {
+     "fallo": "La rodilla de atrás golpea el suelo",
+     "riesgo": "Golpe directo en la rótula.",
+     "correccion": "Frena y para a 3-5 cm."
+    },
+    {
+     "fallo": "Pies en la misma línea",
+     "riesgo": "Te tambaleas, y con la barra arriba es más peligroso.",
+     "correccion": "Mantén la separación de las caderas."
+    },
+    {
+     "fallo": "Paso demasiado corto",
+     "riesgo": "La rodilla se adelanta mucho, se levanta el talón y la rótula aguanta más carga abajo.",
+     "correccion": "Alarga el paso hasta que la espinilla quede casi vertical."
+    },
+    {
+     "fallo": "Volver con varios pasitos",
+     "riesgo": "Falta de fuerza o de control.",
+     "correccion": "Quita peso hasta poder volver con un solo empujón."
+    }
+   ],
+   "seguridad": [
+    "Si empiezas, usa mancuernas: se controlan mejor y se sueltan si pierdes el equilibrio.",
+    "Pon los cierres y despeja el suelo. Con peso alto, que un ayudante vaya detrás de ti, cerca de la cadera.",
+    "Hazlo con un peso que puedas frenar siempre. Para antes de llegar al fallo.",
+    "Para si notas dolor en una articulación, dolor en el pecho, mareo o falta de aire que no es normal.",
+    "Si tienes una lesión reciente, una operación o dolor habitual de rodilla, cadera, tobillo o espalda, consulta antes con un profesional sanitario."
+   ],
+   "adaptar": {
+    "mas_facil": [
+     "Zancada sin peso",
+     "Una mancuerna en cada mano",
+     "Zancada estática, sin dar el paso",
+     "Bajar solo la mitad"
+    ],
+    "mas_dificil": [
+     "Parar 2 segundos abajo",
+     "Más repeticiones antes que más peso"
+    ],
+    "sin_esta_maquina": [
+     "Zancadas con mancuernas",
+     "Zancada estática con mancuernas",
+     "Zancada en multipower"
+    ]
+   },
+   "confianza": "media",
+   "vista": {
+    "principal": [
+     "Cuádriceps",
+     "Glúteo"
+    ],
+    "ayudan": [
+     "Femoral (isquiotibiales)",
+     "Aductores",
+     "Gemelo"
+    ]
+   },
+   "fuentes": [
+    {
+     "url": "https://app.achievable.me/study/cscs/learn/exercise-technique-for-free-weight-and-machine-training-exercise-list-part-4",
+     "apoya": "Zancada al frente con barra: agarre, barra en la espalda alta, dos o tres pasos atrás, tronco erguido, pie plano, vuelta y ayudante (apuntes de estudio del título CSCS de la NSCA, no es la NSCA)"
+    },
+    {
+     "url": "https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/",
+     "apoya": "Zancada sin barra: talón primero, bajar la cadera, muslo paralelo, espinilla algo inclinada y vuelta"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35877323/",
+     "apoya": "Compara mancuernas, barra y chaleco: mancuernas para principiantes, barra para más experiencia"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35697336/",
+     "apoya": "Carga en la rótula según el paso y la profundidad"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32132843/",
+     "apoya": "La zancada activa mucho el glúteo mayor"
     }
    ]
   },
