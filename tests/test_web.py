@@ -64,6 +64,18 @@ def test_el_desaconsejado_avisa(sitio):
     )
 
 
+def test_solo_hay_video_de_ejercicios_aprobados(sitio):
+    datos = json.loads((WEB / "ejercicios.json").read_text(encoding="utf-8"))["ejercicios"]
+    aprobados = {x["id"] for x in datos if x["aprobado"]}
+    con_video = {p.stem for p in (WEB / "videos").glob("*.mp4")}
+    assert con_video and con_video <= aprobados
+    for i in (x["id"] for x in datos):
+        h = (sitio / "ejercicios" / i / "index.html").read_text(encoding="utf-8")
+        assert ("<video" in h) == (i in con_video)
+        if i in con_video:
+            assert f'poster="../../videos/{i}.webp"' in h
+
+
 def test_evolucion_con_datos(tmp_path):
     datos = {
         "entradas": [

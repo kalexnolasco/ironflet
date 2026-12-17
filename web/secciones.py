@@ -1,6 +1,7 @@
 """Dos secciones de la web: la técnica de los ejercicios y la evolución de Alex. Las llama `generar.py`.
 
 - `ejercicios.json`: las fichas. Se escribe desde la carpeta de trabajo (`ironflet-3d`, «tecnica»), no a mano.
+- `videos/<id>.mp4` y `.webp`: el vídeo de la técnica, solo de los ejercicios aprobados.
 - `evolucion.json`: lo que entrena Alex. Las fotos van en `web/evolucion/` y se preparan con `foto_evolucion.py`.
 """
 
@@ -86,6 +87,18 @@ def indice_ejercicios(datos: dict) -> str:
 <section id="musculo"><h2>Por músculo</h2>{por_musculo}</section>"""
 
 
+def video(x: dict) -> str:
+    """El vídeo de la técnica, si ya está hecho y aprobado: `web/videos/<id>.mp4` y su primera imagen en `.webp`."""
+    if not (WEB / "videos" / f"{x['id']}.mp4").exists():
+        return ""
+    ruta = f"../../videos/{x['id']}"
+    return f"""<figure class="video">
+  <video src="{ruta}.mp4" poster="{ruta}.webp" width="720" height="720" autoplay loop muted playsinline controls aria-label="{e(x["nombre"])}: una repetición en bucle"></video>
+  <figcaption>En <b class="rojo">rojo</b>, lo que más trabaja; en <b class="naranja">naranja</b>, lo que ayuda. Animación hecha con inteligencia artificial: si algo no coincide con el texto, manda el texto.</figcaption>
+  <script>if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.currentScript.parentNode.querySelector("video").autoplay = false;</script>
+</figure>"""
+
+
 def ficha(x: dict) -> str:
     m, r, a = x["musculos"], x["recorrido"], x["adaptar"]
 
@@ -136,6 +149,7 @@ def ficha(x: dict) -> str:
   <p class="entrada">{e(x["resumen"])}</p>
   {alerta}
 </section>
+{video(x)}
 <section class="bloque"><h2>Qué trabaja</h2><ul><li>Principal:<ul>{mus(m["principal"])}</ul></li>{f"<li>Ayudan:<ul>{mus(m['ayudan'])}</ul></li>" if m["ayudan"] else ""}</ul></section>
 <section class="bloque"><h2>Antes de empezar</h2><p>{e(x["equipo"])}</p>{_lista(x["montaje"])}</section>
 <section class="bloque"><h2>Paso a paso</h2>{_lista(x["pasos"], "ol")}
@@ -260,6 +274,9 @@ def escribir(destino: Path, pagina, datos_evolucion: dict | None = None) -> int:
         guarda(
             f"ejercicios/{x['id']}", f"{x['nombre']}: técnica · IronFlet", x["resumen"], ficha(x)
         )
+    (destino / "videos").mkdir(exist_ok=True)
+    for f in (WEB / "videos").iterdir():
+        (destino / "videos" / f.name).write_bytes(f.read_bytes())
     evo = datos_evolucion if datos_evolucion is not None else _json("evolucion.json")
     guarda(
         "evolucion",

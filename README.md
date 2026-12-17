@@ -52,6 +52,7 @@ cuerpo de MakeHuman (CC0).
 La web tiene además dos secciones (`web/secciones.py`):
 
 - **Ejercicios**: la técnica de 70 ejercicios, por grupo y por músculo (`web/ejercicios.json`).
+  Las que Alex ya ha aprobado llevan vídeo: `web/videos/<id>.mp4` y su primera imagen, `<id>.webp`.
 - **Mi evolución**: el registro de entrenos de Alex (`web/evolucion.json`). Sus fotos pasan antes por
   `web/foto_evolucion.py`, que les quita los metadatos, como el lugar donde se hicieron.
 

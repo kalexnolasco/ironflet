@@ -43,7 +43,7 @@
    "nombre": "Press banca con barra",
    "grupo": "Pecho",
    "basico": true,
-   "aprobado": false,
+   "aprobado": true,
    "resumen": "Press tumbado con barra: se baja la barra al pecho y se empuja; trabaja pecho, hombro delantero y tríceps.",
    "equipo": "Banco plano horizontal con soportes para barra, barra olímpica recta, dos discos iguales con cierres y topes de seguridad laterales (o una persona que vigile).",
    "montaje": [

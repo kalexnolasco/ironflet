@@ -201,3 +201,10 @@ main > .bloque { margin-top: 20px; }
 .fotos figure { margin: 0; }
 .fotos img { display: block; width: 100%; height: auto; border: var(--marco); border-radius: var(--radio); }
 .fotos figcaption { font-size: 0.88rem; color: var(--tinta-2); margin-top: 4px; }
+
+/* vídeo de la técnica */
+.video { margin: 0 0 2rem; max-width: 34rem; }
+.video video { display: block; width: 100%; height: auto; border: var(--marco); border-radius: var(--radio); }
+.video figcaption { font-size: 0.88rem; color: var(--tinta-2); margin-top: 8px; }
+.video .rojo { color: #b3261e; }
+.video .naranja { color: #9a5200; }
