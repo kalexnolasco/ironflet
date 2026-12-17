@@ -15,7 +15,7 @@ import pytest
 
 import data
 import sesion as S
-from storage import Storage
+from storage import Storage, WorkoutEntry
 
 
 @pytest.fixture
@@ -342,3 +342,35 @@ def test_cada_dialogo_se_lee_en_los_dos_temas(app, paleta, pantalla, metodo):
                 assert not malos, (metodo, parte, malos)
     finally:
         app.cambiar_tema("papel")
+
+
+@pytest.mark.parametrize(
+    ("hoy", "lunes"),
+    [
+        ("2026-12-14", "2026-12-14"),  # lunes
+        ("2026-12-17", "2026-12-14"),  # jueves: esta semana
+        ("2026-12-18", "2026-12-21"),  # viernes: la que viene
+        ("2026-12-20", "2026-12-21"),  # domingo
+    ],
+)
+def test_un_plan_nuevo_empieza_en_su_semana_1_aunque_haya_historial(app, hoy, lunes):
+    from datetime import date, timedelta
+
+    from program_week import load_program_start
+
+    app.store.save_workout(
+        WorkoutEntry(
+            date=(date.today() - timedelta(weeks=8)).isoformat(),
+            exercise="Squat",
+            sets=[{"weight": 40.0, "reps": 8}],
+            muscle_group="Pierna",
+            phase=1,
+        )
+    )
+    data.set_active_routine("if-super-saiyajin")
+    assert S.fase_actual(app.store) == 3  # sin fecha de inicio, manda el historial
+    S.empezar_programa(app.store, date.fromisoformat(hoy))
+    assert load_program_start(app.store).day == date.fromisoformat(lunes)
+    app.cambiar_rutina("if-intermedio")
+    app.cambiar_rutina("if-super-saiyajin")
+    assert S.fase_actual(app.store) == 1

@@ -121,6 +121,7 @@ class App:
         set_active_routine(rid)
         self.store.set_pref("routine", rid)
         S.fijar_fase(self.store, None)
+        S.empezar_programa(self.store)
         self.refrescar()
 
     def cambiar_tema(self, nombre: str):

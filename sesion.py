@@ -32,7 +32,7 @@ from __future__ import annotations
 import json
 import time
 from dataclasses import asdict, dataclass, field
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import Any
 
 from data import Routine, TrainingDay, active_routine
@@ -648,6 +648,18 @@ def fase_actual(store: Any, rutina: Routine | None = None) -> int:
 
 def fijar_fase(store: Any, fase_id: int | None) -> None:
     store.set_pref(FASE_PREF, "" if fase_id is None else str(int(fase_id)))
+
+
+def empezar_programa(store: Any, hoy: date | None = None) -> None:
+    """El plan recién elegido empieza en su semana 1, aunque ya haya historial de otros.
+
+    Cuenta desde el lunes de esta semana; de viernes a domingo, desde el lunes que viene, para no gastar la
+    semana 1 en los días que quedan.
+    """
+    from program_week import restart_date, set_program_start
+
+    hoy = hoy or date.today()
+    set_program_start(store, restart_date(hoy + timedelta(days=3)), routine=active_routine())
 
 
 def dia_siguiente(store: Any, fase_id: int, rutina: Routine | None = None) -> int:

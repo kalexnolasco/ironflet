@@ -110,10 +110,6 @@ def fila(k: int, raw: str, fase) -> str:
 </li>"""
 
 
-#: Un plan que la última versión publicada de la app todavía no lleva. Quitar al publicar la siguiente.
-AVISO_APP = {
-    "if-super-saiyajin": "Fase a fase: series, descansos, días y la clave de cada ejercicio. Llegará a la app en la próxima versión."
-}
 #: De dónde sale la idea de un plan, cuando viene de otro.
 ORIGEN = {
     "if-super-saiyajin": '<p class="nota">El reparto de los cinco días se inspira en <a href="https://www.boostcamp.app/users/F5McjQ-super-saiyan-ulppl">Super Saiyan: ULPPL</a>, de Roshen T. Los ejercicios, las series y las fases son nuestros.</p>'
@@ -162,7 +158,7 @@ def rutina_html(r) -> str:
   <p class="antetitulo">Plan IronFlet</p>
   <h1>{e(r.name)}</h1>
   <p class="entrada"><b>{e(r.description)}.</b> {e(PARA_QUIEN[r.id])}</p>
-  <p>{e(AVISO_APP.get(r.id, "Lo mismo que la pestaña Plan de la app, fase a fase: series, descansos, días y la clave de cada ejercicio."))}</p>
+  <p>Lo mismo que la pestaña Plan de la app, fase a fase: series, descansos, días y la clave de cada ejercicio.</p>
   {ORIGEN.get(r.id, "")}
   {f'<nav class="fases">{indice}{comida}</nav>' if indice else ""}
 </section>

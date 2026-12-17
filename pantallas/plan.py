@@ -197,7 +197,7 @@ class Plan:
                         mono(
                             "Fijada a mano · toca otra fase para cambiar"
                             if manual
-                            else "Calculada por las semanas desde tu primer entreno",
+                            else "Calculada por las semanas que llevas con el plan",
                             size=10,
                             color=C.text_muted,
                         )
