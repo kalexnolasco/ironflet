@@ -148,3 +148,12 @@ def test_la_foto_sale_sin_metadatos(tmp_path):
     with Image.open(tmp_path / "b.webp") as im:
         assert max(im.size) == 1080
         assert not im.getexif() and not {"exif", "xmp"} & im.info.keys()
+
+
+def test_solo_super_saiyajin_lleva_guia_de_comida(sitio):
+    con = [
+        p.parent.name
+        for p in (sitio / "planes").glob("*/index.html")
+        if 'id="comida"' in p.read_text("utf-8")
+    ]
+    assert con == ["if-super-saiyajin"]

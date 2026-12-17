@@ -60,3 +60,12 @@ def test_una_rutina_retirada_pasa_al_plan_por_defecto():
     assert data.rutina_vigente("no-existe") == data.PLAN_POR_DEFECTO
     assert data.rutina_vigente("if-fuerza") == "if-fuerza"
     assert data.PLAN_POR_DEFECTO in {r.id for r in planes.PLANES}
+
+
+def test_la_descarga_de_super_saiyajin_son_dos_series():
+    r = planes.SAIYAJIN
+    for fase in (f for f in r.phases if f.id in (2, 4)):
+        for d in r.days_for_phase(fase.id):
+            assert [parse_scheme(x, fase.scheme).sets for x in d.exercises] == [2] * len(
+                d.exercises
+            ), (fase.id, d.name)

@@ -8,8 +8,14 @@ usa [SemVer](https://semver.org/).
 
 ### Añadido
 
+- **Plan Super Saiyajin**: 5 días y 12 semanas para quien ya entrena, con más hombro, espalda y pecho alto. En la web
+  lleva una guía de comida por kilo de peso; la app sigue sin nutrición.
 - **La portada de la web tiene una sentadilla en 3D** con nuestro maniquí y los colores de la marca. En amarillo, el
   músculo que trabaja. Con «reducir movimiento» activado se ve una imagen fija.
+
+### Arreglado
+
+- «Remo en máquina» explicaba el remo con mancuernas: ahora explica la máquina.
 
 ## [1.1.1] — 2026-12-15
 

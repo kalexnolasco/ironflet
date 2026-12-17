@@ -20,6 +20,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import nutricion  # noqa: E402
 import secciones  # noqa: E402
 
 import data  # noqa: E402, F401 - primero: data registra los planes (planes.py se importa a través de él)
@@ -109,6 +110,16 @@ def fila(k: int, raw: str, fase) -> str:
 </li>"""
 
 
+#: Un plan que la última versión publicada de la app todavía no lleva. Quitar al publicar la siguiente.
+AVISO_APP = {
+    "if-super-saiyajin": "Fase a fase: series, descansos, días y la clave de cada ejercicio. Llegará a la app en la próxima versión."
+}
+#: De dónde sale la idea de un plan, cuando viene de otro.
+ORIGEN = {
+    "if-super-saiyajin": '<p class="nota">El reparto de los cinco días se inspira en <a href="https://www.boostcamp.app/users/F5McjQ-super-saiyan-ulppl">Super Saiyan: ULPPL</a>, de Roshen T. Los ejercicios, las series y las fases son nuestros.</p>'
+}
+
+
 def rutina_html(r) -> str:
     fases = []
     for f in r.phases:
@@ -146,15 +157,18 @@ def rutina_html(r) -> str:
         if len(r.phases) > 1
         else ""
     )
+    comida = '<a href="#comida"><b>+</b><span>Comida</span></a>' if r.id in nutricion.GUIAS else ""
     return f"""<section class="hero pequeno">
   <p class="antetitulo">Plan IronFlet</p>
   <h1>{e(r.name)}</h1>
   <p class="entrada"><b>{e(r.description)}.</b> {e(PARA_QUIEN[r.id])}</p>
-  <p>Lo mismo que la pestaña Plan de la app, fase a fase: series, descansos, días y la clave de cada ejercicio.</p>
-  {f'<nav class="fases">{indice}</nav>' if indice else ""}
+  <p>{e(AVISO_APP.get(r.id, "Lo mismo que la pestaña Plan de la app, fase a fase: series, descansos, días y la clave de cada ejercicio."))}</p>
+  {ORIGEN.get(r.id, "")}
+  {f'<nav class="fases">{indice}{comida}</nav>' if indice else ""}
 </section>
 {rotacion}
 {"".join(fases)}
+{nutricion.GUIAS.get(r.id, "")}
 <script src="../../dibujos.js"></script><script>Dibujo.arranca()</script>"""
 
 
@@ -179,7 +193,7 @@ def portada() -> str:
   <div>
   <p class="antetitulo">Planes de gimnasio abiertos</p>
   <h1>Elige tu plan.<br><span class="verde">Apunta cada serie.</span></h1>
-  <p class="entrada">Seis planes nuestros, uno para cada momento: empezar, ganar músculo, fuerza, perder grasa o
+  <p class="entrada">Siete planes nuestros, uno para cada momento: empezar, ganar músculo, fuerza, perder grasa o
   entrenar con poco tiempo. Con sus tablas completas y gratis, y la app IronFlet para seguirlos en el gimnasio.</p>
   <p class="acciones"><a class="boton" href="#planes">Ver los planes</a><a class="boton claro" href="{RELEASES}">Descargar la app (Android)</a></p>
   </div>
@@ -198,7 +212,7 @@ def portada() -> str:
 </section>
 
 <section class="comparar">
-  <h2>Los seis, de un vistazo</h2>
+  <h2>Los siete, de un vistazo</h2>
   <div class="tabla"><table><thead><tr><th>Plan</th><th>Días</th><th>Semanas</th><th>Fases</th><th>Para quién</th></tr></thead><tbody>{filas}</tbody></table></div>
 </section>
 
@@ -264,7 +278,7 @@ def generar(destino: Path) -> None:
     (destino / "index.html").write_text(
         pagina(
             "IronFlet · planes de gimnasio",
-            "Seis planes de gimnasio gratis, uno por perfil, con sus tablas completas, y la app para seguirlos.",
+            "Siete planes de gimnasio gratis, uno por perfil, con sus tablas completas, y la app para seguirlos.",
             portada(),
             "",
             "/",

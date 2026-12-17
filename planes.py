@@ -1,6 +1,7 @@
 """Los planes de IronFlet: los nuestros, uno por perfil.
 
-Escritos para la app y para la web del plan (gym.kalexnolasco.com). Ninguno copia un programa publicado: siguen las
+Escritos para la app y para la web del plan (gym.kalexnolasco.com). Ninguno copia un programa publicado (el
+reparto de Super Saiyajin sí viene de uno, citado en su sección): siguen las
 reglas que tienen respaldo para hipertrofia y fuerza (cada músculo dos veces por semana, 10-20 series semanales por
 grupo, casi todo a 1-3 repeticiones de reserva, progresión doble y una semana de descarga cada 4-6), cada uno con el
 tiempo y el nivel de su perfil.
@@ -10,6 +11,8 @@ lleva su esquema entre corchetes, como el resto de rutinas (`progression.parse_s
 """
 
 from __future__ import annotations
+
+import re
 
 from data import Phase, Routine, TrainingDay
 
@@ -582,14 +585,130 @@ EXPRES = Routine(
 )
 
 
+# ── 7. Super Saiyajin ────────────────────────────────────────────────────
+# El reparto (torso, pierna, empuje, tirón, pierna) y las 12 semanas vienen de «Super Saiyan: ULPPL», de Roshen T.
+# (Boostcamp). Los ejercicios, las series y las fases son nuestros: más hombro lateral, espalda y pecho alto, que es lo
+# que ensancha la figura. En las descargas cada ejercicio baja a 2 series de verdad, no solo en la nota.
+
+SAIYAJIN_FASES = [
+    _fase(
+        1,
+        "1-5",
+        "Base",
+        "Volumen",
+        "3-4×8-12",
+        "2'-3' básicos / 1'-1'30\" aislamiento",
+        "Deja 2 repeticiones en reserva en los básicos y 1 en el aislamiento. La semana 1 es para encontrar tus pesos.",
+    ),
+    _fase(
+        2,
+        "6",
+        "Descarga",
+        "Recupera",
+        "2×8-12",
+        "1'30\" entre series",
+        "Mismos pesos y solo 2 series por ejercicio. Nada cerca del fallo.",
+    ),
+    _fase(
+        3,
+        "7-11",
+        "Transformación",
+        "Más peso en los básicos",
+        "4×5-8 / 3×10-15",
+        "3' básicos / 1'30\" aislamiento",
+        "Deja 1-2 repeticiones en reserva en los básicos. La última serie del último ejercicio de cada día, al fallo técnico.",
+    ),
+    _fase(
+        4,
+        "12",
+        "Descarga y medida",
+        "Recupera y compara",
+        "2×8-12",
+        "1'30\" entre series",
+        "Solo 2 series por ejercicio. Al final de la semana, mide peso, cintura y fotos, y compáralos con la semana 1.",
+    ),
+]
+_S_TORSO = TrainingDay(
+    "Torso",
+    [
+        "Incline Barbell Bench Press [4×6-10]",
+        "Pull-ups [4×6-10]",
+        "Machine Row [3×8-12]",
+        "Cable Lateral Raises [4×12-20]",
+        "Incline DB Curl [3×10-15]",
+        "Rope Pushdown [3×10-15]",
+    ],
+)
+_S_PIERNA_A = TrainingDay(
+    "Pierna A",
+    [
+        "Squat [4×6-10]",
+        "Leg Press [3×10-15]",
+        "Seated Leg Curl [3×10-15]",
+        "Standing Calf Raise [4×10-15]",
+        "Cable Crunch [3×10-15]",
+    ],
+)
+_S_EMPUJE = TrainingDay(
+    "Empuje",
+    [
+        "Incline DB Press [4×8-12]",
+        "Seated DB Press [3×8-12]",
+        "Machine Flyes [3×12-15]",
+        "Lateral Raises [4×12-20]",
+        "Overhead Extension [3×10-15]",
+    ],
+)
+_S_TIRON = TrainingDay(
+    "Tirón",
+    [
+        "Front Lat Pulldown [4×8-12]",
+        "Seated Cable Row [3×10-12]",
+        "DB Row [3×8-12]",
+        "Face Pull [3×12-20]",
+        "EZ Bar Curl [3×8-12]",
+        "Hammer Curl [2×10-15]",
+    ],
+)
+_S_PIERNA_B = TrainingDay(
+    "Pierna B",
+    [
+        "Romanian Deadlift [4×6-10]",
+        "Hip Thrust [3×8-12]",
+        "Leg Extensions [3×12-15]",
+        "Lying Leg Curl [3×10-15]",
+        "Seated Calf Raise [4×12-20]",
+        "Hanging Abs [3×10-15]",
+    ],
+)
+_S_BASE = [_S_TORSO, _S_PIERNA_A, _S_EMPUJE, _S_TIRON, _S_PIERNA_B]
+
+
+def _dias(dias: list[TrainingDay], cambio) -> list[TrainingDay]:
+    return [TrainingDay(d.name, [cambio(x) for x in d.exercises]) for d in dias]
+
+
+# En la descarga, todo a 2 series; en la transformación, los básicos de 6-10 pasan a 5-8.
+_S_DESCARGA = _dias(_S_BASE, lambda x: re.sub(r"\[\d+×", "[2×", x))
+_S_FUERTE = _dias(_S_BASE, lambda x: x.replace("[4×6-10]", "[4×5-8]"))
+SAIYAJIN = Routine(
+    id="if-super-saiyajin",
+    name="Super Saiyajin",
+    description="Intermedio o avanzado · 5 días · 12 semanas",
+    phases=SAIYAJIN_FASES,
+    days_by_phase={1: _S_BASE, 2: _S_DESCARGA, 3: _S_FUERTE, 4: _S_DESCARGA},
+)
+
+
 #: Los planes de IronFlet, del más sencillo al más exigente.
-PLANES: list[Routine] = [DESDE_CERO, INTERMEDIO, AVANZADO, FUERZA, DEFINIR, EXPRES]
+PLANES: list[Routine] = [DESDE_CERO, INTERMEDIO, AVANZADO, SAIYAJIN, FUERZA, DEFINIR, EXPRES]
 
 #: Días de gimnasio a la semana (Empezar desde cero alterna sus dos días A y B en tres sesiones).
 DIAS_SEMANA: dict[str, int] = {
     "if-desde-cero": 3,
     "if-intermedio": 4,
     "if-avanzado": 5,
+    "if-super-saiyajin": 5,
     "if-fuerza": 4,
     "if-definir": 4,
     "if-expres": 3,
@@ -600,6 +719,7 @@ PARA_QUIEN: dict[str, str] = {
     "if-desde-cero": "Nunca has entrenado con pesas, o hace años. Aprendes los movimientos con máquinas y llegas a los básicos con barra.",
     "if-intermedio": "Llevas uno a tres años y ya no avanzas con la rutina de siempre. Cuatro días y bloques que cambian el estímulo.",
     "if-avanzado": "Tienes la técnica y tu cuerpo se sabe tus rutinas. Cinco días, cada músculo dos veces y con ejercicios distintos.",
+    "if-super-saiyajin": "Ya entrenas, estás en forma y quieres un cambio que se note. Más hombro, espalda y pecho alto, con su guía de comida.",
     "if-fuerza": "Quieres mover más kilos en sentadilla, banca y peso muerto. Pocas repeticiones, descansos largos y una prueba al final.",
     "if-definir": "Vas a comer menos para perder grasa. Mantienes las cargas para no perder lo ganado y sumas cardio.",
     "if-expres": "Tienes tres huecos de tres cuartos de hora. Ejercicios por parejas para que no sobre ni un minuto.",

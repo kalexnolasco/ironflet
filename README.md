@@ -41,9 +41,9 @@ desde el móvil y ábrelo (Android te pedirá permitir instalar desde el navegad
 
 ## La web y los planes
 
-[gym.kalexnolasco.com](https://gym.kalexnolasco.com) enseña los seis planes de IronFlet (`planes.py`), uno por
-perfil: empezar desde cero, ganar músculo (intermedio y avanzado), fuerza, perder grasa sin perder músculo y poco
-tiempo. Son nuestros, con sus tablas completas, y la app los lleva delante del resto de rutinas. `web/generar.py`
+[gym.kalexnolasco.com](https://gym.kalexnolasco.com) enseña los siete planes de IronFlet (`planes.py`), uno por
+perfil: empezar desde cero, ganar músculo (intermedio y avanzado), Super Saiyajin, fuerza, perder grasa sin
+perder músculo y poco tiempo. Son nuestros, con sus tablas completas, y la app los lleva delante del resto de rutinas. `web/generar.py`
 hace la web con los mismos datos (`python3 web/generar.py` la deja en `web/_site/`) y el flujo `Web` la publica en
 GitHub Pages en cada cambio de `main`. Cada ejercicio se ve con nuestro dibujo en movimiento, el mismo que en la app. La
 portada lleva una sentadilla en 3D con nuestro maniquí (`web/sentadilla-3d.webp`), hecha con Blender a partir de un
@@ -56,6 +56,9 @@ La web tiene además dos secciones (`web/secciones.py`):
   Las que Alex ya ha aprobado llevan vídeo: `web/videos/<id>.mp4` y su primera imagen, `<id>.webp`.
 - **Mi evolución**: el registro de entrenos de Alex (`web/evolucion.json`). Sus fotos pasan antes por
   `web/foto_evolucion.py`, que les quita los metadatos, como el lugar donde se hicieron.
+
+El plan **Super Saiyajin** (5 días, 12 semanas) lleva además una guía de comida por kilo de peso (`web/nutricion.py`), solo
+en la web: la app no lleva nutrición.
 
 ## Vídeos
 

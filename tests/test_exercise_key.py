@@ -51,7 +51,8 @@ BOT = RAIZ.parent / "agente" / "entrenador" / "entrenos.py"
 # 2026-12-14: los seis planes de IronFlet (planes.py) suben CADENAS de 275 a 358 y CLAVES de 100 a 103: casi todo
 # con los nombres de siempre (una sentadilla de cualquier plan cae en el mismo historial); los tres nuevos,
 # `Close-Grip Bench Press`, `Flat Machine Press` y `Machine Row`, ya estaban en el catálogo y en EXERCISE_IMAGE.
-CADENAS_ESPERADAS = 358
+# 2026-12-17: el plan Super Saiyajin sube CADENAS de 358 a 382 y deja CLAVES igual: ningún nombre nuevo.
+CADENAS_ESPERADAS = 382
 CLAVES_ESPERADAS = 103
 
 

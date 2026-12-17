@@ -173,8 +173,8 @@ TECNICA: dict[str, tuple[str, list[str]]] = {
         ["Inclínate unos 45°", "Espalda recta, rodillas flex.", "Barra al ombligo"],
     ),
     "Bent_Over_Two-Dumbbell_Row": (
-        "Inclinado y con la espalda recta, sube las mancuernas a la cadera.",
-        ["Torso inclinado, espalda recta", "Codos pegados al cuerpo", "Aprieta la espalda arriba"],
+        "Pecho en el apoyo: tira de las asas llevando los codos atrás.",
+        ["Pecho pegado al apoyo", "Codos cerca del cuerpo", "Junta escápulas, vuelve lento"],
     ),
     "Bicycling_Stationary": (
         "Ajusta el sillín y pedalea a ritmo constante.",

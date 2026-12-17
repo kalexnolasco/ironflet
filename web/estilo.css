@@ -237,3 +237,4 @@ main > .bloque { margin-top: 20px; }
 .clip.mini { display: block; height: auto; background: #0b6a37; aspect-ratio: 1; overflow: hidden; padding: 4px; }
 .mini svg { display: block; width: 100%; height: 100%; }
 @media (max-width: 760px) { .dibujo { grid-template-columns: minmax(0, 1fr); } }
+.reglas + h2 { margin-top: 32px; }
