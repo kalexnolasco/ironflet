@@ -9,13 +9,14 @@ from pathlib import Path
 import flet as ft
 
 import backup
+import sesion as S
 from data import active_routine, ofrecidas
 from pantallas.comun import aviso, confirmar
 from theme import MARCO, THEME_PREF, C, Radius, boton, card, etiqueta, mono, texto, titulo
 from videos_tiktok import TIKTOK_HANDLE, TIKTOK_URL
 from views.shared_ui import dialog_width
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 REPO_URL = "https://github.com/kalexnolasco/ironflet"
 
 
@@ -159,6 +160,9 @@ class Ajustes:
                 aviso(self.app.page, f"No se pudo restaurar: {exc}", tipo="error")
                 return
             self.app.sesion = None
+            S.cerrar(self.app.store)
+            # La copia trae su tema: sin esto se veía el de antes hasta reabrir la app.
+            self.app.cambiar_tema((self.app.store.get_pref(THEME_PREF) or "papel").lower())
             aviso(self.app.page, f"Copia restaurada: {n} ejercicios registrados.", tipo="ok")
             self.app.ir("historial")
 

@@ -6,6 +6,32 @@ usa [SemVer](https://semver.org/).
 
 ## [Sin publicar]
 
+## [1.4.0] — 2026-12-21
+
+**Lo que hace falta de pie en el gimnasio: discos, máquina ocupada y récords.**
+
+### Añadido
+
+- **¿Ocupado? Cambia el ejercicio**: hasta seis ejercicios para el mismo músculo, con su dibujo. Solo cambia el
+  entreno de hoy, y lo que ya habías marcado se queda.
+- **Discos y calentamiento** en los ejercicios con barra: qué va en cada lado, con la barra de tu gimnasio (20, 15, 10
+  o 7,5 kg, se recuerda por ejercicio), y las series de aproximación con un toque.
+- **Aviso de récord** al marcar la serie, y los récords del día al terminar.
+- **Por qué ese peso**: una frase dice si hoy toca subir, repetir o bajar.
+
+### Arreglado
+
+- **Cambiar la fecha de un entreno borraba lo que hubiera ese día** de los mismos ejercicios. Ahora avisa y no toca
+  nada.
+- **Desde el segundo ejercicio se congelaba el reloj y no salía la cuenta atrás del descanso.** Ahora el descanso te
+  sigue al cambiar de ejercicio.
+- Al empezar otro día con un entreno abierto, el abierto se cerraba sin avisar. Ahora pregunta.
+- Un ejercicio borrado en Historial volvía a aparecer al marcar otra serie si el entreno seguía abierto.
+- Al restaurar una copia, el tema claro u oscuro no cambiaba hasta reabrir la app.
+- En las pirámides, marcar la primera serie ponía su peso en todas las demás.
+- El calendario para cambiar la fecha salía en inglés.
+- «Quedan 1 series» al terminar.
+
 ## [1.3.0] — 2026-12-21
 
 **La app enseña los mismos dibujos que la web.**
