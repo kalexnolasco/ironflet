@@ -140,3 +140,15 @@ def test_cambiar_de_tema_con_el_entreno_abierto(app):
         _vivos(app)
     finally:
         app.cambiar_tema("papel")
+
+
+def test_cambiar_de_plan_con_el_descanso_en_marcha(app):
+    app.empezar(1, 0)
+    _marcar(app)
+    app.ir("ajustes")
+    app.cerrar_sesion()
+    app.cambiar_rutina("if-super-saiyajin")
+    app.ir("hoy")
+    assert app.pantallas["entreno"]._descanso_fin is None
+    app.empezar(1, 0)
+    _vivos(app)

@@ -6,6 +6,19 @@ usa [SemVer](https://semver.org/).
 
 ## [Sin publicar]
 
+## [1.4.1] — 2026-12-21
+
+### Arreglado
+
+- **Con un entreno abierto no se podía cambiar de plan**: seguían los ejercicios del anterior y solo lo decía un aviso
+  de unos segundos. Ahora cambia; si ya habías marcado series, pregunta antes y las conserva.
+- «Volver a la semana 1» tampoco funcionaba con un entreno abierto.
+
+### Cambiado
+
+- **Super Saiyajin vuelve a ir a tope desde la semana 1**: 93 series semanales, como antes de la 1.4.0.
+- Al cambiar de plan se abre Hoy, con los ejercicios nuevos.
+
 ## [1.4.0] — 2026-12-21
 
 **Lo que hace falta de pie en el gimnasio: discos, máquina ocupada y récords.**

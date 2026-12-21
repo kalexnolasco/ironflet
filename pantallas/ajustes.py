@@ -9,6 +9,7 @@ from pathlib import Path
 import flet as ft
 
 import backup
+import nombres_es
 import sesion as S
 from data import active_routine, ofrecidas
 from pantallas.comun import aviso, confirmar
@@ -16,7 +17,7 @@ from theme import MARCO, THEME_PREF, C, Radius, boton, card, etiqueta, mono, tex
 from videos_tiktok import TIKTOK_HANDLE, TIKTOK_URL
 from views.shared_ui import dialog_width
 
-VERSION = "1.4.0"
+VERSION = "1.4.1"
 REPO_URL = "https://github.com/kalexnolasco/ironflet"
 
 
@@ -56,11 +57,28 @@ class Ajustes:
             page.close(dlg)
             if rid == actual:
                 return
-            if self.app.sesion is not None:
-                aviso(page, "Termina el entreno en curso antes de cambiar de rutina.", tipo="error")
+            nombre = next(r.name for r in ofrecidas() if r.id == rid)
+            ses = self.app.sesion
+
+            def cambiar():
+                if self.app.sesion is not None:
+                    self.app.cerrar_sesion()
+                self.app.cambiar_rutina(rid)
+                self.app.ir("hoy")
+                aviso(page, f"Ahora sigues {nombre}.", tipo="ok")
+
+            # Un entreno abierto sin nada marcado no tiene nada que perder: no frena el cambio.
+            if ses is None or not ses.series_hechas:
+                cambiar()
                 return
-            self.app.cambiar_rutina(rid)
-            aviso(page, "Rutina cambiada.", tipo="ok")
+            confirmar(
+                page,
+                "Tienes un entreno abierto",
+                f"{nombres_es.dia(ses.dia)}: lo que marcaste ya está en el historial. "
+                f"¿Lo terminas y cambias a {nombre}?",
+                "Cambiar",
+                cambiar,
+            )
 
         filas = []
         for r in ofrecidas():
@@ -106,19 +124,21 @@ class Ajustes:
 
     def _empezar_de_nuevo(self, _=None):
         page = self.app.page
-        if self.app.sesion is not None:
-            aviso(page, "Termina el entreno en curso antes de empezar de nuevo.", tipo="error")
-            return
+        abierto = self.app.sesion is not None and self.app.sesion.series_hechas
 
         def si():
+            if self.app.sesion is not None:
+                self.app.cerrar_sesion()
             self.app.cambiar_rutina(active_routine().id)
+            self.app.ir("hoy")
             aviso(page, "Plan en la semana 1.", tipo="ok")
 
         confirmar(
             page,
             "¿Empezar el plan de nuevo?",
             "Vuelves a la semana 1, por el día 1. Lo que hayas entrenado hoy cuenta. "
-            "Tu historial y tus pesos se quedan.",
+            "Tu historial y tus pesos se quedan."
+            + (" El entreno abierto se termina." if abierto else ""),
             "Empezar",
             si,
         )

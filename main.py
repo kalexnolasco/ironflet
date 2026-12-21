@@ -139,6 +139,12 @@ class App:
             return
         abrir()
 
+    def cerrar_sesion(self):
+        """Deja de haber entreno en curso. Lo marcado ya está en el historial."""
+        S.cerrar(self.store)
+        self.sesion = None
+        self.pantallas["entreno"]._fin_descanso()
+
     def cambiar_rutina(self, rid: str):
         set_active_routine(rid)
         self.store.set_pref("routine", rid)

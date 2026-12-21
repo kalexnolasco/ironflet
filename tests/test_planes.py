@@ -73,14 +73,12 @@ def test_la_descarga_de_super_saiyajin_son_dos_series():
             ), (fase.id, d.name)
 
 
-def test_la_semana_1_de_super_saiyajin_lleva_menos_series_y_los_mismos_ejercicios():
+def test_super_saiyajin_va_a_tope_desde_la_semana_1():
+    """Alex lo quiere así: duro desde el primer día. No se suaviza sin preguntarle."""
     r = planes.SAIYAJIN
-    arranque, base = r.phases[0], r.phases[1]
-    assert (arranque.weeks, base.weeks) == ("1", "2-5")
-    for a, b in zip(r.days_for_phase(arranque.id), r.days_for_phase(base.id), strict=True):
-        assert a.name == b.name
-        for x, y in zip(a.exercises, b.exercises, strict=True):
-            sx, sy = parse_scheme(x, arranque.scheme), parse_scheme(y, base.scheme)
-            assert exercise_key(x) == exercise_key(y)
-            assert (sx.reps_low, sx.reps_high) == (sy.reps_low, sy.reps_high)
-            assert sx.sets == max(2, sy.sets - 1)
+    assert [f.weeks for f in r.phases] == ["1-5", "6", "7-11", "12"]
+    series = [
+        sum(parse_scheme(x, f.scheme).sets for d in r.days_for_phase(f.id) for x in d.exercises)
+        for f in r.phases
+    ]
+    assert series == [93, 56, 93, 56]

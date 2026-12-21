@@ -843,9 +843,7 @@ class Entreno:
             cuerpo += "\n\nRécords de hoy: " + ", ".join(map(nombres_es.ejercicio, batidos)) + "."
 
         def terminar():
-            S.cerrar(self.app.store)
-            self.app.sesion = None
-            self._fin_descanso()
+            self.app.cerrar_sesion()
             self.app.ir("hoy")
             if ses.series_hechas:
                 aviso(

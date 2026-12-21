@@ -606,10 +606,61 @@ def test_la_semana_del_plan_se_dice(store):
     assert S.semana_del_plan(store) == ""
 
 
-def test_la_segunda_semana_hereda_los_pesos_de_la_primera_en_todas_las_series(store):
-    data.set_active_routine("if-super-saiyajin")
-    _entreno_de(store, AYER, "Torso", "Incline Barbell Bench Press", series=3, peso=40, reps=8)
-    dia = data.active_routine().days_for_phase(2)[0]
-    ses = S.nueva_sesion(store, dia, fase_id=2, dia_idx=0)
-    pesos = [s.peso_sug for s in ses.ejercicios[0].series if s.tipo == "normal"]
-    assert pesos == ["40"] * 4
+# ── cambiar de plan con un entreno abierto ──
+
+
+def _elegir_plan(app, nombre):
+    app.ir("ajustes")
+    app.page.open.reset_mock()
+    app.pantallas["ajustes"]._elegir_rutina()
+    dlg = app.page.open.call_args[0][0]
+    fila = next(f for f in dlg.content.content.controls if nombre in _textos(f))
+    app.page.open.reset_mock()
+    fila.on_click(None)
+
+
+def _si(app):
+    """Pulsa el botón de aceptar del último diálogo abierto."""
+    dlg = app.page.open.call_args_list[-1][0][0]
+    dlg.actions[0].controls[1].on_click(None)
+
+
+def _plan_en_hoy(app):
+    from exercises import exercise_key as clave
+
+    esperado = data.active_routine().days_for_phase(1)[0].exercises[0]
+    return app.actual == "hoy" and nombres_es.ejercicio(clave(esperado)) in _textos(
+        app.zona.content
+    )
+
+
+def test_un_entreno_sin_marcar_no_impide_cambiar_de_plan(app):
+    app.empezar(1, 0)
+    _elegir_plan(app, "Super Saiyajin")
+    assert data.active_routine().id == "if-super-saiyajin"
+    assert app.store.get_pref("routine") == "if-super-saiyajin"
+    assert app.sesion is None and S.cargar_borrador(app.store) is None
+    assert _plan_en_hoy(app)
+
+
+def test_con_series_marcadas_pregunta_y_las_conserva(app):
+    app.empezar(1, 0)
+    _hacer(app.store, app.sesion, 0, 0, 40, 10)
+    _elegir_plan(app, "Super Saiyajin")
+    assert data.active_routine().id == "if-intermedio"
+    assert app.sesion is not None
+    _si(app)
+    assert data.active_routine().id == "if-super-saiyajin"
+    assert app.sesion is None
+    assert [w.sets[0]["weight"] for w in app.store.get_all()] == [40.0]
+    assert app.actual == "hoy"
+
+
+def test_volver_a_la_semana_1_con_un_entreno_abierto(app):
+    app.empezar(1, 0)
+    app.ir("ajustes")
+    app.page.open.reset_mock()
+    app.pantallas["ajustes"]._empezar_de_nuevo()
+    _si(app)
+    assert app.sesion is None
+    assert _plan_en_hoy(app)
