@@ -1,0 +1,890 @@
+{
+ "aperturas_inclinadas_con_mancuernas": [
+  [
+   "Visto desde arriba",
+   363,
+   380
+  ],
+  [
+   "Visto de frente",
+   300,
+   272
+  ]
+ ],
+ "bicicleta_estatica": [
+  [
+   "Visto de lado",
+   304,
+   380
+  ],
+  [
+   "Visto de frente",
+   158,
+   300
+  ]
+ ],
+ "cinta_de_correr": [
+  [
+   "Visto de lado",
+   362,
+   380
+  ],
+  [
+   "Visto desde atrás",
+   162,
+   300
+  ]
+ ],
+ "contractor_de_pecho": [
+  [
+   "Visto de frente",
+   380,
+   327
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   226
+  ]
+ ],
+ "cruces_en_polea": [
+  [
+   "Visto de frente",
+   380,
+   300
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   152
+  ]
+ ],
+ "crunch_en_el_suelo": [
+  [
+   "Visto de lado",
+   380,
+   134
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   184
+  ]
+ ],
+ "crunch_en_polea": [
+  [
+   "Visto de lado",
+   380,
+   357
+  ],
+  [
+   "Visto de frente",
+   193,
+   300
+  ]
+ ],
+ "curl_alterno_con_mancuernas": [
+  [
+   "Visto de lado",
+   366,
+   380
+  ],
+  [
+   "Visto de frente",
+   238,
+   300
+  ]
+ ],
+ "curl_barra_z": [
+  [
+   "Visto de lado",
+   179,
+   380
+  ],
+  [
+   "Visto de frente",
+   206,
+   300
+  ]
+ ],
+ "curl_con_barra_recta": [
+  [
+   "Visto de lado",
+   179,
+   380
+  ],
+  [
+   "Visto de frente",
+   206,
+   300
+  ]
+ ],
+ "curl_en_polea": [
+  [
+   "Visto de lado",
+   252,
+   380
+  ],
+  [
+   "Visto de frente",
+   160,
+   300
+  ]
+ ],
+ "curl_femoral": [
+  [
+   "Visto de lado",
+   380,
+   209
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   147
+  ]
+ ],
+ "curl_inclinado_con_mancuernas": [
+  [
+   "Visto de lado",
+   366,
+   380
+  ],
+  [
+   "Visto de frente",
+   238,
+   300
+  ]
+ ],
+ "curl_inverso": [
+  [
+   "Visto de lado",
+   179,
+   380
+  ],
+  [
+   "Visto de frente",
+   206,
+   300
+  ]
+ ],
+ "curl_mancuernas": [
+  [
+   "Visto de lado",
+   179,
+   380
+  ],
+  [
+   "Visto de frente",
+   160,
+   300
+  ]
+ ],
+ "curl_martillo": [
+  [
+   "Visto de lado",
+   179,
+   380
+  ],
+  [
+   "Visto de frente",
+   160,
+   300
+  ]
+ ],
+ "curl_predicador_con_barra_z": [
+  [
+   "Visto de lado",
+   305,
+   380
+  ],
+  [
+   "Visto de frente",
+   265,
+   300
+  ]
+ ],
+ "deltoides_posterior_con_mancuernas": [
+  [
+   "Visto desde atrás",
+   380,
+   292
+  ],
+  [
+   "Visto de lado",
+   290,
+   300
+  ]
+ ],
+ "deltoides_posterior_en_polea_face_pull": [
+  [
+   "Visto de lado",
+   343,
+   380
+  ],
+  [
+   "Visto desde atrás",
+   199,
+   300
+  ]
+ ],
+ "dominadas": [
+  [
+   "Visto desde atrás",
+   212,
+   380
+  ],
+  [
+   "Visto de lado",
+   102,
+   300
+  ]
+ ],
+ "elevaciones_colgado": [
+  [
+   "Visto de lado",
+   237,
+   380
+  ],
+  [
+   "Visto de frente",
+   176,
+   300
+  ]
+ ],
+ "elevaciones_de_piernas": [
+  [
+   "Visto de lado",
+   380,
+   262
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   168
+  ]
+ ],
+ "elevaciones_frontales_con_disco": [
+  [
+   "Visto de lado",
+   238,
+   380
+  ],
+  [
+   "Visto de frente",
+   169,
+   300
+  ]
+ ],
+ "elevaciones_laterales": [
+  [
+   "Visto de frente",
+   326,
+   380
+  ],
+  [
+   "Visto de lado",
+   146,
+   300
+  ]
+ ],
+ "elevaciones_laterales_en_polea": [
+  [
+   "Visto de frente",
+   356,
+   380
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   152
+  ]
+ ],
+ "elevaciones_laterales_maquina": [
+  [
+   "Visto de frente",
+   342,
+   380
+  ],
+  [
+   "Visto de lado",
+   262,
+   300
+  ]
+ ],
+ "eliptica": [
+  [
+   "Visto de lado",
+   363,
+   380
+  ],
+  [
+   "Visto desde atrás",
+   160,
+   300
+  ]
+ ],
+ "empuje_de_cadera": [
+  [
+   "Visto de lado",
+   380,
+   248
+  ],
+  [
+   "Visto de frente",
+   300,
+   209
+  ]
+ ],
+ "extension_cuerda": [
+  [
+   "Visto de lado",
+   240,
+   380
+  ],
+  [
+   "Visto de frente",
+   143,
+   300
+  ]
+ ],
+ "extension_de_triceps_inversa": [
+  [
+   "Visto de lado",
+   240,
+   380
+  ],
+  [
+   "Visto de frente",
+   143,
+   300
+  ]
+ ],
+ "extension_de_triceps_sobre_la_cabeza": [
+  [
+   "Visto de lado",
+   164,
+   380
+  ],
+  [
+   "Visto de frente",
+   129,
+   300
+  ]
+ ],
+ "extension_triceps": [
+  [
+   "Visto de lado",
+   240,
+   380
+  ],
+  [
+   "Visto de frente",
+   143,
+   300
+  ]
+ ],
+ "extensiones_de_cuadriceps": [
+  [
+   "Visto de lado",
+   380,
+   372
+  ],
+  [
+   "Visto desde arriba",
+   203,
+   300
+  ]
+ ],
+ "femoral_sentado": [
+  [
+   "Visto de lado",
+   380,
+   372
+  ],
+  [
+   "Visto de frente",
+   206,
+   300
+  ]
+ ],
+ "flexiones": [
+  [
+   "Visto de lado",
+   380,
+   180
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   163
+  ]
+ ],
+ "fondos_en_paralelas": [
+  [
+   "Visto de lado",
+   298,
+   380
+  ],
+  [
+   "Visto desde atrás",
+   151,
+   300
+  ]
+ ],
+ "gemelo_de_pie": [
+  [
+   "Visto de lado",
+   221,
+   380
+  ],
+  [
+   "Visto desde atrás",
+   154,
+   300
+  ]
+ ],
+ "gemelo_en_prensa": [
+  [
+   "Visto de lado",
+   380,
+   313
+  ],
+  [
+   "Visto de frente",
+   225,
+   300
+  ]
+ ],
+ "gemelo_sentado": [
+  [
+   "Visto de lado",
+   345,
+   380
+  ],
+  [
+   "Visto desde atrás",
+   201,
+   300
+  ]
+ ],
+ "hiperextensiones": [
+  [
+   "Visto de lado",
+   380,
+   337
+  ],
+  [
+   "Visto desde arriba",
+   164,
+   300
+  ]
+ ],
+ "intervalos_hiit_bicicleta_abdominal": [
+  [
+   "Visto de lado",
+   380,
+   178
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   176
+  ]
+ ],
+ "jalon": [
+  [
+   "Visto de lado",
+   266,
+   380
+  ],
+  [
+   "Visto desde atrás",
+   175,
+   300
+  ]
+ ],
+ "jalon_con_agarre_en_v": [
+  [
+   "Visto de lado",
+   260,
+   380
+  ],
+  [
+   "Visto de frente",
+   165,
+   300
+  ]
+ ],
+ "jalon_tras_nuca": [
+  [
+   "Visto de lado",
+   266,
+   380
+  ],
+  [
+   "Visto desde atrás",
+   175,
+   300
+  ]
+ ],
+ "oblicuos_en_el_suelo": [
+  [
+   "Visto de lado",
+   380,
+   201
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   235
+  ]
+ ],
+ "patada_de_triceps": [
+  [
+   "Visto de lado",
+   380,
+   304
+  ],
+  [
+   "Visto desde arriba",
+   188,
+   300
+  ]
+ ],
+ "peso_muerto": [
+  [
+   "Visto de lado",
+   267,
+   380
+  ],
+  [
+   "Visto de frente",
+   238,
+   300
+  ]
+ ],
+ "peso_muerto_rumano": [
+  [
+   "Visto de lado",
+   267,
+   380
+  ],
+  [
+   "Visto desde atrás",
+   239,
+   300
+  ]
+ ],
+ "plancha": [
+  [
+   "Visto de lado",
+   380,
+   178
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   159
+  ]
+ ],
+ "prensa": [
+  [
+   "Visto de lado",
+   380,
+   271
+  ],
+  [
+   "Visto de frente",
+   259,
+   300
+  ]
+ ],
+ "press_arnold": [
+  [
+   "Visto de frente",
+   275,
+   380
+  ],
+  [
+   "Visto de lado",
+   210,
+   300
+  ]
+ ],
+ "press_banca": [
+  [
+   "Visto de lado",
+   380,
+   307
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   250
+  ]
+ ],
+ "press_banca_con_agarre_cerrado": [
+  [
+   "Visto de lado",
+   380,
+   293
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   241
+  ]
+ ],
+ "press_banca_en_multipower": [
+  [
+   "Visto de lado",
+   380,
+   334
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   250
+  ]
+ ],
+ "press_declinado": [
+  [
+   "Visto de lado",
+   380,
+   242
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   204
+  ]
+ ],
+ "press_frances_con_barra_z": [
+  [
+   "Visto de lado",
+   380,
+   285
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   197
+  ]
+ ],
+ "press_hombro_mancuernas": [
+  [
+   "Visto de frente",
+   275,
+   380
+  ],
+  [
+   "Visto de lado",
+   210,
+   300
+  ]
+ ],
+ "press_inclinado_con_barra": [
+  [
+   "Visto de lado",
+   380,
+   378
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   289
+  ]
+ ],
+ "press_inclinado_en_multipower": [
+  [
+   "Visto de lado",
+   365,
+   380
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   259
+  ]
+ ],
+ "press_inclinado_mancuernas": [
+  [
+   "Visto de lado",
+   380,
+   366
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   259
+  ]
+ ],
+ "press_inclinado_maquina": [
+  [
+   "Visto de lado",
+   345,
+   380
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   243
+  ]
+ ],
+ "press_mancuernas_pie": [
+  [
+   "Visto de frente",
+   224,
+   380
+  ],
+  [
+   "Visto de lado",
+   129,
+   300
+  ]
+ ],
+ "press_militar_con_barra": [
+  [
+   "Visto de lado",
+   188,
+   380
+  ],
+  [
+   "Visto de frente",
+   202,
+   300
+  ]
+ ],
+ "press_pecho_maquina": [
+  [
+   "Visto de lado",
+   300,
+   380
+  ],
+  [
+   "Visto desde arriba",
+   245,
+   300
+  ]
+ ],
+ "remo_al_menton": [
+  [
+   "Visto de frente",
+   261,
+   380
+  ],
+  [
+   "Visto de lado",
+   146,
+   300
+  ]
+ ],
+ "remo_con_barra": [
+  [
+   "Visto de lado",
+   288,
+   380
+  ],
+  [
+   "Visto desde arriba",
+   300,
+   269
+  ]
+ ],
+ "remo_con_mancuerna": [
+  [
+   "Visto de lado",
+   380,
+   304
+  ],
+  [
+   "Visto desde arriba",
+   182,
+   300
+  ]
+ ],
+ "remo_en_t": [
+  [
+   "Visto de lado",
+   380,
+   276
+  ],
+  [
+   "Visto desde arriba",
+   233,
+   300
+  ]
+ ],
+ "remo_maquina": [
+  [
+   "Visto de lado",
+   320,
+   380
+  ],
+  [
+   "Visto desde atrás",
+   175,
+   300
+  ]
+ ],
+ "remo_polea": [
+  [
+   "Visto de lado",
+   380,
+   304
+  ],
+  [
+   "Visto desde atrás",
+   198,
+   300
+  ]
+ ],
+ "sentadilla": [
+  [
+   "Visto de lado",
+   262,
+   380
+  ],
+  [
+   "Visto de frente",
+   244,
+   300
+  ]
+ ],
+ "zancada_estatica": [
+  [
+   "Visto de lado",
+   310,
+   380
+  ],
+  [
+   "Visto de frente",
+   177,
+   300
+  ]
+ ],
+ "zancadas": [
+  [
+   "Visto de lado",
+   295,
+   380
+  ],
+  [
+   "Visto de frente",
+   152,
+   300
+  ]
+ ],
+ "zancadas_con_barra": [
+  [
+   "Visto de lado",
+   318,
+   380
+  ],
+  [
+   "Visto de frente",
+   240,
+   300
+  ]
+ ]
+}

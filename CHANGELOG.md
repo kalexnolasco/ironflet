@@ -6,6 +6,18 @@ usa [SemVer](https://semver.org/).
 
 ## [Sin publicar]
 
+**La app enseña los mismos dibujos que la web.**
+
+### Cambiado
+
+- **Los 74 dibujos animados, dentro de la app**: con los músculos en color, en dos vistas y al ritmo de cada ejercicio.
+  Sustituyen al muñeco de líneas en Entreno y en «Cómo se hace». La APK pesa unos 9 MB más y sigue sin descargar nada.
+- «La clave» de la técnica va justo debajo del dibujo, sin tener que bajar hasta el final de la ficha.
+
+### Arreglado
+
+- En Entreno, el aviso de que cada serie se guarda sola se cortaba por la derecha.
+
 ## [1.2.0] — 2026-12-17
 
 **Plan nuevo: Super Saiyajin, 5 días y 12 semanas.**

@@ -20,7 +20,7 @@ Para cada rutina o ejercicio tocado (mira `git diff` de `data.py`, `nombres_es.p
 4. **Español**: `nombres_es.ejercicio(clave)` y `nombres_es.dia(nombre)` dan un nombre en español
    natural (no una mezcla), sin chocar con otro ejercicio.
 5. **Técnica y dibujo**: con slug en `exercise_images.EXERCISE_IMAGE`, tiene `tecnica.TECNICA[slug]`
-   (una frase, tres claves de ≤ 33 caracteres, correctas como técnica) y `assets/movimiento/<slug>.webp`.
+   (una frase, tres claves de ≤ 33 caracteres, correctas como técnica) y su dibujo en `assets/dibujos/` (`claves.json` dice cuál).
 6. **Programa publicado**: una rutina conocida (PHUL, 5×5…) respeta sus series y repeticiones originales.
 
 Corre `.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_exercise_key.py tests/test_rutinas_nuevas.py tests/test_movimiento_tecnica.py tests/test_nombres_es.py`.

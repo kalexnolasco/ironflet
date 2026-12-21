@@ -17,10 +17,11 @@ import flet as ft
 
 import nombres_es
 import sesion as S
-from movimiento import clip_props
+from movimiento import clip_props, ficha_de
 from pantallas.comun import aviso, confirmar
 from set_types import SetType
 from theme import (
+    DIBUJO_FONDO,
     MARCO,
     PAPEL,
     C,
@@ -712,15 +713,13 @@ class Entreno:
                 width=96,
                 height=96,
                 gapless_playback=True,
-                cache_width=192,
-                cache_height=192,
                 error_content=ft.Icon(ft.Icons.FITNESS_CENTER, color=C.text_muted),
             )
         return ft.Container(
             content=contenido,
             width=96,
             height=96,
-            bgcolor=PAPEL.bg_page if props else C.bg_sunken,
+            bgcolor=(DIBUJO_FONDO if ficha_de(clave) else PAPEL.bg_page) if props else C.bg_sunken,
             border=ft.border.all(MARCO, C.border_strong),
             border_radius=Radius.md,
             clip_behavior=ft.ClipBehavior.ANTI_ALIAS,
@@ -860,7 +859,7 @@ class Entreno:
                     [
                         etiqueta("Serie", color=C.text_muted),
                         ft.Container(expand=True),
-                        etiqueta("Toca ✓ al terminar cada serie: se guarda sola", color=C.accent),
+                        etiqueta("Marca cada serie: se guarda sola", color=C.accent),
                     ]
                 ),
                 self._lista_series,

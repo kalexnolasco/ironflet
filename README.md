@@ -20,7 +20,7 @@ datos viven en tu móvil.**
 1. **Hoy** — la app sabe qué día de tu rutina toca (el siguiente al último que
    hiciste) y lo empiezas con un botón. Debajo, tu semana: qué días entrenaste,
    cuántas semanas seguidas llevas y cuánto has levantado.
-2. **Entreno** — un ejercicio cada vez, con su vídeo en movimiento y «la clave»
+2. **Entreno** — un ejercicio cada vez, con su dibujo en movimiento y «la clave»
    de la técnica en español. Cada serie es peso × repeticiones y un ✓: al
    marcarla **ya está en tu historial**. La app te propone el peso (según lo que
    hiciste la última vez) y si lo dejas tal cual, marcar es un solo toque. Pasa
@@ -52,7 +52,7 @@ cuerpo de MakeHuman (CC0).
 La web tiene además dos secciones (`web/secciones.py`):
 
 - **Ejercicios**: la técnica de 74 ejercicios, por grupo y por músculo (`web/ejercicios.json`), cada una con su dibujo
-  animado en dos vistas (`web/dibujos/`, con su `LEEME.md`). Los planes enlazan a estas fichas (`web/claves.json`).
+  animado en dos vistas (`web/dibujos/`, con su `LEEME.md`). La app lleva los mismos (`scripts/dibujos_app.py`). Los planes enlazan a estas fichas (`assets/dibujos/claves.json`).
   Las que Alex ya ha aprobado llevan vídeo: `web/videos/<id>.mp4` y su primera imagen, `<id>.webp`.
 - **Mi evolución**: el registro de entrenos de Alex (`web/evolucion.json`). Sus fotos pasan antes por
   `web/foto_evolucion.py`, que les quita los metadatos, como el lugar donde se hicieron.

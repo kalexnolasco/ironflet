@@ -34,9 +34,9 @@ Una cadena de ejercicio puede llevar esquema y etiquetas: `"Squat [5×12,10,8,8,
 - Su nombre en español en `nombres_es.EXACTOS` (o que lo componga bien `_componer`).
 - Su técnica en `tecnica.TECNICA[slug]`: una frase y **tres claves de ≤ 33 caracteres**, escritas a
   mano. Con técnica, la ficha no enseña el paso a paso en inglés.
-- Su dibujo: posturas A y B en `scripts/dibujar_ejercicios.py` (`EJ[slug]`), y
-  `.venv/bin/python scripts/dibujar_ejercicios.py <slug>` escribe `assets/movimiento/<slug>.webp`. Nada de fotos ni
-  vídeos de terceros.
+- Su dibujo: la ficha `web/dibujos/ejercicios/<ficha>.js` (ver `web/dibujos/LEEME.md`), su nombre en
+  `assets/dibujos/claves.json`, y `.venv/bin/python scripts/dibujos_app.py <ficha>` saca los clips de la app. Nada de
+  fotos ni vídeos de terceros.
 - `tests/test_movimiento_tecnica.py` y `tests/test_exercise_images.py` exigen dibujo y técnica para cada ejercicio
   con slug de las rutinas.
 

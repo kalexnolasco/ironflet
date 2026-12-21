@@ -1,8 +1,8 @@
 """Cada ejercicio de las rutinas tiene su dibujo, y el dibujo es nuestro.
 
 Las fotos de la Free Exercise DB se quitaron (su README avisa de que no son de dominio público). Lo que queda es el
-mapa nombre → slug y un clip dibujado por `scripts/dibujar_ejercicios.py` para cada slug. Estos tests fijan que no
-falte ninguno y que el generador sepa dibujar todos.
+mapa nombre → slug y, para cada ejercicio, su dibujo de `assets/dibujos/` o el muñeco de `assets/movimiento/`. Estos
+tests fijan que no falte ninguno.
 """
 
 from __future__ import annotations
@@ -40,9 +40,9 @@ def claves_de_rutina() -> set[str]:
     }
 
 
-def test_cada_slug_tiene_su_dibujo():
-    faltan = [s for s in required_slugs() if not (movimiento.DIR / f"{s}.webp").is_file()]
-    assert not faltan, f"sin clip: {faltan}; corre scripts/dibujar_ejercicios.py"
+def test_cada_ejercicio_tiene_su_dibujo():
+    faltan = [k for k in EXERCISE_IMAGE if movimiento.ruta_clip(k) is None]
+    assert not faltan, f"sin clip: {faltan}; corre scripts/dibujos_app.py"
 
 
 def test_el_generador_sabe_dibujar_cada_slug():

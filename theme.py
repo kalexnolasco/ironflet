@@ -177,6 +177,11 @@ class Radius:
 #: Grosor del marco de tinta. 2 px en el móvil (los 3 px del vídeo están
 #: pensados para 1080 px de ancho; en una tarjeta de 360 dp pesan demasiado).
 MARCO = 2
+#: El verde sobre el que están pintados los dibujos (`web/dibujos/motor.js`): igual en los dos temas.
+DIBUJO_FONDO = "#0b6a37"
+DIBUJO_TEXTO = "#ffffff"
+DIBUJO_PRINCIPAL = "#d63a2f"
+DIBUJO_AYUDA = "#f0974a"
 
 
 # ── Piezas ───────────────────────────────────────────────────────────────────

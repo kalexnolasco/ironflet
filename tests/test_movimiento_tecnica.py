@@ -20,13 +20,16 @@ from data import ROUTINES
 from exercise_details import EXERCISE_DETAILS
 from exercise_images import EXERCISE_IMAGE
 from exercises import exercise_key
+from planes import PLANES
 from tecnica import TECNICA, tecnica_de
 from theme import PAPEL, set_palette
 from videos_tiktok import TIKTOK_URL, VIDEOS, video_de
 from views.exercise_dialog import build_exercise_detail
 
 RAIZ = Path(__file__).resolve().parent.parent
-CLIPS = sorted(movimiento.DIR.glob("*.webp"))
+DIBUJOS = sorted(movimiento.DIBUJOS.glob("*.webp"))
+MUNECOS = sorted(movimiento.DIR.glob("*.webp"))
+CLIPS = DIBUJOS + MUNECOS
 
 
 @pytest.fixture(autouse=True)
@@ -56,14 +59,37 @@ def textos(node, seen=None):
 # --- clips ---------------------------------------------------------------------------------------------------------
 
 
-def test_hay_un_clip_por_ejercicio_de_las_rutinas():
-    assert len(CLIPS) == 70
+def test_cada_dibujo_de_la_web_tiene_sus_vistas_en_la_app():
+    """Un dibujo nuevo en `web/dibujos/` sin pasar por `scripts/dibujos_app.py` no llegaría al teléfono."""
+    fichas = {p.stem for p in (RAIZ / "web" / "dibujos" / "ejercicios").glob("*.js")}
+    assert set(movimiento.CLAVES.values()) <= fichas
+    assert {c.name for c in DIBUJOS} == {f"{f}-{n}.webp" for f in fichas for n in (1, 2)}
 
 
-def test_cada_clip_es_de_un_slug_que_existe():
-    slugs = set(EXERCISE_IMAGE.values())
-    sueltos = [c.stem for c in CLIPS if c.stem not in slugs]
-    assert not sueltos, f"clips de slugs que ningún ejercicio usa: {sueltos}"
+def test_los_planes_usan_el_dibujo_y_no_el_muneco():
+    sin = {
+        k
+        for r in PLANES
+        for f in r.phases
+        for d in r.days_for_phase(f.id)
+        for ej in d.exercises
+        if len(movimiento.vistas_de(k := exercise_key(ej))) != 2
+    }
+    assert not sin, f"ejercicios de los planes sin dibujo: {sorted(sin)}"
+
+
+def test_el_muneco_de_lineas_solo_esta_donde_falta_el_dibujo():
+    faltan = {s for k, s in EXERCISE_IMAGE.items() if not movimiento.ficha_de(k)}
+    assert {c.stem for c in MUNECOS} == faltan
+
+
+def test_cada_ejercicio_ensena_su_dibujo_y_no_otro_parecido():
+    assert movimiento.ficha_de("Machine Row") == "remo_maquina"
+    assert movimiento.ficha_de("Cable Lateral Raises") == "elevaciones_laterales_en_polea"
+    assert (
+        movimiento.ficha_de("Dips") == "fondos_en_paralelas"
+    )  # comparte slug con «Parallel Bar Dips»
+    assert movimiento.ficha_de("Smith Military Press") is None
 
 
 def test_los_clips_son_webp_animados():
@@ -75,14 +101,16 @@ def test_los_clips_son_webp_animados():
 
 def test_los_clips_caben_en_la_apk():
     total = sum(c.stat().st_size for c in CLIPS)
-    assert total < 20 * 1024 * 1024, f"{total / 1e6:.1f} MB: la APK crece demasiado"
+    assert total < 12 * 1024 * 1024, f"{total / 1e6:.1f} MB: la APK crece demasiado"
 
 
 def test_los_clips_viajan_en_la_apk():
-    """`assets/movimiento` no puede estar en `app.exclude`: entonces el teléfono no tendría ninguno."""
+    """Las carpetas de clips no pueden estar en `app.exclude`: el teléfono no tendría ninguno."""
     conf = tomllib.loads((RAIZ / "pyproject.toml").read_text())
     excluidos = conf["tool"]["flet"]["app"]["exclude"]
-    assert not any(e == "assets" or e.startswith("assets/movimiento") for e in excluidos)
+    assert not any(
+        e == "assets" or e.startswith(("assets/movimiento", "assets/dibujos")) for e in excluidos
+    )
 
 
 def test_clip_props_da_base64_y_nada_si_no_hay_clip():
@@ -121,8 +149,8 @@ def test_cada_tecnica_tiene_frase_y_tres_claves_cortas(slug):
 
 
 def test_cada_clip_tiene_su_tecnica():
-    sin = [c.stem for c in CLIPS if c.stem not in TECNICA]
-    assert not sin, f"clips sin técnica en español: {sin}"
+    sin = [k for k in EXERCISE_IMAGE if movimiento.ruta_clip(k) and not tecnica_de(k)]
+    assert not sin, f"ejercicios con clip y sin técnica en español: {sin}"
 
 
 def test_tecnica_de_busca_por_nombre_canonico():
@@ -138,7 +166,7 @@ def test_la_ficha_ensena_el_clip_la_clave_y_el_nombre_en_espanol():
     dialogo = build_exercise_detail(page, "Smith Bench Press")
     vistos = list(textos(dialogo))
     assert nombres_es.ejercicio("Smith Bench Press") in vistos
-    assert "EN MOVIMIENTO" in vistos
+    assert {v.nombre for v in movimiento.vistas_de("Smith Bench Press")} <= set(vistos)
     assert "La clave" in vistos
     assert all(c in vistos for c in TECNICA["Smith_Machine_Bench_Press"][1])
     # Con «La clave» en español no se enseña el paso a paso en inglés.
@@ -149,6 +177,7 @@ def test_la_ficha_sin_clip_ni_tecnica_sigue_abriendo(monkeypatch):
     """Un ejercicio sin clip ni técnica (los de un catálogo futuro) abre con su foto, como antes."""
     import views.exercise_dialog as ficha
 
+    monkeypatch.setattr(ficha, "vistas_de", lambda _k: [])
     monkeypatch.setattr(ficha, "clip_props", lambda _k: {})
     monkeypatch.setattr(ficha, "tecnica_de", lambda _k: None)
     dialogo = build_exercise_detail(MagicMock(width=360, height=740), "Smith Bench Press")

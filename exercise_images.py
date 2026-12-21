@@ -1,6 +1,6 @@
-"""Nombre canónico (inglés) de cada ejercicio → el slug de su dibujo.
+"""Nombre canónico (inglés) de cada ejercicio → su slug: con él se buscan su técnica y sus datos.
 
-El slug nombra el clip `assets/movimiento/<slug>.webp`, que dibujamos nosotros (`scripts/dibujar_ejercicios.py`).
+También nombra el muñeco de líneas de los pocos ejercicios que aún no tienen dibujo (`movimiento.py`).
 Los slugs se tomaron en su día de la Free Exercise DB (los nombres y datos, Unlicense) y se conservan porque el
 catálogo grande (`catalogo.py`) también los usa para decir qué movimiento de la base es «el mismo» que uno de los
 nuestros. Las fotos de esa base ya no se usan: su README avisa de que no son de dominio público.
@@ -105,7 +105,7 @@ EXERCISE_IMAGE: dict[str, str] = {
 def required_slugs() -> tuple[str, ...]:
     """Every distinct slug the catalog needs, sorted.
 
-    Cada uno necesita su dibujo: `scripts/dibujar_ejercicios.py` y los tests
-    preguntan aquí en vez de recorrer `EXERCISE_IMAGE` cada uno a su manera.
+    `scripts/dibujar_ejercicios.py` y los tests preguntan aquí en vez de
+    recorrer `EXERCISE_IMAGE` cada uno a su manera.
     """
     return tuple(sorted({s for s in EXERCISE_IMAGE.values() if s}))

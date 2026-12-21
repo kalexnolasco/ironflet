@@ -1,7 +1,7 @@
 """La web del plan (gym.kalexnolasco.com), hecha con los mismos datos que la app.
 
 Lee los planes de `planes.py` (a través de `data.py`), los nombres en español de `nombres_es.py`, la clave de técnica de `tecnica.py`, los
-esquemas y descansos de `set_types.py` y los clips de `assets/movimiento/`, y escribe una web estática en
+esquemas y descansos de `set_types.py` y las fichas de `assets/dibujos/claves.json`, y escribe una web estática en
 `web/_site/` (o la carpeta que se pase). Solo biblioteca estándar: lo que cambia en la app cambia aquí al regenerar.
 
     python3 web/generar.py [carpeta]
@@ -10,7 +10,6 @@ esquemas y descansos de `set_types.py` y los clips de `assets/movimiento/`, y es
 from __future__ import annotations
 
 import html
-import json
 import re
 import shutil
 import sys
@@ -26,7 +25,7 @@ import secciones  # noqa: E402
 import data  # noqa: E402, F401 - primero: data registra los planes (planes.py se importa a través de él)
 import nombres_es  # noqa: E402
 from exercises import exercise_key  # noqa: E402
-from movimiento import ruta_clip  # noqa: E402
+from movimiento import CLAVES  # noqa: E402
 from planes import DIAS_SEMANA, PARA_QUIEN, PLANES  # noqa: E402
 from progression import parse_scheme  # noqa: E402
 from set_types import describir_descanso, describir_esquema  # noqa: E402
@@ -39,15 +38,6 @@ VERSION = (RAIZ / "VERSION").read_text(encoding="utf-8").strip()
 FUENTES = ("Bricolage-500.ttf", "Bricolage-800.ttf", "MartianMono-400.ttf", "MartianMono-700.ttf")
 
 e = html.escape
-
-
-CLAVES = json.loads((Path(__file__).resolve().parent / "claves.json").read_text(encoding="utf-8"))
-
-
-def clip(clave: str) -> str | None:
-    """El fichero del dibujo en movimiento del ejercicio (`scripts/dibujar_ejercicios.py`), o None si no tiene."""
-    ruta = ruta_clip(clave)
-    return ruta.name if ruta else None
 
 
 def pagina(titulo: str, descripcion: str, cuerpo: str, raiz: str, canonica: str) -> str:
@@ -89,15 +79,12 @@ def fila(k: int, raw: str, fase) -> str:
     etiqueta = esquema.label() if esquema.is_known() else ""
     tec = tecnica_de(clave)
     ficha = CLAVES.get(clave)
-    archivo = None if ficha else clip(clave)
     media = ""
     if ficha:
         media = f'<a class="clip mini" data-mini="{ficha}" href="../../ejercicios/{ficha}/" aria-label="Técnica de {e(nombre)}"></a>'
         nombre_html = f'<a href="../../ejercicios/{ficha}/">{e(nombre)}</a>'
     else:
         nombre_html = e(nombre)
-        if archivo:
-            media = f'<img class="clip" src="../../movimiento/{e(archivo)}" alt="{e(nombre)}, en movimiento" loading="lazy" width="120" height="84">'
     detalle = ""
     if tec:
         resumen, puntos = tec
@@ -253,24 +240,13 @@ def _semanas(texto: str) -> int:
 def generar(destino: Path) -> None:
     if destino.exists():
         shutil.rmtree(destino)
-    (destino / "movimiento").mkdir(parents=True)
-    (destino / "fuentes").mkdir()
+    (destino / "fuentes").mkdir(parents=True)
     web = Path(__file__).resolve().parent
     for f in ("estilo.css", "sentadilla-3d.webp", "sentadilla-3d-fija.webp"):
         shutil.copy(web / f, destino / f)
     shutil.copy(RAIZ / "assets" / "icon.png", destino / "icon.png")
     for f in FUENTES:
         shutil.copy(RAIZ / "assets" / "fonts" / f, destino / "fuentes" / f)
-    usados = {
-        clip(exercise_key(x))
-        for r in PLANES
-        for f in r.phases
-        for d in r.days_for_phase(f.id)
-        for x in d.exercises
-        if exercise_key(x) not in CLAVES
-    } - {None}
-    for archivo in sorted(usados):
-        shutil.copy(RAIZ / "assets" / "movimiento" / archivo, destino / "movimiento" / archivo)
     (destino / "index.html").write_text(
         pagina(
             "IronFlet · planes de gimnasio",
@@ -297,7 +273,7 @@ def generar(destino: Path) -> None:
     fichas = secciones.escribir(destino, pagina)
     (destino / "CNAME").write_text(DOMINIO + "\n", encoding="utf-8")
     (destino / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"{destino}: {len(PLANES)} planes, {len(usados)} clips, {fichas} ejercicios")
+    print(f"{destino}: {len(PLANES)} planes, {fichas} ejercicios")
 
 
 if __name__ == "__main__":

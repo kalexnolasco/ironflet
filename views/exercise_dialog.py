@@ -18,10 +18,10 @@ import flet as ft
 from exercise_details import ES_META as _ES_META
 from exercise_details import ES_MUSCULO as _ES_MUSCULO
 from exercise_details import details_for
-from movimiento import clip_props
+from movimiento import Vista, clip_props, props_de, vistas_de
 from nombres_es import ejercicio as nombre_es
 from tecnica import tecnica_de
-from theme import PAPEL, C
+from theme import DIBUJO_AYUDA, DIBUJO_FONDO, DIBUJO_PRINCIPAL, DIBUJO_TEXTO, PAPEL, C
 from views.shared_ui import dialog_height, dialog_width
 
 #: Ceiling for the body, not a size: `dialog_height` cuts it to the window.
@@ -78,6 +78,62 @@ def _media(props: dict, en_movimiento: bool) -> ft.Control:
     )
 
 
+def _vista(v: Vista, alto: int) -> ft.Control:
+    """Una vista del dibujo, con su nombre («De lado», «De frente»…)."""
+    return ft.Container(
+        content=ft.Column(
+            [
+                ft.Image(
+                    **props_de(v.ruta),
+                    fit=ft.ImageFit.CONTAIN,
+                    width=float("inf"),
+                    height=alto,
+                    gapless_playback=True,
+                    error_content=ft.Icon(ft.Icons.FITNESS_CENTER, color=C.text_muted, size=28),
+                ),
+                ft.Text(v.nombre, size=11, weight=ft.FontWeight.W_700, color=DIBUJO_TEXTO),
+            ],
+            spacing=2,
+            tight=True,
+            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+        ),
+        bgcolor=DIBUJO_FONDO,
+        padding=ft.padding.only(left=4, right=4, top=4, bottom=6),
+        border_radius=10,
+        clip_behavior=ft.ClipBehavior.ANTI_ALIAS,
+    )
+
+
+def _dibujo(vistas: list[Vista]) -> ft.Control:
+    """Las dos vistas: juntas si son altas; una debajo de otra si alguna es ancha (tumbado en un banco)."""
+    if len(vistas) > 1 and all(v.alto > v.ancho for v in vistas):
+        piezas = [_vista(v, 210) for v in vistas]
+        for p in piezas:
+            p.expand = True
+        piezas = [ft.Row(piezas, spacing=6)]
+    else:
+        piezas = [_vista(v, 190) for v in vistas]
+    return ft.Column([*piezas, _leyenda()], spacing=6, tight=True)
+
+
+def _leyenda() -> ft.Control:
+    """Qué quieren decir los dos colores de los músculos."""
+
+    def color(tono: str, dice: str) -> ft.Control:
+        return ft.Row(
+            [
+                ft.Container(width=11, height=11, border_radius=6, bgcolor=tono),
+                ft.Text(dice, size=11, color=C.text_secondary, weight=ft.FontWeight.W_600),
+            ],
+            spacing=5,
+            tight=True,
+        )
+
+    return ft.Row(
+        [color(DIBUJO_PRINCIPAL, "Trabaja más"), color(DIBUJO_AYUDA, "Ayuda")], spacing=14
+    )
+
+
 def _bloque_tecnica(tecnica: tuple[str, list[str]] | None) -> list[ft.Control]:
     """«La clave»: la frase y las tres claves numeradas, en español (tecnica.py)."""
     if not tecnica:
@@ -126,7 +182,8 @@ def build_exercise_detail(page, key: str) -> ft.AlertDialog | None:
         return None
     # El dibujo en movimiento, dentro de la APK (movimiento.py): no depende de
     # ninguna descarga.
-    clip = clip_props(key)
+    vistas = vistas_de(key)
+    clip = {} if vistas else clip_props(key)
     tecnica = tecnica_de(key)
 
     def chip_item(label: str, value: str) -> ft.Control:
@@ -179,10 +236,9 @@ def build_exercise_detail(page, key: str) -> ft.AlertDialog | None:
 
     body = ft.Column(
         [
-            _media(clip, en_movimiento=bool(clip)),
-            ft.Container(height=10),
-            chips_row,
-            ft.Container(height=10),
+            _dibujo(vistas) if vistas else _media(clip, en_movimiento=bool(clip)),
+            *_bloque_tecnica(tecnica),
+            ft.Container(height=12),
             ft.Text(
                 "Principal: ",
                 size=11,
@@ -206,7 +262,8 @@ def build_exercise_detail(page, key: str) -> ft.AlertDialog | None:
                     )
                 ],
             ),
-            *_bloque_tecnica(tecnica),
+            ft.Container(height=10),
+            chips_row,
             *pasos,
             ft.Container(height=6),
         ],
