@@ -28,7 +28,7 @@ make run      # la app en el escritorio (solo para desarrollar)
 make apk      # rm -rf build && flet build apk (las tres ABI)
 ```
 
-- Tests: `.venv/bin/python -m pytest -q -p no:cacheprovider` (más de 1400; uno se salta a propósito).
+- Tests: `.venv/bin/python -m pytest -q -p no:cacheprovider` (más de 1500; uno se salta a propósito).
 - Lint: `.venv/bin/ruff check .` y `.venv/bin/ruff format --check .`.
 - El shebang de `.venv/bin/flet` puede quedar viejo: `.venv/bin/python .venv/bin/flet build apk --arch arm64-v8a`.
 - Emulador (AVD `free-english-test`, x86_64): `--arch x86_64`, y `scripts/emulador/` (skill `ironflet-emulador`).
@@ -44,6 +44,8 @@ make apk      # rm -rf build && flet build apk (las tres ABI)
 | Pantallas Hoy, Plan, Historial, Ajustes, Entreno | `pantallas/` | `ironflet-pantallas` |
 | Estilo (paletas, letra, piezas) | `theme.py`, `assets/fonts/` | `ironflet-pantallas` |
 | La sesión de entreno (cada ✓ guarda) | `sesion.py` | `ironflet-datos` |
+| Discos por lado y calentamiento | `barra.py` (la cuenta, en `gym_tools.py`) | `ironflet-datos` |
+| Sustitutos de un ejercicio | `substitutions.py`, `sesion.sustituir` | `ironflet-datos` |
 | Base, historial, copias | `storage.py`, `backup.py`, `analytics.py` | `ironflet-datos` |
 | Rutinas, ejercicios, técnica, clips, vídeos | `data.py`, `catalogo.py`, `nombres_es.py`, `tecnica.py`, `movimiento.py`, `videos_tiktok.py` | `ironflet-rutinas` |
 | Ficha del ejercicio | `views/exercise_dialog.py` | `ironflet-rutinas` |
@@ -84,8 +86,9 @@ correo personal de Alex. Rama de trabajo actual: `feature/rir`; `main` es la 0.1
 3. **`save_workout()` siempre inserta.** Todo lo que se puede repetir usa `replace_workout()`.
 4. **Volver a un día con filas y reescribirlas sin cargarlas.** La sesión precarga series y nota y guarda
    `previas` para que «Descartar» lo deje como estaba; `anadir_ejercicio` hace lo mismo.
-5. **Un color fijado al crear un control** que vive entre repintados: tras cambiar de tema queda del tema
-   viejo (el reloj salió negro sobre negro). Resuélvelo en `build()`.
+5. **Reutilizar un control entre repintados.** Flet deja sin página a lo que se retira, aunque el árbol nuevo lo
+   lleve: su `update()` falla en silencio (el reloj se congelaba en el segundo ejercicio) y además se queda con el
+   color del tema viejo. Créalo en `build()`. Un `MagicMock` de página no lo ve: `tests/test_flet_de_verdad.py`.
 6. **Un hex en una pantalla.** Todo por `C`; `tests/test_theme.py` los busca.
 7. **Texto claro sobre fondo de «señal»**: usa `on_signal`. `tests/test_pantallas.py` mide el contraste de
    cada pantalla y diálogo en los dos temas.

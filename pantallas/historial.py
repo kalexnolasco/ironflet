@@ -89,6 +89,8 @@ class Historial:
         def si():
             try:
                 self.app.store.delete_workout_on(iso, clave)
+                if self.app.sesion is not None:
+                    S.olvidar(self.app.store, self.app.sesion, iso, clave)
             except Exception:
                 aviso(self.app.page, "No se pudo borrar.", tipo="error")
                 return

@@ -28,7 +28,16 @@ Sin Flet; se prueba entero en `tests/test_sesion.py`.
 - `ir_a` / `siguiente` / `anterior`: **nunca se bloquean**.
 - Borrador: `guardar_borrador` / `cargar_borrador` (pref `SESION_PREF = "sesion_v2"`, caduca a las
   16 h y si cambió la rutina). Está en `workout_draft.EPHEMERAL_PREF_KEYS`: no viaja en las copias.
-- `cerrar` (terminar) y `descartar`: este borra lo marcado en la sesión y **restaura `previas`**.
+- `cerrar` (terminar) y `descartar`: este borra lo marcado en la sesión y **restaura `previas`**,
+  cada una en su día (`previa["fecha"]`), aunque la sesión se haya movido.
+- `mover_fecha`: pasa la sesión a otro día. Si ese día ya tiene alguno de sus ejercicios, `FechaOcupada` y no
+  toca nada (hasta la 1.3.0 los borraba). Escribe el día nuevo antes de limpiar el viejo.
+- `sustitutos` / `sustituir`: otro ejercicio para el mismo músculo, solo en esta sesión. Lo ya marcado se queda y el
+  sustituto entra detrás. Solo se ofrecen ejercicios con dibujo.
+- `anadir_calentamiento`, `record_de_serie`, `records_de_sesion`, y `motivo` (por qué se propone ese peso).
+- `olvidar`: lo llama Historial al borrar algo con la sesión abierta, para que no vuelva al marcar otra serie.
+- **Una operación nueva que escriba en `entrenos` se añade a `tests/test_uso_al_azar.py`**, que comprueba tras cada
+  toque que no se pierde ni una serie.
 - `anadir_ejercicio`: si ese ejercicio ya tiene fila hoy, la retoma igual que `nueva_sesion`.
 - Qué toca: `fase_actual` (la fijada en `fase_manual`, si no la del calendario), `dia_siguiente`
   (el que sigue al último entrenado de la fase), `hecho_hoy` (el día de la fase ya entrenado hoy).

@@ -314,6 +314,9 @@ def test_cada_pantalla_se_lee_en_los_dos_temas(app, paleta, pantalla):
         ("entreno", "_nota"),
         ("entreno", "_pedir_terminar"),
         ("entreno", "_menu"),
+        ("entreno", "_ver_discos"),
+        ("entreno", "_cambiar_ejercicio"),
+        ("entreno", "_lista_ejercicios"),
         ("ajustes", "_elegir_rutina"),
     ],
 )

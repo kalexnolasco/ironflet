@@ -16,6 +16,7 @@ import contextlib
 import flet as ft
 
 import flet_reconnect
+import nombres_es
 import sesion as S
 from data import rutina_vigente, set_active_routine
 from routine_builder import ensure_tables, sync_user_routines
@@ -111,11 +112,32 @@ class App:
         ):
             self.ir("entreno")
             return
-        self.sesion = S.nueva_sesion(
-            self.store, dias[dia_idx], fase_id=fase_id, dia_idx=dia_idx, rutina=rutina, libre=libre
-        )
-        S.guardar_borrador(self.store, self.sesion)
-        self.ir("entreno")
+
+        def abrir():
+            self.sesion = S.nueva_sesion(
+                self.store,
+                dias[dia_idx],
+                fase_id=fase_id,
+                dia_idx=dia_idx,
+                rutina=rutina,
+                libre=libre,
+            )
+            S.guardar_borrador(self.store, self.sesion)
+            self.ir("entreno")
+
+        if self.sesion is not None and self.sesion.series_hechas:
+            from pantallas.comun import confirmar
+
+            confirmar(
+                self.page,
+                "Tienes un entreno abierto",
+                f"{nombres_es.dia(self.sesion.dia)}: lo que marcaste ya está en el historial. "
+                "¿Lo terminas y empiezas este?",
+                "Empezar",
+                abrir,
+            )
+            return
+        abrir()
 
     def cambiar_rutina(self, rid: str):
         set_active_routine(rid)
@@ -185,6 +207,10 @@ class App:
 def main(page: ft.Page):
     page.title = "IronFlet"
     page.padding = 0
+    # Sin esto, lo que pinta Flutter por su cuenta (el calendario) sale en inglés.
+    page.locale_configuration = ft.LocaleConfiguration(
+        supported_locales=[ft.Locale("es", "ES")], current_locale=ft.Locale("es", "ES")
+    )
     page.window.width = 420
     page.window.height = 860
 

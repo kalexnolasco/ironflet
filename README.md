@@ -25,13 +25,15 @@ datos viven en tu móvil.**
    marcarla **ya está en tu historial**. La app te propone el peso (según lo que
    hiciste la última vez) y si lo dejas tal cual, marcar es un solo toque. Pasa
    al siguiente cuando quieras, o salta a cualquiera desde la lista. Descanso
-   automático al marcar, con ±15 s y saltar.
+   automático al marcar, con ±15 s y saltar. Con barra, te dice qué discos van
+   en cada lado y te prepara el calentamiento. ¿La máquina está ocupada? Cambia
+   el ejercicio por otro para el mismo músculo, solo por hoy. Y si bates tu
+   marca, te avisa.
 3. **Plan** — tu rutina entera, fase a fase: series, descansos, los días y sus
    ejercicios. Entrena cualquier día desde aquí y mira su vídeo en TikTok.
 4. **Historial** — por días o por ejercicio, con tu récord de peso, el 1RM
    estimado y su gráfica.
-5. **Ajustes** — ocho rutinas (CambiaTuFísico de 24 semanas, Upper/Lower,
-   Push/Pull/Legs, Recomp, PHUL, StrongLifts 5×5, Arnold y Full Body), modo
+5. **Ajustes** — siete planes nuestros, uno por perfil (más abajo), modo
    claro u oscuro, y copia de seguridad para pasar tus datos a otro móvil.
 
 ## Instalar

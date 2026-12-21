@@ -15,6 +15,7 @@ from datetime import date
 
 import flet as ft
 
+import barra as B
 import nombres_es
 import sesion as S
 from movimiento import clip_props, ficha_de
@@ -62,10 +63,29 @@ class Entreno:
         self._descanso_fin: float | None = None
         self._descanso_total = 0
         self._filas: list[ft.Container] = []
-        self._reloj = mono("0:00", size=13, bold=True)
+        self._controles_nuevos()
+
+    def _controles_nuevos(self):
+        """Los controles que se actualizan solos, sin repintar la pantalla.
+
+        Se crean en cada `build()` y no una sola vez: Flet deja sin página a lo
+        que se retira, aunque el árbol nuevo lo vuelva a llevar, y desde
+        entonces su `update()` falla. Reutilizarlos congelaba el reloj y
+        escondía el descanso a partir del segundo ejercicio (hasta la 1.3.0).
+        """
+        self._reloj = mono(self._hora(), size=13, bold=True)
+        queda = 0 if self._descanso_fin is None else self._descanso_fin - time.monotonic()
+        self._txt_descanso = mono(_mmss(round(queda)), size=22, bold=True, color=C.on_signal)
         self._barra_descanso = ft.Container(visible=False)
-        self._txt_descanso = mono("", size=22, bold=True, color=C.on_signal)
         self._progreso = ft.Container()
+        self._discos = ft.Container(visible=False)
+
+    def _hora(self) -> str:
+        """Lo que llevas de entreno: «12:05», y desde una hora «1h07»."""
+        if self.ses is None:
+            return "0:00"
+        pasado = int(time.time() - self.ses.inicio)
+        return _mmss(pasado) if pasado < 3600 else f"{pasado // 3600}h{(pasado % 3600) // 60:02d}"
 
     # ── ciclo de vida ──
     @property
@@ -100,12 +120,7 @@ class Entreno:
                 ses = self.ses
                 if ses is None:
                     return
-                pasado = int(time.time() - ses.inicio)
-                self._reloj.value = (
-                    _mmss(pasado)
-                    if pasado < 3600
-                    else f"{pasado // 3600}h{(pasado % 3600) // 60:02d}"
-                )
+                self._reloj.value = self._hora()
                 with contextlib.suppress(Exception):
                     self._reloj.update()
                 if self._descanso_fin is not None:
@@ -215,6 +230,8 @@ class Entreno:
 
             def cambio(ev, nombre=nombre):
                 setattr(s, nombre, ev.control.value or "")
+                if nombre == "peso":
+                    self._repintar_discos()
 
             def salir(ev, nombre=nombre):
                 try:
@@ -276,9 +293,13 @@ class Entreno:
                 cont.update()
             if pistas != [x.peso_sug for x in e.series]:
                 self._repintar_series()
+            self._repintar_discos()
             if hecha:
                 self._empezar_descanso(S.descanso_s(ses, i, j))
-                if e.completo:
+                record = S.record_de_serie(self.app.store, ses, i, j)
+                if record is not None:
+                    aviso(self.app.page, record.texto, tipo="señal", segundos=4)
+                elif e.completo:
                     aviso(self.app.page, "Ejercicio completo ✓ — pasa al siguiente.", tipo="ok")
 
         check = ft.Container(
@@ -335,8 +356,249 @@ class Entreno:
         self._filas = [self._fila(i, j) for j in range(len(self.ses.ejercicios[i].series))]
         self._lista_series.controls = self._filas
         self._repintar_progreso()
+        self._repintar_discos()
         with contextlib.suppress(Exception):
             self._lista_series.update()
+
+    # ── barra, discos y calentamiento ──
+    def _peso_de_trabajo(self) -> float | None:
+        """El peso que toca cargar: el de la primera serie pendiente (o la última hecha)."""
+        series = self.ses.ejercicios[self.ses.actual].series
+        pendiente = next((s for s in series if not s.hecha), None)
+        s = pendiente or (series[-1] if series else None)
+        return s.peso_final() if s else None
+
+    def _peso_tope(self) -> float | None:
+        """El peso de la serie más pesada que no es calentamiento: hasta ahí se calienta."""
+        series = self.ses.ejercicios[self.ses.actual].series
+        pesos = [s.peso_final() or 0 for s in series if s.tipo != SetType.WARMUP.value]
+        return max(pesos, default=0) or None
+
+    def _repintar_discos(self):
+        clave = self.ses.ejercicios[self.ses.actual].clave
+        self._discos.visible = B.lleva_barra(clave)
+        if self._discos.visible:
+            barra = B.barra_de(self.app.store, clave)
+            linea = B.linea(self._peso_de_trabajo(), barra)
+            self._discos.content = ft.Row(
+                [
+                    ft.Icon(ft.Icons.FITNESS_CENTER, size=18, color=C.accent),
+                    mono(linea or "Discos y calentamiento", size=12, bold=True, expand=True),
+                    ft.Icon(ft.Icons.CHEVRON_RIGHT, size=18, color=C.text),
+                ],
+                spacing=8,
+            )
+            self._discos.bgcolor = C.bg_surface
+            self._discos.border = ft.border.all(1.5, C.border)
+            self._discos.border_radius = Radius.md
+            self._discos.padding = ft.padding.symmetric(horizontal=12, vertical=11)
+            self._discos.on_click = self._ver_discos
+            self._discos.ink = True
+        with contextlib.suppress(Exception):
+            self._discos.update()
+
+    def _ver_discos(self, _=None):
+        """Calculadora de discos, con la barra de tu gimnasio y las series de calentamiento."""
+        page, ses = self.app.page, self.ses
+        i = ses.actual
+        e = ses.ejercicios[i]
+        zona = ft.Column(spacing=8, tight=True)
+        chips = ft.Row(spacing=8, wrap=True)
+
+        peso = ft.TextField(
+            value=S.fmt_peso(self._peso_tope()),
+            label="Peso total",
+            suffix_text="kg",
+            keyboard_type=ft.KeyboardType.NUMBER,
+            border_color=C.border_strong,
+            border_radius=Radius.md,
+        )
+
+        def elegir(kg: float):
+            B.elegir_barra(self.app.store, e.clave, kg)
+            pintar()
+            self._repintar_discos()
+
+        def poner(rampa):
+            page.close(hoja)
+            n = S.anadir_calentamiento(self.app.store, ses, i, rampa, S.leer_peso(peso.value))
+            self._repintar_series()
+            aviso(page, f"{plural(n, 'serie')} de calentamiento, delante de las tuyas.", tipo="ok")
+
+        def pintar(_=None):
+            barra = B.barra_de(self.app.store, e.clave)
+            chips.controls = [
+                ft.Container(
+                    content=mono(
+                        f"{S.fmt_peso(b.weight)} kg",
+                        size=12,
+                        bold=True,
+                        color=C.on_accent if b == barra else C.text,
+                    ),
+                    bgcolor=C.accent if b == barra else C.bg_surface,
+                    border=ft.border.all(MARCO, C.border_strong),
+                    border_radius=Radius.md,
+                    padding=ft.padding.symmetric(horizontal=14, vertical=12),
+                    on_click=lambda _, kg=b.weight: elegir(kg),
+                    ink=True,
+                    tooltip=b.name,
+                )
+                for b in B.BARRAS
+            ]
+            total = S.leer_peso(peso.value)
+            linea = B.linea(total, barra)
+            rampa = B.calentamiento(total, barra)
+            piezas: list[ft.Control] = [
+                texto(
+                    linea or "Escribe un peso que sea al menos el de la barra.",
+                    size=16,
+                    weight=ft.FontWeight.W_700,
+                )
+            ]
+            if rampa:
+                piezas += [ft.Container(height=4), etiqueta("Calentamiento", color=C.accent)]
+                piezas += [
+                    mono(
+                        f"{S.fmt_peso(w.weight)} kg × {w.reps}  ·  "
+                        + (
+                            "solo la barra"
+                            if w.plates.bar_only
+                            else "por lado " + " + ".join(S.fmt_peso(p) for p in w.plates.per_side)
+                        ),
+                        size=12,
+                    )
+                    for w in rampa
+                ]
+                if not e.hechas:
+                    piezas.append(
+                        boton(
+                            "Añadir este calentamiento",
+                            lambda _: poner(rampa),
+                            icon=ft.Icons.ADD,
+                            alto=48,
+                        )
+                    )
+            zona.controls = piezas
+            for c in (chips, zona):
+                with contextlib.suppress(Exception):
+                    c.update()
+
+        peso.on_change = pintar
+        hoja = ft.BottomSheet(
+            ft.Container(
+                content=ft.Column(
+                    [
+                        titulo("Discos y calentamiento", size=20),
+                        peso,
+                        etiqueta("Tu barra pesa"),
+                        chips,
+                        ft.Container(height=2),
+                        zona,
+                    ],
+                    tight=True,
+                    spacing=8,
+                    scroll=ft.ScrollMode.AUTO,
+                ),
+                padding=ft.padding.only(left=16, right=16, top=18, bottom=24),
+                bgcolor=C.bg_page,
+            ),
+            bgcolor=C.bg_page,
+            show_drag_handle=True,
+            is_scroll_controlled=True,
+        )
+        pintar()
+        page.open(hoja)
+
+    # ── cambiar por otro ejercicio ──
+    def _cambiar_ejercicio(self, _=None):
+        """Máquina ocupada: otro ejercicio para el mismo músculo, solo en este entreno."""
+        page, ses = self.app.page, self.ses
+        i = ses.actual
+        opciones = S.sustitutos(ses, i)
+
+        def elegir(clave: str):
+            page.close(hoja)
+            try:
+                S.sustituir(self.app.store, ses, i, clave)
+            except Exception:
+                aviso(page, "No se pudo cambiar el ejercicio.", tipo="error")
+                return
+            self.app.refrescar()
+            aviso(page, f"Ahora: {nombres_es.ejercicio(clave)}. Solo por hoy.", tipo="ok")
+
+        def fila(a) -> ft.Control:
+            props = clip_props(a.key)
+            return ft.Container(
+                content=ft.Row(
+                    [
+                        ft.Container(
+                            content=ft.Image(**props, fit=ft.ImageFit.CONTAIN)
+                            if props
+                            else ft.Icon(ft.Icons.FITNESS_CENTER, color=C.text_muted),
+                            width=60,
+                            height=60,
+                            bgcolor=DIBUJO_FONDO if ficha_de(a.key) else PAPEL.bg_page,
+                            border=ft.border.all(1.5, C.border_strong),
+                            border_radius=Radius.sm,
+                            clip_behavior=ft.ClipBehavior.ANTI_ALIAS,
+                            alignment=ft.alignment.center,
+                        ),
+                        ft.Column(
+                            [
+                                texto(
+                                    nombres_es.ejercicio(a.key),
+                                    size=15,
+                                    weight=ft.FontWeight.W_700,
+                                    max_lines=2,
+                                ),
+                                mono(
+                                    "Muy parecido"
+                                    if a.is_direct
+                                    else "Mismo músculo, con otro peso",
+                                    size=10,
+                                    color=C.text_muted,
+                                ),
+                            ],
+                            spacing=2,
+                            tight=True,
+                            expand=True,
+                        ),
+                    ],
+                    spacing=12,
+                ),
+                padding=ft.padding.symmetric(vertical=6),
+                on_click=lambda _, c=a.key: elegir(c),
+                ink=True,
+            )
+
+        cuerpo = [fila(a) for a in opciones[:6]] or [
+            texto("No hay otro que lo sustituya bien. Puedes saltarlo y volver luego.", size=14)
+        ]
+        hoja = ft.BottomSheet(
+            ft.Container(
+                content=ft.Column(
+                    [
+                        titulo("Cambiar por hoy", size=20),
+                        mono(
+                            "Las mismas series del plan, con otro ejercicio. Lo ya marcado se queda.",
+                            size=10,
+                            color=C.text_muted,
+                        ),
+                        ft.Container(height=4),
+                        *cuerpo,
+                    ],
+                    tight=True,
+                    spacing=2,
+                    scroll=ft.ScrollMode.AUTO,
+                ),
+                padding=ft.padding.only(left=16, right=16, top=18, bottom=24),
+                bgcolor=C.bg_page,
+            ),
+            bgcolor=C.bg_page,
+            show_drag_handle=True,
+            is_scroll_controlled=True,
+        )
+        page.open(hoja)
 
     # ── cabecera de progreso ──
     def _segmentos(self) -> ft.Control:
@@ -574,7 +836,11 @@ class Entreno:
         if ses.series_hechas == 0:
             cuerpo = "No has marcado ninguna serie: no se guardará nada."
         elif pendientes:
-            cuerpo += f"\n\nQuedan {pendientes} series sin marcar: no cuentan, y no pasa nada."
+            quedan = "Queda" if pendientes == 1 else "Quedan"
+            cuerpo += f"\n\n{quedan} {plural(pendientes, 'serie')} sin marcar: no cuentan, y no pasa nada."
+        batidos = S.records_de_sesion(self.app.store, ses)
+        if batidos:
+            cuerpo += "\n\nRécords de hoy: " + ", ".join(map(nombres_es.ejercicio, batidos)) + "."
 
         def terminar():
             S.cerrar(self.app.store)
@@ -683,18 +949,19 @@ class Entreno:
     def _mover_fecha(self, nueva: date):
         """Mueve lo ya marcado a otra fecha y sigue registrando allí."""
         ses = self.ses
-        vieja = ses.fecha
-        if nueva.isoformat() == vieja:
+        if nueva.isoformat() == ses.fecha:
             return
         try:
-            for e in ses.ejercicios:
-                if e.hechas:
-                    self.app.store.delete_workout_on(vieja, e.clave)
-            ses.fecha = nueva.isoformat()
-            for k, e in enumerate(ses.ejercicios):
-                if e.hechas:
-                    S.guardar_ejercicio(self.app.store, ses, k)
-            S.guardar_borrador(self.app.store, ses)
+            S.mover_fecha(self.app.store, ses, nueva)
+        except S.FechaOcupada as err:
+            nombres = ", ".join(nombres_es.ejercicio(c) for c in err.claves[:3])
+            aviso(
+                self.app.page,
+                f"Ese día ya tiene {nombres}. No se ha cambiado nada, para no borrarlo.",
+                tipo="error",
+                segundos=6,
+            )
+            return
         except Exception:
             aviso(self.app.page, "No se pudo cambiar la fecha.", tipo="error")
             return
@@ -744,10 +1011,7 @@ class Entreno:
         return "Última vez: " + " · ".join(partes) if partes else ""
 
     def build(self) -> ft.Control:
-        # Estos controles viven entre repintados: su color se resuelve aquí, con
-        # la paleta de ahora, o tras pasar a oscuro el reloj sale negro sobre negro.
-        self._reloj.color = C.text
-        self._txt_descanso.color = C.on_signal
+        self._controles_nuevos()
         ses = self.ses
         if ses is None or not ses.ejercicios:
             return ft.Column(
@@ -849,12 +1113,18 @@ class Entreno:
 
         self._filas = [self._fila(i, j) for j in range(len(e.series))]
         self._lista_series = ft.Column(self._filas, spacing=8)
+        self._repintar_discos()
 
         ultima = self._ultima_vez(e.clave)
         cuerpo = ft.Column(
             [
                 cab_ejercicio,
-                mono(ultima, size=11, color=C.text_secondary) if ultima else ft.Container(),
+                ft.Column(
+                    [mono(x, size=11, color=C.text_secondary) for x in (ultima, e.motivo) if x],
+                    spacing=4,
+                    tight=True,
+                ),
+                self._discos,
                 ft.Row(
                     [
                         etiqueta("Serie", color=C.text_muted),
@@ -883,6 +1153,13 @@ class Entreno:
                         ),
                     ],
                     spacing=8,
+                ),
+                boton(
+                    "¿Ocupado? Cambia el ejercicio",
+                    self._cambiar_ejercicio,
+                    tipo="hueco",
+                    icon=ft.Icons.SWAP_HORIZ,
+                    alto=46,
                 ),
                 mono(f"Nota: {e.nota}", size=11, color=C.text_secondary)
                 if e.nota

@@ -29,6 +29,7 @@ prueba sin app (`tests/test_sesion.py`).
 
 from __future__ import annotations
 
+import contextlib
 import json
 import time
 from dataclasses import asdict, dataclass, field
@@ -136,6 +137,7 @@ class EjercicioSesion:
     series: list[Serie] = field(default_factory=list)
     objetivo: str = ""  # «3×10-12», para enseñar
     nota: str = ""
+    motivo: str = ""  # por qué se propone ese peso, en una frase
 
     @property
     def hechas(self) -> int:
@@ -234,6 +236,7 @@ class Sesion:
                     series=[Serie(**s) for s in e.get("series", [])],
                     objetivo=e.get("objetivo", ""),
                     nota=e.get("nota", ""),
+                    motivo=e.get("motivo", ""),
                 )
                 for e in d.get("ejercicios", [])
             ]
@@ -247,7 +250,10 @@ class Sesion:
                 ejercicios=ejercicios,
                 actual=int(d.get("actual", 0)),
                 libre=bool(d.get("libre", False)),
-                previas=dict(d.get("previas") or {}),
+                # Hasta la 1.3.0 no decían de qué día eran: del que tenía la sesión al guardarse.
+                previas={
+                    c: {"fecha": d["fecha"], **p} for c, p in (d.get("previas") or {}).items()
+                },
             )
         except (ValueError, KeyError, TypeError):
             return None
@@ -260,7 +266,37 @@ def _fase(rutina: Routine, fase_id: int):
     return next((p for p in rutina.phases if p.id == fase_id), None)
 
 
-def _plan_series(raw: str, fase: Any, store: Any, fecha: date) -> tuple[list[Serie], str]:
+def _motivo(rec: Any) -> str:
+    """Por qué ese peso, en una frase corta. Vacío si no hay historial en que basarse."""
+    from progression import RESET_AFTER_DAYS, Action, SchemeKind
+
+    if rec.weight is None:
+        return ""
+    peso = f"{fmt_peso(rec.weight)} kg"
+    dias = rec.days_since or 0
+    if rec.action is Action.ADD_WEIGHT:
+        porque = "la última vez llegaste a todas las repeticiones"
+        if rec.scheme.kind is SchemeKind.PYRAMID:
+            return f"Sube un poco el peso en cada serie: {porque}."
+        if not any(leer_peso(s.get("weight")) for s in rec.last_sets):
+            return f"Añade {peso} de lastre: {porque}."
+        return f"Sube a {peso}: {porque}."
+    if rec.action is Action.BACK_OFF:
+        if dias >= RESET_AFTER_DAYS:
+            return f"Vuelves después de {dias} días: empieza con {peso}."
+        return f"Baja a {peso}: llevas dos sesiones sin llegar a las repeticiones."
+    if rec.action is Action.HOLD_STALE:
+        return f"Mismo peso: han pasado {dias} días desde la última vez."
+    if rec.action is Action.HOLD_DELOAD:
+        return "Semana de descarga: mismo peso, menos series."
+    if rec.action is Action.REPEAT:
+        if rec.scheme.kind in (SchemeKind.RANGE, SchemeKind.FIXED) and rec.scheme.reps_high:
+            return f"Mismo peso: súbelo cuando hagas {rec.scheme.reps_high} en todas las series."
+        return "Mismo peso que la última vez: busca alguna repetición más."
+    return ""
+
+
+def _plan_series(raw: str, fase: Any, store: Any, fecha: date) -> tuple[list[Serie], str, str]:
     """Las filas con las que abre un ejercicio: cuántas, de qué tipo, qué pista.
 
     El número de series y su tipo salen del plan (`session_plan`); el peso
@@ -269,7 +305,7 @@ def _plan_series(raw: str, fase: Any, store: Any, fecha: date) -> tuple[list[Ser
     """
     clave = exercise_key(raw)
     filas: list[Serie] = []
-    objetivo = ""
+    objetivo = motivo = ""
     try:
         from session_plan import plan_sets
 
@@ -303,6 +339,7 @@ def _plan_series(raw: str, fase: Any, store: Any, fecha: date) -> tuple[list[Ser
             if t and t.reps_low is not None and not s.reps_sug:
                 s.reps_sug = str(t.reps_low)
             trabajo += 1
+        motivo = _motivo(rec)
     except Exception:
         pass
 
@@ -313,7 +350,7 @@ def _plan_series(raw: str, fase: Any, store: Any, fecha: date) -> tuple[list[Ser
             if i < len(previas):
                 s.peso_sug = s.peso_sug or _peso_guardado(previas[i])
                 s.reps_sug = s.reps_sug or (str(previas[i].get("reps") or "") or "")
-    return filas, objetivo
+    return filas, objetivo, motivo
 
 
 def _series_guardadas(sets: list[dict]) -> list[Serie]:
@@ -362,6 +399,7 @@ def nueva_sesion(
                     "note": w.note or "",
                     "grupo": w.muscle_group,
                     "fase": w.phase,
+                    "fecha": w.date,
                 },
             )
     except Exception:
@@ -370,14 +408,16 @@ def nueva_sesion(
     ejercicios = []
     for raw in dia.exercises:
         clave = exercise_key(raw)
-        series, objetivo = _plan_series(raw, fase, store, fecha)
+        series, objetivo, motivo = _plan_series(raw, fase, store, fecha)
         nota = ""
         if clave in hoy_rows:
             hechas = _series_guardadas(hoy_rows[clave]["sets"])
             series = hechas + series[len(hechas) :]
             nota = hoy_rows[clave]["note"]
         ejercicios.append(
-            EjercicioSesion(clave=clave, raw=raw, series=series, objetivo=objetivo, nota=nota)
+            EjercicioSesion(
+                clave=clave, raw=raw, series=series, objetivo=objetivo, nota=nota, motivo=motivo
+            )
         )
     return Sesion(
         rutina=rutina.id,
@@ -400,7 +440,7 @@ def anadir_ejercicio(store: Any, sesion: Sesion, raw: str) -> int:
             return i
     rutina = active_routine()
     fecha = date.fromisoformat(sesion.fecha)
-    series, objetivo = _plan_series(raw, _fase(rutina, sesion.fase), store, fecha)
+    series, objetivo, motivo = _plan_series(raw, _fase(rutina, sesion.fase), store, fecha)
     nota = ""
     # Si hoy ya tiene fila (otro entreno de hoy), se retoma: marcar aquí
     # reescribe esa fila, así que tiene que empezar con lo que ya tenía.
@@ -414,12 +454,67 @@ def anadir_ejercicio(store: Any, sesion: Sesion, raw: str) -> int:
         nota = ya.note or ""
         sesion.previas.setdefault(
             clave,
-            {"sets": list(ya.sets or []), "note": nota, "grupo": ya.muscle_group, "fase": ya.phase},
+            {
+                "sets": list(ya.sets or []),
+                "note": nota,
+                "grupo": ya.muscle_group,
+                "fase": ya.phase,
+                "fecha": ya.date,
+            },
         )
     sesion.ejercicios.append(
-        EjercicioSesion(clave=clave, raw=raw, series=series, objetivo=objetivo, nota=nota)
+        EjercicioSesion(
+            clave=clave, raw=raw, series=series, objetivo=objetivo, nota=nota, motivo=motivo
+        )
     )
     return len(sesion.ejercicios) - 1
+
+
+def sustitutos(sesion: Sesion, idx: int) -> list[Any]:
+    """Ejercicios que valen por el de `idx` (máquina ocupada), sin los que ya están hoy.
+
+    Solo los que la app sabe enseñar: quien cambia a uno que no conoce necesita ver cómo se hace.
+    """
+    from movimiento import ruta_clip
+    from substitutions import alternatives
+
+    en_sesion = {e.clave for e in sesion.ejercicios}
+    return [
+        a
+        for a in alternatives(sesion.ejercicios[idx].clave, limit=0)
+        if a.key not in en_sesion and ruta_clip(a.key)
+    ]
+
+
+def sustituir(store: Any, sesion: Sesion, idx: int, clave: str) -> int:
+    """Cambia el ejercicio `idx` por `clave`, con las mismas series del plan. Devuelve su índice.
+
+    Lo hecho no se toca: si el original ya tiene series marcadas (o filas de
+    antes en el historial de hoy), se queda con ellas y el sustituto entra
+    detrás con las que faltaban.
+    """
+    from substitutions import swap_prescription
+
+    original = sesion.ejercicios[idx]
+    if any(e.clave == clave for e in sesion.ejercicios):
+        raise ValueError(f"{clave} ya está en el entreno")
+    k = anadir_ejercicio(store, sesion, swap_prescription(original.raw, clave))
+    nuevo = sesion.ejercicios.pop(k)
+    if original.hechas or original.clave in sesion.previas:
+        faltan = sum(1 for s in original.series if not s.hecha)
+        original.series = [s for s in original.series if s.hecha]
+        if faltan and not nuevo.hechas:
+            nuevo.series = nuevo.series[-faltan:]
+        if original.series:
+            sesion.ejercicios.insert(idx + 1, nuevo)
+            idx += 1
+        else:  # desmarcado del todo: «Descartar» lo recupera de `previas`
+            sesion.ejercicios[idx] = nuevo
+    else:
+        sesion.ejercicios[idx] = nuevo
+    sesion.ir_a(idx)
+    guardar_borrador(store, sesion)
+    return idx
 
 
 # ── Cambios (cada uno deja la base y el borrador al día) ─────────────────────
@@ -482,13 +577,16 @@ def _proponer_peso(e: EjercicioSesion, j: int) -> None:
     """Lo que acabas de levantar es la mejor pista para las series que faltan.
 
     Solo toca las pendientes del mismo tipo que no tienen nada escrito: un
-    calentamiento no propone peso a la serie efectiva, ni al revés.
+    calentamiento no propone peso a la serie efectiva, ni al revés. Y solo las
+    que proponían lo mismo que esta (o nada): en una rampa o una pirámide cada
+    peldaño tiene su peso, y marcar el primero no puede aplanarla.
     """
     hecha = e.series[j]
     if not hecha.peso.strip():
         return
     for s in e.series[j + 1 :]:
-        if not s.hecha and not s.peso.strip() and s.tipo == hecha.tipo:
+        pendiente = not s.hecha and not s.peso.strip() and s.tipo == hecha.tipo
+        if pendiente and s.peso_sug in ("", hecha.peso_sug):
             s.peso_sug = hecha.peso
 
 
@@ -541,6 +639,125 @@ def cambiar_tipo(store: Any, sesion: Sesion, idx: int, j: int) -> str:
     return s.tipo
 
 
+def anadir_calentamiento(
+    store: Any, sesion: Sesion, idx: int, rampa: list[Any], peso: float | None = None
+) -> int:
+    """Pone delante las series de aproximación de `rampa` (peso y reps), sin marcar.
+
+    Quita las de calentamiento que siguieran sin hacer, para no repetirlas.
+    `peso` es hasta donde se calienta: se propone en las series que no tienen ninguno.
+    Devuelve cuántas ha puesto.
+    """
+    e = sesion.ejercicios[idx]
+    warm = SetType.WARMUP.value
+    resto = [s for s in e.series if s.hecha or s.tipo != warm]
+    nuevas = [Serie(tipo=warm, peso_sug=fmt_peso(w.weight), reps_sug=str(w.reps)) for w in rampa]
+    for s in resto:
+        if peso and s.tipo != warm and not s.hecha and s.peso_final() is None:
+            s.peso_sug = fmt_peso(peso)
+    e.series = nuevas + resto
+    guardar_borrador(store, sesion)
+    return len(nuevas)
+
+
+@dataclass(frozen=True)
+class Record:
+    """Una marca batida: la frase que se enseña al marcar la serie."""
+
+    clave: str
+    texto: str
+
+
+def record_de_serie(store: Any, sesion: Sesion, idx: int, j: int) -> Record | None:
+    """¿La serie `j` recién marcada supera todo lo anterior de ese ejercicio?
+
+    Se compara con los días anteriores y con las otras series de hoy. La
+    primera vez no es un récord: hace falta algo que batir. El calentamiento y
+    las series sin peso no cuentan.
+    """
+    from analytics import personal_records
+
+    e = sesion.ejercicios[idx]
+    s = e.series[j]
+    if not s.hecha or s.tipo == SetType.WARMUP.value or not s.peso_final():
+        return None
+    try:
+        antes = [
+            w for w in store.get_exercise_history(e.clave, limit=2000) if w.date < sesion.fecha
+        ]
+    except Exception:
+        return None
+    if personal_records(antes, e.clave).max_weight is None:
+        return None
+
+    def hoy(series: list[Serie]) -> WorkoutEntry:
+        return WorkoutEntry(
+            date=sesion.fecha,
+            exercise=e.clave,
+            muscle_group=sesion.dia,
+            phase=sesion.fase,
+            sets=[x.como_dict() for x in series],
+        )
+
+    otras = [x for k, x in enumerate(e.series) if k != j and x.hecha]
+    previo = personal_records([*antes, hoy(otras)], e.clave)
+    esta = personal_records([hoy([s])], e.clave)
+    marca = f"{fmt_peso(s.peso_final())} kg × {s.reps_final()}"
+    if esta.max_weight and esta.max_weight.value > previo.max_weight.value:
+        return Record(e.clave, f"¡Récord! {marca}: tu peso más alto.")
+    if esta.e1rm and previo.e1rm and esta.e1rm.value > previo.e1rm.value:
+        return Record(e.clave, f"¡Récord! {marca}: tu mejor serie.")
+    return None
+
+
+def records_de_sesion(store: Any, sesion: Sesion) -> list[str]:
+    """Los ejercicios en los que hoy has batido tu marca de los días anteriores."""
+    return [
+        e.clave
+        for i, e in enumerate(sesion.ejercicios)
+        if any(record_de_serie(store, sesion, i, j) for j in range(len(e.series)))
+    ]
+
+
+class FechaOcupada(ValueError):
+    """El día elegido ya tiene alguno de estos ejercicios en el historial."""
+
+    def __init__(self, claves: list[str]):
+        super().__init__(", ".join(claves))
+        self.claves = claves
+
+
+def mover_fecha(store: Any, sesion: Sesion, nueva: date) -> None:
+    """Pasa la sesión, con lo ya marcado, a otro día.
+
+    Hay una fila por día y ejercicio, así que mover sobre un día que ya tiene
+    uno de ellos borraría lo de aquel día: en ese caso no se toca nada y sube
+    `FechaOcupada`. Primero se escribe el día nuevo y solo después se limpia el
+    viejo; si algo falla a medias, el viejo sigue entero.
+    """
+    vieja, destino = sesion.fecha, nueva.isoformat()
+    if destino == vieja:
+        return
+    claves = {e.clave for e in sesion.ejercicios}
+    ocupadas = [w.exercise for w in store.get_workouts_on(destino) if w.exercise in claves]
+    if ocupadas:
+        raise FechaOcupada(ocupadas)
+    con_series = [k for k, e in enumerate(sesion.ejercicios) if e.hechas]
+    try:
+        sesion.fecha = destino
+        for k in con_series:
+            guardar_ejercicio(store, sesion, k)
+    except Exception:
+        for k in con_series:
+            with contextlib.suppress(Exception):
+                store.delete_workout_on(destino, sesion.ejercicios[k].clave)
+        sesion.fecha = vieja
+        raise
+    for k in con_series:
+        store.delete_workout_on(vieja, sesion.ejercicios[k].clave)
+    guardar_borrador(store, sesion)
+
+
 def poner_nota(store: Any, sesion: Sesion, idx: int, nota: str) -> None:
     e = sesion.ejercicios[idx]
     e.nota = (nota or "").strip()
@@ -589,6 +806,18 @@ def cerrar(store: Any) -> None:
     store.set_pref(SESION_PREF, "")
 
 
+def olvidar(store: Any, sesion: Sesion, fecha: str, clave: str) -> None:
+    """Algo se borró en Historial con el entreno abierto: que no vuelva al marcar otra serie."""
+    if sesion.previas.get(clave, {}).get("fecha", sesion.fecha) == fecha:
+        sesion.previas.pop(clave, None)
+    if fecha == sesion.fecha:
+        for e in sesion.ejercicios:
+            if e.clave == clave:
+                for s in e.series:
+                    s.hecha = False
+    guardar_borrador(store, sesion)
+
+
 def descartar(store: Any, sesion: Sesion) -> int:
     """Tira lo de esta sesión y deja el día como estaba al abrirla.
 
@@ -598,21 +827,30 @@ def descartar(store: Any, sesion: Sesion) -> int:
     """
     tocados = 0
     for e in sesion.ejercicios:
-        previa = sesion.previas.get(e.clave)
-        if previa is not None:
-            store.replace_workout(
-                WorkoutEntry(
-                    date=sesion.fecha,
-                    exercise=e.clave,
-                    muscle_group=previa.get("grupo") or sesion.dia,
-                    phase=previa.get("fase") or sesion.fase,
-                    sets=list(previa.get("sets") or []),
-                    note=previa.get("note") or None,
-                )
-            )
-            tocados += 1
-        elif e.hechas:
+        if e.hechas and not (
+            e.clave in sesion.previas
+            and sesion.previas[e.clave].get("fecha", sesion.fecha) == sesion.fecha
+        ):
             tocados += store.delete_workout_on(sesion.fecha, e.clave)
+    en_sesion = {e.clave for e in sesion.ejercicios}
+    for clave, previa in sesion.previas.items():
+        # Cada fila vuelve a su día, aunque la sesión se haya movido a otro.
+        fecha = previa.get("fecha") or sesion.fecha
+        sets = list(previa.get("sets") or [])
+        ahora = next((w for w in store.get_workouts_on(fecha) if w.exercise == clave), None)
+        if ahora is not None and clave not in en_sesion:
+            continue  # de otro entreno del día: aquí no se tocó
+        store.replace_workout(
+            WorkoutEntry(
+                date=fecha,
+                exercise=clave,
+                muscle_group=previa.get("grupo") or sesion.dia,
+                phase=previa.get("fase") or sesion.fase,
+                sets=sets,
+                note=previa.get("note") or None,
+            )
+        )
+        tocados += 1
     cerrar(store)
     return tocados
 
