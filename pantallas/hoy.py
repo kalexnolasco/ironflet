@@ -183,8 +183,9 @@ class Hoy:
             titulo(f"Día {idx + 1} · {nombres_es.dia(dia.name)}", size=26),
         ]
         if fase is not None:
+            linea = [S.semana_del_plan(self.app.store, rutina), fase.name, fase.scheme]
             piezas.append(
-                mono(f"{fase.name} · {fase.scheme}", size=11, color=C.text_muted, max_lines=2)
+                mono(" · ".join(filter(None, linea)), size=11, color=C.text_muted, max_lines=2)
             )
         piezas += [ft.Container(height=6), *filas, ft.Container(height=10)]
         piezas.append(

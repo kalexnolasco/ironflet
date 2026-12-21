@@ -860,6 +860,9 @@ def descartar(store: Any, sesion: Sesion) -> int:
 #: La fase que el usuario fijó a mano en Plan. Vacía = la calcula el programa.
 FASE_PREF = "fase_manual"
 
+#: El día en que se eligió el plan o se volvió a empezar: lo anterior no cuenta para saber qué día toca.
+DESDE_PREF = "plan_desde"
+
 
 def fase_actual(store: Any, rutina: Routine | None = None) -> int:
     """La fase en la que estás: la que fijaste a mano, la del calendario, o la primera."""
@@ -898,6 +901,22 @@ def empezar_programa(store: Any, hoy: date | None = None) -> None:
 
     hoy = hoy or date.today()
     set_program_start(store, restart_date(hoy + timedelta(days=3)), routine=active_routine())
+    store.set_pref(DESDE_PREF, hoy.isoformat())
+
+
+def semana_del_plan(store: Any, rutina: Routine | None = None) -> str:
+    """«Semana 3 de 12», o vacío si no se sabe, ya acabó o la fase se fijó a mano."""
+    from program_week import current_program_week
+
+    try:
+        if store.get_pref(FASE_PREF):
+            return ""
+        s = current_program_week(store, routine=rutina or active_routine())
+        if s.phase is not None and s.week and s.total_weeks:
+            return f"Semana {s.week} de {s.total_weeks}"
+    except Exception:
+        pass
+    return ""
 
 
 def dia_siguiente(store: Any, fase_id: int, rutina: Routine | None = None) -> int:
@@ -906,7 +925,7 @@ def dia_siguiente(store: Any, fase_id: int, rutina: Routine | None = None) -> in
     Las rutinas van en orden (Día 1, 2, 3, 1, 2, 3…). Se mira la fila más
     reciente del historial cuyo grupo sea un día de esta fase y se devuelve el
     siguiente, también si ese día fue hoy (`hecho_hoy` lo cuenta aparte).
-    Sin historial, el Día 1.
+    Sin historial desde que se eligió el plan, el Día 1.
     """
     rutina = rutina or active_routine()
     dias = rutina.days_for_phase(fase_id)
@@ -917,7 +936,10 @@ def dia_siguiente(store: Any, fase_id: int, rutina: Routine | None = None) -> in
         filas = store.get_all()
     except Exception:
         return 0
+    desde = store.get_pref(DESDE_PREF) or ""
     for w in filas:  # get_all viene de la más reciente a la más antigua
+        if w.date < desde:
+            break
         if w.muscle_group in nombres:
             return (nombres.index(w.muscle_group) + 1) % len(dias)
     return 0

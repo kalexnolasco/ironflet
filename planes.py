@@ -588,20 +588,30 @@ EXPRES = Routine(
 # ── 7. Super Saiyajin ────────────────────────────────────────────────────
 # El reparto (torso, pierna, empuje, tirón, pierna) y las 12 semanas vienen de «Super Saiyan: ULPPL», de Roshen T.
 # (Boostcamp). Los ejercicios, las series y las fases son nuestros: más hombro lateral, espalda y pecho alto, que es lo
-# que ensancha la figura. En las descargas cada ejercicio baja a 2 series de verdad, no solo en la nota.
+# que ensancha la figura. La semana 1 lleva una serie menos por ejercicio, para encontrar los pesos sin unas agujetas
+# que estropeen el resto de la semana (criterio nuestro). En las descargas cada ejercicio baja a 2 series de verdad.
 
 SAIYAJIN_FASES = [
     _fase(
         1,
-        "1-5",
+        "1",
+        "Arranque",
+        "Encuentra tus pesos",
+        "2-3×8-12",
+        "2'-3' básicos / 1'-1'30\" aislamiento",
+        "Una serie menos por ejercicio. Elige pesos con los que podrías hacer 3 repeticiones más: son tu punto de partida.",
+    ),
+    _fase(
+        2,
+        "2-5",
         "Base",
         "Volumen",
         "3-4×8-12",
         "2'-3' básicos / 1'-1'30\" aislamiento",
-        "Deja 2 repeticiones en reserva en los básicos y 1 en el aislamiento. La semana 1 es para encontrar tus pesos.",
+        "Deja 2 repeticiones en reserva en los básicos y 1 en el aislamiento. Arriba del rango en todas las series, sube el peso.",
     ),
     _fase(
-        2,
+        3,
         "6",
         "Descarga",
         "Recupera",
@@ -610,7 +620,7 @@ SAIYAJIN_FASES = [
         "Mismos pesos y solo 2 series por ejercicio. Nada cerca del fallo.",
     ),
     _fase(
-        3,
+        4,
         "7-11",
         "Transformación",
         "Más peso en los básicos",
@@ -619,7 +629,7 @@ SAIYAJIN_FASES = [
         "Deja 1-2 repeticiones en reserva en los básicos. La última serie del último ejercicio de cada día, al fallo técnico.",
     ),
     _fase(
-        4,
+        5,
         "12",
         "Descarga y medida",
         "Recupera y compara",
@@ -688,7 +698,13 @@ def _dias(dias: list[TrainingDay], cambio) -> list[TrainingDay]:
     return [TrainingDay(d.name, [cambio(x) for x in d.exercises]) for d in dias]
 
 
-# En la descarga, todo a 2 series; en la transformación, los básicos de 6-10 pasan a 5-8.
+def _una_menos(x: str) -> str:
+    """Una serie menos, sin bajar de 2."""
+    return re.sub(r"\[(\d+)×", lambda m: f"[{max(2, int(m[1]) - 1)}×", x)
+
+
+# En el arranque, una serie menos; en la descarga, todo a 2 series; en la transformación, los básicos de 6-10 pasan a 5-8.
+_S_ARRANQUE = _dias(_S_BASE, _una_menos)
 _S_DESCARGA = _dias(_S_BASE, lambda x: re.sub(r"\[\d+×", "[2×", x))
 _S_FUERTE = _dias(_S_BASE, lambda x: x.replace("[4×6-10]", "[4×5-8]"))
 SAIYAJIN = Routine(
@@ -696,7 +712,13 @@ SAIYAJIN = Routine(
     name="Super Saiyajin",
     description="Intermedio o avanzado · 5 días · 12 semanas",
     phases=SAIYAJIN_FASES,
-    days_by_phase={1: _S_BASE, 2: _S_DESCARGA, 3: _S_FUERTE, 4: _S_DESCARGA},
+    days_by_phase={
+        1: _S_ARRANQUE,
+        2: _S_BASE,
+        3: _S_DESCARGA,
+        4: _S_FUERTE,
+        5: _S_DESCARGA,
+    },
 )
 
 

@@ -563,3 +563,53 @@ def test_con_tres_anos_de_historial_sigue_agil(app):
         tiempos[paso] = round(time.perf_counter() - t, 3)
     print(tiempos)
     assert max(tiempos.values()) < 1.0, tiempos
+
+
+# ── empezar el plan ──
+
+
+def _plan_elegido(store, dia):
+    data.set_active_routine("if-super-saiyajin")
+    S.empezar_programa(store, dia)
+
+
+def _entreno_de(store, dia, nombre, ejercicio="Leg Press", series=3, peso=60, reps=8):
+    store.save_workout(
+        WorkoutEntry(
+            date=dia.isoformat(),
+            exercise=ejercicio,
+            sets=[{"weight": float(peso), "reps": reps}] * series,
+            muscle_group=nombre,
+            phase=1,
+        )
+    )
+
+
+def test_al_empezar_de_nuevo_toca_el_dia_1_aunque_haya_historial(store):
+    _entreno_de(store, AYER, "Empuje")
+    data.set_active_routine("if-super-saiyajin")
+    assert S.dia_siguiente(store, 1) == 3
+    _plan_elegido(store, HOY)
+    assert S.dia_siguiente(store, 1) == 0
+    assert S.fase_actual(store) == 1
+    _entreno_de(store, HOY, "Torso")
+    assert S.dia_siguiente(store, 1) == 1
+
+
+def test_la_semana_del_plan_se_dice(store):
+    lunes = HOY - timedelta(days=HOY.weekday())
+    _plan_elegido(store, lunes)
+    assert S.semana_del_plan(store) == "Semana 1 de 12"
+    _plan_elegido(store, lunes - timedelta(weeks=5))
+    assert S.semana_del_plan(store) == "Semana 6 de 12"
+    S.fijar_fase(store, 1)
+    assert S.semana_del_plan(store) == ""
+
+
+def test_la_segunda_semana_hereda_los_pesos_de_la_primera_en_todas_las_series(store):
+    data.set_active_routine("if-super-saiyajin")
+    _entreno_de(store, AYER, "Torso", "Incline Barbell Bench Press", series=3, peso=40, reps=8)
+    dia = data.active_routine().days_for_phase(2)[0]
+    ses = S.nueva_sesion(store, dia, fase_id=2, dia_idx=0)
+    pesos = [s.peso_sug for s in ses.ejercicios[0].series if s.tipo == "normal"]
+    assert pesos == ["40"] * 4

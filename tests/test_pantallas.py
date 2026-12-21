@@ -318,6 +318,7 @@ def test_cada_pantalla_se_lee_en_los_dos_temas(app, paleta, pantalla):
         ("entreno", "_cambiar_ejercicio"),
         ("entreno", "_lista_ejercicios"),
         ("ajustes", "_elegir_rutina"),
+        ("ajustes", "_empezar_de_nuevo"),
     ],
 )
 def test_cada_dialogo_se_lee_en_los_dos_temas(app, paleta, pantalla, metodo):
@@ -371,7 +372,7 @@ def test_un_plan_nuevo_empieza_en_su_semana_1_aunque_haya_historial(app, hoy, lu
         )
     )
     data.set_active_routine("if-super-saiyajin")
-    assert S.fase_actual(app.store) == 3  # sin fecha de inicio, manda el historial
+    assert S.fase_actual(app.store) == 4  # sin fecha de inicio, manda el historial
     S.empezar_programa(app.store, date.fromisoformat(hoy))
     assert load_program_start(app.store).day == date.fromisoformat(lunes)
     app.cambiar_rutina("if-intermedio")

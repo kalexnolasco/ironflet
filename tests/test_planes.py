@@ -64,8 +64,23 @@ def test_una_rutina_retirada_pasa_al_plan_por_defecto():
 
 def test_la_descarga_de_super_saiyajin_son_dos_series():
     r = planes.SAIYAJIN
-    for fase in (f for f in r.phases if f.id in (2, 4)):
+    descargas = [f for f in r.phases if f.weeks in ("6", "12")]
+    assert len(descargas) == 2
+    for fase in descargas:
         for d in r.days_for_phase(fase.id):
             assert [parse_scheme(x, fase.scheme).sets for x in d.exercises] == [2] * len(
                 d.exercises
             ), (fase.id, d.name)
+
+
+def test_la_semana_1_de_super_saiyajin_lleva_menos_series_y_los_mismos_ejercicios():
+    r = planes.SAIYAJIN
+    arranque, base = r.phases[0], r.phases[1]
+    assert (arranque.weeks, base.weeks) == ("1", "2-5")
+    for a, b in zip(r.days_for_phase(arranque.id), r.days_for_phase(base.id), strict=True):
+        assert a.name == b.name
+        for x, y in zip(a.exercises, b.exercises, strict=True):
+            sx, sy = parse_scheme(x, arranque.scheme), parse_scheme(y, base.scheme)
+            assert exercise_key(x) == exercise_key(y)
+            assert (sx.reps_low, sx.reps_high) == (sy.reps_low, sy.reps_high)
+            assert sx.sets == max(2, sy.sets - 1)

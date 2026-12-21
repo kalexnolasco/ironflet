@@ -104,6 +104,25 @@ class Ajustes:
         )
         page.open(dlg)
 
+    def _empezar_de_nuevo(self, _=None):
+        page = self.app.page
+        if self.app.sesion is not None:
+            aviso(page, "Termina el entreno en curso antes de empezar de nuevo.", tipo="error")
+            return
+
+        def si():
+            self.app.cambiar_rutina(active_routine().id)
+            aviso(page, "Plan en la semana 1.", tipo="ok")
+
+        confirmar(
+            page,
+            "¿Empezar el plan de nuevo?",
+            "Vuelves a la semana 1, por el día 1. Lo que hayas entrenado hoy cuenta. "
+            "Tu historial y tus pesos se quedan.",
+            "Empezar",
+            si,
+        )
+
     # ── copia ──
     def _exportar(self, _=None):
         try:
@@ -242,6 +261,13 @@ class Ajustes:
                                 self._elegir_rutina,
                                 tipo="hueco",
                                 icon=ft.Icons.SWAP_HORIZ,
+                                alto=44,
+                            ),
+                            boton(
+                                "Volver a la semana 1",
+                                self._empezar_de_nuevo,
+                                tipo="hueco",
+                                icon=ft.Icons.RESTART_ALT,
                                 alto=44,
                             ),
                         ],

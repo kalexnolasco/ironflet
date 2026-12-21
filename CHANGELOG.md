@@ -18,6 +18,14 @@ usa [SemVer](https://semver.org/).
   o 7,5 kg, se recuerda por ejercicio), y las series de aproximación con un toque.
 - **Aviso de récord** al marcar la serie, y los récords del día al terminar.
 - **Por qué ese peso**: una frase dice si hoy toca subir, repetir o bajar.
+- **Volver a la semana 1**, en Ajustes: empieza el plan de nuevo por el día 1 sin tocar el historial. Hoy dice en qué
+  semana vas («Semana 1 de 12»).
+
+### Cambiado
+
+- **Super Saiyajin empieza más suave**: la semana 1 lleva una serie menos por ejercicio, para encontrar tus pesos sin
+  llegar reventado al viernes. De la 2 a la 12 es igual que antes.
+- Al elegir un plan se empieza por su día 1, aunque el anterior tuviera un día con el mismo nombre.
 
 ### Arreglado
 
