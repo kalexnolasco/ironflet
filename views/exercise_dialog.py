@@ -24,6 +24,15 @@ from tecnica import tecnica_de
 from theme import DIBUJO_AYUDA, DIBUJO_FONDO, DIBUJO_PRINCIPAL, DIBUJO_TEXTO, PAPEL, C
 from views.shared_ui import dialog_height, dialog_width
 
+#: El equipo que se ve en el dibujo, cuando la base (que va por slug) dice otro.
+_EQUIPO = {
+    "Cable Lateral Raises": "cable",
+    "Incline Barbell Bench Press": "barbell",
+    "Machine Lateral Raises": "machine",
+    "Machine Row": "machine",
+    "Standing Calf Raise": "machine",
+}
+
 #: Ceiling for the body, not a size: `dialog_height` cuts it to the window.
 _PREFERRED_H = 560
 #: The photo's height. Width is the parent's, whatever that turns out to be.
@@ -183,6 +192,7 @@ def build_exercise_detail(page, key: str) -> ft.AlertDialog | None:
     # El dibujo en movimiento, dentro de la APK (movimiento.py): no depende de
     # ninguna descarga.
     vistas = vistas_de(key)
+    equipo = _EQUIPO.get(key, det["equipment"])
     clip = {} if vistas else clip_props(key)
     tecnica = tecnica_de(key)
 
@@ -207,7 +217,7 @@ def build_exercise_detail(page, key: str) -> ft.AlertDialog | None:
 
     chips_row = ft.Row(
         [
-            chip_item("Equipo", _ES_META.get(det["equipment"], det["equipment"]) or "—"),
+            chip_item("Equipo", _ES_META.get(equipo, equipo) or "—"),
             chip_item("Nivel", _ES_META.get(det["level"], det["level"]) or "—"),
             chip_item("Tipo", _ES_META.get(det["mechanic"], det["mechanic"]) or "—"),
         ],

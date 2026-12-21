@@ -6,6 +6,8 @@ usa [SemVer](https://semver.org/).
 
 ## [Sin publicar]
 
+## [1.3.0] — 2026-12-21
+
 **La app enseña los mismos dibujos que la web.**
 
 ### Cambiado
@@ -17,6 +19,9 @@ usa [SemVer](https://semver.org/).
 ### Arreglado
 
 - En Entreno, el aviso de que cada serie se guarda sola se cortaba por la derecha.
+- Textos que no cuadraban con el dibujo: gemelo de pie (es en máquina, no con barra), elevaciones de piernas (tumbado,
+  no colgado), curl martillo, elevaciones laterales en máquina y el equipo de cinco ejercicios. El jalón tras nuca ahora
+  recomienda hacerlo al pecho.
 
 ## [1.2.0] — 2026-12-17
 

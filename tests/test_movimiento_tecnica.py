@@ -21,7 +21,7 @@ from exercise_details import EXERCISE_DETAILS
 from exercise_images import EXERCISE_IMAGE
 from exercises import exercise_key
 from planes import PLANES
-from tecnica import TECNICA, tecnica_de
+from tecnica import POR_NOMBRE, TECNICA, tecnica_de
 from theme import PAPEL, set_palette
 from videos_tiktok import TIKTOK_URL, VIDEOS, video_de
 from views.exercise_dialog import build_exercise_detail
@@ -140,9 +140,9 @@ def test_la_tecnica_usa_slugs_del_catalogo():
     assert not sueltos, sueltos
 
 
-@pytest.mark.parametrize("slug", sorted(TECNICA))
-def test_cada_tecnica_tiene_frase_y_tres_claves_cortas(slug):
-    frase, claves = TECNICA[slug]
+@pytest.mark.parametrize("ficha", sorted(TECNICA | POR_NOMBRE))
+def test_cada_tecnica_tiene_frase_y_tres_claves_cortas(ficha):
+    frase, claves = (TECNICA | POR_NOMBRE)[ficha]
     assert frase.endswith(".") and len(frase) <= 90
     assert len(claves) == 3
     assert all(0 < len(c) <= 33 for c in claves), claves
@@ -151,6 +151,14 @@ def test_cada_tecnica_tiene_frase_y_tres_claves_cortas(slug):
 def test_cada_clip_tiene_su_tecnica():
     sin = [k for k in EXERCISE_IMAGE if movimiento.ruta_clip(k) and not tecnica_de(k)]
     assert not sin, f"ejercicios con clip y sin técnica en español: {sin}"
+
+
+def test_la_tecnica_dice_lo_mismo_que_el_dibujo():
+    """Comparten slug con otro ejercicio y enseñaban el texto del otro (o el de otra máquina)."""
+    assert set(POR_NOMBRE) <= set(EXERCISE_IMAGE)
+    assert "Tumbado" in tecnica_de("Leg Raises")[0]
+    assert "Colgado" in tecnica_de("Hanging Abs")[0]
+    assert not any("Barra" in c for c in tecnica_de("Standing Calf Raise")[1])
 
 
 def test_tecnica_de_busca_por_nombre_canonico():

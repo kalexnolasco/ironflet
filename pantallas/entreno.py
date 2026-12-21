@@ -584,7 +584,7 @@ class Entreno:
             if ses.series_hechas:
                 aviso(
                     page,
-                    f"¡Entreno guardado! {ses.series_hechas} series en el historial.",
+                    f"¡Entreno guardado! {plural(ses.series_hechas, 'serie')} en el historial.",
                     tipo="ok",
                     segundos=3.5,
                 )

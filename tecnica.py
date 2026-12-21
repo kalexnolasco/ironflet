@@ -16,7 +16,24 @@ def tecnica_de(key: str) -> tuple[str, list[str]] | None:
     from exercise_images import EXERCISE_IMAGE
 
     slug = EXERCISE_IMAGE.get(key)
-    return TECNICA.get(slug) if slug else None
+    return POR_NOMBRE.get(key) or (TECNICA.get(slug) if slug else None)
+
+
+#: Los que comparten slug con otro ejercicio, pero no se hacen igual: aquí manda el nombre.
+POR_NOMBRE: dict[str, tuple[str, list[str]]] = {
+    "Leg Raises": (
+        "Tumbado, baja las piernas juntas sin despegar la zona lumbar.",
+        ["Zona lumbar pegada al suelo", "Baja despacio", "Para si la espalda se despega"],
+    ),
+    "Hammer Curl": (
+        "Palmas mirándose: sube las dos mancuernas sin mover los codos.",
+        ["Palmas mirándose", "Codos quietos junto al cuerpo", "Baja en 3 segundos"],
+    ),
+    "Machine Lateral Raises": (
+        "Empuja las almohadillas con los brazos hasta la altura del hombro.",
+        ["Espalda en el respaldo", "Empuja con los brazos, no la mano", "Baja en 3 segundos"],
+    ),
+}
 
 
 TECNICA: dict[str, tuple[str, list[str]]] = {
@@ -69,8 +86,8 @@ TECNICA: dict[str, tuple[str, list[str]]] = {
         ["Rodilla y mano en el banco", "Espalda recta, paralela al suelo", "Tira hacia la cadera"],
     ),
     "Full_Range-Of-Motion_Lat_Pulldown": (
-        "Pecho arriba y tira en arco, rotando las manos al bajar.",
-        ["Pecho arriba, leve arco", "Tira en arco hacia abajo", "Sube despacio, estira arriba"],
+        "Mejor haz el jalón al pecho: trabaja lo mismo y cuida el hombro.",
+        ["Con muy poco peso", "Para a la altura de las orejas", "Déjalo si el hombro tira"],
     ),
     "Seated_Cable_Rows": (
         "Espalda neutra y lleva el agarre al abdomen juntando escápulas.",
@@ -130,7 +147,7 @@ TECNICA: dict[str, tuple[str, list[str]]] = {
     ),
     "Standing_Barbell_Calf_Raise": (
         "Sube de puntillas todo lo que puedas y baja despacio.",
-        ["Barra sobre los hombros", "Sube de puntillas al máximo", "Baja lento, estira"],
+        ["Hombros bajo las almohadillas", "Sube de puntillas al máximo", "Baja lento, estira"],
     ),
     "Seated_Calf_Raise": (
         "Talones fuera de la plataforma: sube alto y baja estirando.",
