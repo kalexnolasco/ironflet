@@ -325,6 +325,16 @@ class Hoy:
             if ses is None:
                 cuerpo.append(self._tarjeta_dia(fase_id, dias, idx, toca, hecho is not None))
 
+        cuerpo.append(
+            boton(
+                "¿Qué máquina es?",
+                lambda _: self.app.pantallas["maquinas"].abrir("hoy"),
+                tipo="hueco",
+                icon=ft.Icons.PHOTO_CAMERA_OUTLINED,
+                alto=46,
+            )
+        )
+
         hechos, sesiones, volumen = self._semana()
         try:
             racha = store.get_streak()

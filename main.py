@@ -53,6 +53,7 @@ class App:
         from pantallas.entreno import Entreno
         from pantallas.historial import Historial
         from pantallas.hoy import Hoy
+        from pantallas.maquinas import Maquinas
         from pantallas.plan import Plan
 
         self.page = page
@@ -64,6 +65,7 @@ class App:
             "historial": Historial(self),
             "ajustes": Ajustes(self),
             "entreno": Entreno(self),
+            "maquinas": Maquinas(self),
         }
         self.actual = "entreno" if self.sesion is not None else "hoy"
         self.zona = ft.Container(expand=True, padding=ft.padding.only(left=16, right=16, top=10))
@@ -248,7 +250,9 @@ def main(page: ft.Page):
         if estado in ("PAUSE", "HIDE", "INACTIVE", "DETACH") and app.sesion is not None:
             with contextlib.suppress(Exception):
                 S.guardar_borrador(store, app.sesion)
-        if estado == "RESUME":
+        # Al volver de la cámara repinta la propia pantalla en cuanto recoge la foto: dos pintadas seguidas
+        # borraban lo que se estuviera escribiendo.
+        if estado == "RESUME" and not app.pantallas["maquinas"].estado:
             app.refrescar()
 
     page.on_app_lifecycle_state_change = on_lifecycle

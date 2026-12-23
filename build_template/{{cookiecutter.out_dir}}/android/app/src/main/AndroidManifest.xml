@@ -77,6 +77,28 @@
             </intent-filter>
             <!-- flet: end of deep linking {% endif %} -->
         </activity>
+        <!-- La foto de «¿Qué máquina es?»: ver FotoActivity.kt y foto_maquina.py. Sin BROWSABLE: una web no
+             puede abrirla. -->
+        <activity
+            android:name=".FotoActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@style/FotoTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="ironflet-foto" />
+            </intent-filter>
+        </activity>
+        <provider
+            android:name=".FotoProvider"
+            android:authorities="${applicationId}.fotos"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/ironflet_fotos" />
+        </provider>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

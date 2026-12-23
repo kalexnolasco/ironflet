@@ -18,6 +18,7 @@ import flet as ft
 import barra as B
 import nombres_es
 import sesion as S
+from exercise_details import details_for
 from movimiento import clip_props, ficha_de
 from pantallas.comun import aviso, confirmar
 from set_types import SetType
@@ -732,7 +733,7 @@ class Entreno:
             todos = catalogo.buscar("") if hasattr(catalogo, "buscar") else []
         except Exception:
             todos = []
-        resultados = ft.Column(spacing=2, scroll=ft.ScrollMode.AUTO, height=360)
+        resultados = ft.Column(spacing=2, scroll=ft.ScrollMode.AUTO, height=310)
 
         def nombre_de(x):
             return (
@@ -774,11 +775,19 @@ class Entreno:
             border_radius=Radius.md,
             prefix_icon=ft.Icons.SEARCH,
         )
+        por_foto = boton(
+            "¿Qué máquina es?",
+            lambda _: (page.close(dlg), self.app.pantallas["maquinas"].abrir("entreno")),
+            tipo="hueco",
+            icon=ft.Icons.PHOTO_CAMERA_OUTLINED,
+            alto=44,
+        )
         dlg = ft.AlertDialog(
             bgcolor=C.bg_surface,
             title=titulo("Añadir ejercicio", size=20),
             content=ft.Container(
-                ft.Column([buscador, resultados], tight=True, spacing=8), width=dialog_width(page)
+                ft.Column([buscador, por_foto, resultados], tight=True, spacing=8),
+                width=dialog_width(page),
             ),
             actions=[ft.TextButton("Cerrar", on_click=lambda _: page.close(dlg))],
         )
@@ -968,6 +977,7 @@ class Entreno:
 
     # ── pintar ──
     def _media(self, clave: str) -> ft.Control:
+        ficha = bool(details_for(clave))
         props = clip_props(clave)
         if not props:
             contenido = ft.Icon(ft.Icons.FITNESS_CENTER, color=C.text_muted, size=30)
@@ -989,9 +999,9 @@ class Entreno:
             border_radius=Radius.md,
             clip_behavior=ft.ClipBehavior.ANTI_ALIAS,
             alignment=ft.alignment.center,
-            on_click=lambda _: open_exercise_detail(self.app.page, clave),
-            ink=True,
-            tooltip="Cómo se hace",
+            on_click=(lambda _: open_exercise_detail(self.app.page, clave)) if ficha else None,
+            ink=ficha,
+            tooltip="Cómo se hace" if ficha else None,
         )
 
     def _ultima_vez(self, clave: str) -> str:
@@ -1094,6 +1104,7 @@ class Entreno:
                                     ),
                                     on_click=lambda _: open_exercise_detail(self.app.page, e.clave),
                                     padding=ft.padding.symmetric(vertical=4),
+                                    visible=bool(details_for(e.clave)),
                                 )
                             ],
                             spacing=10,

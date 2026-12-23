@@ -33,7 +33,11 @@ datos viven en tu móvil.**
    ejercicios. Entrena cualquier día desde aquí y mira su vídeo en TikTok.
 4. **Historial** — por días o por ejercicio, con tu récord de peso, el 1RM
    estimado y su gráfica.
-5. **Ajustes** — siete planes nuestros, uno por perfil (más abajo), modo
+5. **¿Qué máquina es?** — haz una foto de una máquina y te dice cuál puede ser y qué
+   ejercicios se hacen en ella, o búscala en la lista, que va sin Internet. La foto
+   necesita tu clave de [OpenRouter](https://openrouter.ai/keys) y es lo único que sale
+   de tu móvil: va a la IA que la mira y la app no la guarda.
+6. **Ajustes** — siete planes nuestros, uno por perfil (más abajo), modo
    claro u oscuro, y copia de seguridad para pasar tus datos a otro móvil.
 
 ## Instalar
