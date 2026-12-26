@@ -10,7 +10,7 @@ when_to_use: "Antes de editar main.py, pantallas/, theme.py o views/, o al diagn
 
 ## Navegación
 
-`main.App` tiene las seis pantallas (cinco y «¿Qué máquina es?», que no está en la barra) en `app.pantallas` y la actual en `app.actual`:
+`main.App` tiene las seis pantallas (las cinco de la barra y el entreno) en `app.pantallas` y la actual en `app.actual`:
 
 - `app.ir(nombre)`: llama a `al_salir()` de la anterior y `al_mostrar()` de la nueva, y repinta.
 - `app.refrescar()`: repinta la actual. Si su `build()` revienta, enseña «Algo ha fallado…» en vez de
@@ -18,7 +18,7 @@ when_to_use: "Antes de editar main.py, pantallas/, theme.py o views/, o al diagn
 - `app.empezar(fase_id, dia_idx)`: abre o retoma un entreno y entra en él.
 - `app.cambiar_tema(nombre)` / `app.cambiar_rutina(rid)`.
 
-Abajo, cuatro pestañas; la activa va en amarillo señal. Entreno oculta la barra
+Abajo, cinco pestañas; la activa va en amarillo señal. Entreno oculta la barra
 (`oculta_barra() -> True`).
 
 ## Contrato de una pantalla

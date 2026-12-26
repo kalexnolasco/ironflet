@@ -775,18 +775,18 @@ class Entreno:
             border_radius=Radius.md,
             prefix_icon=ft.Icons.SEARCH,
         )
-        por_foto = boton(
-            "¿Qué máquina es?",
+        por_maquina = boton(
+            "Buscar por máquina",
             lambda _: (page.close(dlg), self.app.pantallas["maquinas"].abrir("entreno")),
             tipo="hueco",
-            icon=ft.Icons.PHOTO_CAMERA_OUTLINED,
+            icon=ft.Icons.FITNESS_CENTER,
             alto=44,
         )
         dlg = ft.AlertDialog(
             bgcolor=C.bg_surface,
             title=titulo("Añadir ejercicio", size=20),
             content=ft.Container(
-                ft.Column([buscador, por_foto, resultados], tight=True, spacing=8),
+                ft.Column([buscador, por_maquina, resultados], tight=True, spacing=8),
                 width=dialog_width(page),
             ),
             actions=[ft.TextButton("Cerrar", on_click=lambda _: page.close(dlg))],

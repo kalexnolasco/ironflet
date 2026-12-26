@@ -9,12 +9,10 @@ from pathlib import Path
 import flet as ft
 
 import backup
-import foto_maquina
 import nombres_es
 import sesion as S
 from data import active_routine, ofrecidas
 from pantallas.comun import aviso, confirmar
-from pantallas.maquinas import pedir_clave
 from theme import MARCO, THEME_PREF, C, Radius, boton, card, etiqueta, mono, texto, titulo
 from videos_tiktok import TIKTOK_HANDLE, TIKTOK_URL
 from views.shared_ui import dialog_width
@@ -325,22 +323,9 @@ class Ajustes:
                     padding=ft.padding.symmetric(horizontal=14, vertical=4),
                 ),
                 mono(
-                    "Todo se guarda en tu móvil. Sin cuentas, sin nube, sin anuncios. Solo sale del móvil "
-                    "la foto de una máquina, si la haces para saber cuál es.",
+                    "Todo se guarda en tu móvil. Sin cuentas, sin nube, sin anuncios.",
                     size=10,
                     color=C.text_muted,
-                ),
-                etiqueta("Foto de la máquina"),
-                card(
-                    self._fila(
-                        ft.Icons.PHOTO_CAMERA_OUTLINED,
-                        "Clave de OpenRouter",
-                        "Puesta. Toca para cambiarla o quitarla"
-                        if foto_maquina.clave(self.app.store)
-                        else "Sin poner. Hace falta para reconocer fotos",
-                        lambda _: pedir_clave(self.app),
-                    ),
-                    padding=ft.padding.symmetric(horizontal=14, vertical=4),
                 ),
                 etiqueta("Vídeos"),
                 card(

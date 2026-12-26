@@ -8,11 +8,10 @@ usa [SemVer](https://semver.org/).
 
 ### Añadido
 
-- **¿Qué máquina es?** Haz una foto de una máquina del gimnasio y la app te dice cuál puede ser y qué ejercicios se
-  hacen en ella. Desde Hoy o al añadir un ejercicio; con un entreno abierto, el ejercicio se añade con un toque.
-  - También hay una lista de 39 máquinas para buscarla a mano, sin Internet y sin clave.
-  - Para la foto hace falta tu propia clave de OpenRouter (Ajustes). La foto se envía a la IA y la app no la guarda.
-  - Las máquinas de tu gimnasio se quedan arriba en la lista.
+- **Máquinas**, una pestaña nueva. Elige una de las 39 máquinas y mira todos los ejercicios que se hacen en ella. Con
+  buscador, sin Internet y sin cuentas.
+  - Marca las de tu gimnasio y se quedan arriba en la lista.
+  - Con un entreno abierto, el ejercicio se añade con un toque; también desde «Añadir ejercicio».
 
 ### Arreglado
 

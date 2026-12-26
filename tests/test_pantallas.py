@@ -75,7 +75,7 @@ def _clics(control) -> list:
 @pytest.mark.parametrize("rid", [r.id for r in data.ROUTINES])
 def test_todas_las_pantallas_se_pintan_con_cada_rutina(app, rid):
     app.cambiar_rutina(rid)
-    for nombre in ("hoy", "plan", "historial", "ajustes"):
+    for nombre in ("hoy", "plan", "maquinas", "historial", "ajustes"):
         app.ir(nombre)
         assert app.zona.content is not None
         assert "Algo ha fallado" not in " ".join(_textos(app.zona.content))
@@ -98,7 +98,7 @@ def test_cada_dia_de_cada_fase_se_puede_entrenar(app, rid):
 def test_la_app_vieja_no_asoma(app):
     """Nada de comida, peso, cintura, fotos ni coach: solo entrenar."""
     vistos = []
-    for nombre in ("hoy", "plan", "historial", "ajustes"):
+    for nombre in ("hoy", "plan", "maquinas", "historial", "ajustes"):
         app.ir(nombre)
         vistos += _textos(app.zona.content)
     texto = " ".join(vistos).lower()
@@ -258,7 +258,7 @@ def _texto_ilegible(control, fondo: str, seen=None) -> list[str]:
     return malos
 
 
-@pytest.mark.parametrize("pantalla", ["hoy", "plan", "historial", "ajustes", "entreno"])
+@pytest.mark.parametrize("pantalla", ["hoy", "plan", "maquinas", "historial", "ajustes", "entreno"])
 def test_tras_pasar_a_oscuro_ningun_texto_desaparece(app, pantalla):
     """Un control que sobrevive entre repintados se queda con el color del tema
     en que nació: el reloj del entreno salió negro sobre negro así (1.0, emulador)."""
@@ -292,7 +292,7 @@ def test_la_lista_de_ejercicios_se_lee_en_los_dos_temas(app, paleta):
 
 
 @pytest.mark.parametrize("paleta", ["papel", "tinta"])
-@pytest.mark.parametrize("pantalla", ["hoy", "plan", "historial", "ajustes", "entreno"])
+@pytest.mark.parametrize("pantalla", ["hoy", "plan", "maquinas", "historial", "ajustes", "entreno"])
 def test_cada_pantalla_se_lee_en_los_dos_temas(app, paleta, pantalla):
     from theme import C
 

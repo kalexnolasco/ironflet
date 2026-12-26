@@ -46,7 +46,7 @@ make apk      # rm -rf build && flet build apk (las tres ABI)
 | La sesión de entreno (cada ✓ guarda) | `sesion.py` | `ironflet-datos` |
 | Discos por lado y calentamiento | `barra.py` (la cuenta, en `gym_tools.py`) | `ironflet-datos` |
 | Sustitutos de un ejercicio | `substitutions.py`, `sesion.sustituir` | `ironflet-datos` |
-| «¿Qué máquina es?»: máquinas y sus ejercicios, foto e IA | `maquinas.py`, `foto_maquina.py`, `pantallas/maquinas.py`, `FotoActivity.kt` | `ironflet-pantallas` |
+| Máquinas y los ejercicios de cada una | `maquinas.py` (la lista), `pantallas/maquinas.py` | `ironflet-pantallas` |
 | Base, historial, copias | `storage.py`, `backup.py`, `analytics.py` | `ironflet-datos` |
 | Rutinas, ejercicios, técnica, clips, vídeos | `data.py`, `catalogo.py`, `nombres_es.py`, `tecnica.py`, `movimiento.py`, `videos_tiktok.py` | `ironflet-rutinas` |
 | Ficha del ejercicio | `views/exercise_dialog.py` | `ironflet-rutinas` |
@@ -106,8 +106,8 @@ correo personal de Alex. Rama de trabajo actual: `feature/rir`; `main` es la 0.1
 17. **`uiautomator dump` con el reloj del entreno en marcha** no termina y deja el volcado anterior: en el
     entreno, coordenadas o captura, no `toca.sh`.
 
-18. **Que la IA escriba un ejercicio.** En `foto_maquina.py` solo elige ids de `maquinas.py`; los ejercicios salen de
-    esa tabla. La clave es de cada uno (`agent_openrouter_key`, fuera de las copias) y nunca va dentro del APK.
+18. **Una foto o una IA para reconocer máquinas.** Se hizo y Alex la quitó antes de publicarla (2026-12-26): la
+    máquina se elige en la lista. Para añadir otra, una entrada en `maquinas.py`.
 
 ## Skills y agentes
 

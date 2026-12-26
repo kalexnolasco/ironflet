@@ -30,6 +30,7 @@ _previous_session: dict = {"store": None}
 PESTANAS = (
     ("hoy", "Hoy", ft.Icons.TODAY_OUTLINED, ft.Icons.TODAY),
     ("plan", "Plan", ft.Icons.CALENDAR_VIEW_WEEK_OUTLINED, ft.Icons.CALENDAR_VIEW_WEEK),
+    ("maquinas", "Máquinas", ft.Icons.FITNESS_CENTER_OUTLINED, ft.Icons.FITNESS_CENTER),
     ("historial", "Historial", ft.Icons.SHOW_CHART_OUTLINED, ft.Icons.SHOW_CHART),
     ("ajustes", "Ajustes", ft.Icons.TUNE_OUTLINED, ft.Icons.TUNE),
 )
@@ -205,8 +206,8 @@ class App:
                 )
             )
         return ft.Container(
-            content=ft.Row(botones, spacing=6),
-            padding=ft.padding.only(left=10, right=10, top=8, bottom=8),
+            content=ft.Row(botones, spacing=4),
+            padding=ft.padding.only(left=8, right=8, top=8, bottom=8),
             bgcolor=C.bg_nav,
             border=ft.border.only(top=ft.BorderSide(MARCO, C.border_strong)),
         )
@@ -250,9 +251,7 @@ def main(page: ft.Page):
         if estado in ("PAUSE", "HIDE", "INACTIVE", "DETACH") and app.sesion is not None:
             with contextlib.suppress(Exception):
                 S.guardar_borrador(store, app.sesion)
-        # Al volver de la cámara repinta la propia pantalla en cuanto recoge la foto: dos pintadas seguidas
-        # borraban lo que se estuviera escribiendo.
-        if estado == "RESUME" and not app.pantallas["maquinas"].estado:
+        if estado == "RESUME":
             app.refrescar()
 
     page.on_app_lifecycle_state_change = on_lifecycle

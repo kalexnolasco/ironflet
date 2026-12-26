@@ -1,7 +1,6 @@
 """Las máquinas de un gimnasio y qué ejercicios se hacen en cada una.
 
-La lista es cerrada a propósito: la IA que mira la foto (`foto_maquina.py`) solo puede contestar con un `id` de
-aquí, y los ejercicios salen siempre de esta tabla, nunca de lo que ella escriba.
+Para añadir una máquina: una entrada más en `MAQUINAS`. La pantalla, el buscador y los tests la recogen solos.
 
 Los ejercicios van con **su clave** (el nombre en inglés con el que se guarda la serie, `exercise_key`); lo que se
 pinta es `nombres_es.ejercicio`. `tests/test_maquinas.py` comprueba que todas existen y están en español.
@@ -23,7 +22,7 @@ class Maquina:
     id: str
     nombre: str
     grupo: str
-    #: Cómo reconocerla. Lo lee la persona y también la IA.
+    #: Cómo reconocerla. Sale en su ficha.
     pista: str
     ejercicios: tuple[str, ...]
     #: Otros nombres: los del cartel (muchas veces en inglés) y los de aquí.
@@ -178,7 +177,7 @@ MAQUINAS: tuple[Maquina, ...] = (
         "Remo en polea baja",
         _ESPALDA,
         "Sentado en un banco largo, con los pies apoyados: tiras de un agarre hacia el abdomen.",
-        ("Seated Cable Row",),
+        ("Seated Cable Row", "Seated One-arm Cable Pulley Rows"),
         ("seated cable row", "low row", "remo gironda"),
     ),
     Maquina(
@@ -202,7 +201,7 @@ MAQUINAS: tuple[Maquina, ...] = (
         "Remo en T",
         _ESPALDA,
         "De pie o apoyando el pecho, tiras de una barra con discos que gira por un extremo.",
-        ("T-Bar Row",),
+        ("T-Bar Row", "Lying T-Bar Row"),
         ("t-bar row", "t bar", "remo en punta"),
     ),
     Maquina(
@@ -306,6 +305,15 @@ MAQUINAS: tuple[Maquina, ...] = (
             "Pallof Press",
             "Pull Through",
             "One-Legged Cable Kickback",
+            "Cable Hip Adduction",
+            "Standing One-Arm Cable Curl",
+            "Cable Hammer Curls - Rope Attachment",
+            "Reverse Pushdown",
+            "Front Cable Raise",
+            "Upright Cable Row",
+            "Cable Internal Rotation",
+            "External Rotation with Cable",
+            "Standing Cable Wood Chop",
         ),
         ("cable machine", "adjustable pulley", "polea alta", "polea baja"),
     ),
@@ -314,7 +322,15 @@ MAQUINAS: tuple[Maquina, ...] = (
         "Cruce de poleas",
         _LIBRE,
         "Dos columnas de polea separadas, unidas por arriba; te colocas en medio.",
-        ("Cable Crossover", "Low Cable Crossover", "Cable Rear Delts", "Cable Lateral Raises"),
+        (
+            "Cable Crossover",
+            "Low Cable Crossover",
+            "Cable Rear Delts",
+            "Cable Lateral Raises",
+            "Single-Arm Cable Crossover",
+            "Cable Chest Press",
+            "Overhead Cable Curl",
+        ),
         ("cable crossover", "dual pulley", "poleas cruzadas"),
     ),
     Maquina(
@@ -330,6 +346,9 @@ MAQUINAS: tuple[Maquina, ...] = (
             "Smith Machine Stiff-Legged Deadlift",
             "Smith Single-Leg Split Squat",
             "Smith Machine Calf Raise",
+            "Decline Smith Press",
+            "Smith Machine Close-Grip Bench Press",
+            "Smith Machine Upright Row",
         ),
         ("smith machine", "máquina smith", "barra guiada"),
     ),
