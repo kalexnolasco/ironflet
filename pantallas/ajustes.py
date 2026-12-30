@@ -18,7 +18,7 @@ from theme import MARCO, THEME_PREF, C, Radius, boton, card, etiqueta, mono, tex
 from videos_tiktok import TIKTOK_HANDLE, TIKTOK_URL
 from views.shared_ui import dialog_width
 
-VERSION = "1.6.0"
+VERSION = "1.7.0"
 REPO_URL = "https://github.com/kalexnolasco/ironflet"
 
 

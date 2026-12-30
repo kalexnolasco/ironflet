@@ -6,6 +6,10 @@ usa [SemVer](https://semver.org/).
 
 ## [Sin publicar]
 
+## [1.7.0] — 2026-12-30
+
+**Tu peso, tu IMC y su historial.**
+
 ### Añadido
 
 - **Mi cuerpo**, en Historial (y desde Ajustes): tu peso, IMC, estatura y edad, con el historial de peso y su gráfica.
