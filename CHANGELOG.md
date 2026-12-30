@@ -6,6 +6,12 @@ usa [SemVer](https://semver.org/).
 
 ## [Sin publicar]
 
+### Añadido
+
+- **Mi cuerpo**, en Historial (y desde Ajustes): tu peso, IMC, estatura y edad, con el historial de peso y su gráfica.
+  - Apunta también cintura y cadera, si quieres, y en la fecha que quieras. Cada día se puede corregir o borrar.
+  - Se queda en tu móvil y va en la copia de seguridad. Una copia hecha con esta versión no se abre en las anteriores.
+
 ## [1.6.0] — 2026-12-30
 
 **Un plan nuevo: Guerrera.**

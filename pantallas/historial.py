@@ -1,4 +1,4 @@
-"""Historial: tus entrenos día a día y cada ejercicio con su progreso.
+"""Historial: tus entrenos día a día, cada ejercicio con su progreso, y tu cuerpo.
 
 Lo que se ve aquí es exactamente lo que hay en `entrenos`: la sesión escribe
 al marcar cada serie, así que si una serie está marcada, está aquí.
@@ -15,7 +15,8 @@ import analytics
 import nombres_es
 import sesion as S
 from dates import DAYS, MONTHS
-from pantallas.comun import aviso, confirmar, vacio
+from pantallas.comun import aviso, barras, confirmar, vacio
+from pantallas.cuerpo import Cuerpo
 from theme import MARCO, C, Radius, boton, card, etiqueta, mono, pildora, texto, titulo
 from views.shared_ui import plural
 
@@ -55,7 +56,8 @@ def _volumen(sets: list) -> float:
 class Historial:
     def __init__(self, app):
         self.app = app
-        self.modo = "dias"  # dias | ejercicios
+        self.modo = "dias"  # dias | ejercicios | cuerpo
+        self.cuerpo = Cuerpo(app)
         self.abiertos: set[str] = set()
         self.ejercicio: str | None = None  # detalle de un ejercicio
         self.busca = ""
@@ -73,6 +75,11 @@ class Historial:
     def _modo(self, m: str):
         self.modo = m
         self.app.refrescar()
+
+    def ver_cuerpo(self, _=None):
+        """Desde Ajustes: abre Historial por «Mi cuerpo»."""
+        self.modo = "cuerpo"
+        self.app.ir("historial")
 
     def _toggle(self, iso: str):
         if iso in self.abiertos:
@@ -123,7 +130,12 @@ class Historial:
             )
 
         return ft.Row(
-            [pestaña("dias", "POR DÍAS"), pestaña("ejercicios", "POR EJERCICIO")], spacing=8
+            [
+                pestaña("dias", "DÍAS"),
+                pestaña("ejercicios", "EJERCICIOS"),
+                pestaña("cuerpo", "MI CUERPO"),
+            ],
+            spacing=8,
         )
 
     # ── por días ──
@@ -303,43 +315,7 @@ class Historial:
                 size=11,
                 color=C.text_muted,
             )
-        puntos = puntos[-12:]
-        valores = [p["e1rm"] for p in puntos]
-        top, bajo = max(valores), min(valores)
-        suelo = max(0.0, bajo - (top - bajo) * 0.6 - 1)
-        alto = 140
-        barras = []
-        for k, p in enumerate(puntos):
-            h = 12 + (alto - 12) * ((p["e1rm"] - suelo) / max(top - suelo, 0.01))
-            ultimo = k == len(puntos) - 1
-            barras.append(
-                ft.Column(
-                    [
-                        mono(f"{p['e1rm']:.0f}", size=8, color=C.text_muted)
-                        if ultimo or p["e1rm"] == top
-                        else ft.Container(height=10),
-                        ft.Container(
-                            height=h,
-                            bgcolor=C.signal if ultimo else C.accent,
-                            border=ft.border.all(1.5, C.border_strong),
-                            border_radius=ft.border_radius.only(top_left=4, top_right=4),
-                        ),
-                    ],
-                    spacing=2,
-                    alignment=ft.MainAxisAlignment.END,
-                    horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
-                    width=22,
-                )
-            )
-        return ft.Container(
-            content=ft.Row(
-                barras,
-                spacing=6,
-                vertical_alignment=ft.CrossAxisAlignment.END,
-                scroll=ft.ScrollMode.AUTO,
-            ),
-            height=alto + 16,
-        )
+        return barras([p["e1rm"] for p in puntos[-12:]], lambda v: f"{v:.0f}")
 
     def _detalle(self, filas) -> ft.Control:
         clave = self.ejercicio
@@ -443,7 +419,15 @@ class Historial:
                 ],
                 spacing=0,
             ),
+            self._selector(),
         ]
+        if self.modo == "cuerpo":
+            return ft.Column(
+                cabeza + self.cuerpo.piezas() + [ft.Container(height=12)],
+                spacing=10,
+                scroll=ft.ScrollMode.AUTO,
+                expand=True,
+            )
         if not filas:
             return ft.Column(
                 cabeza
@@ -457,7 +441,6 @@ class Historial:
                 ],
                 spacing=12,
             )
-        cuerpo = cabeza + [self._selector()]
-        cuerpo += self._dias(filas) if self.modo == "dias" else self._ejercicios(filas)
-        cuerpo.append(ft.Container(height=12))
-        return ft.Column(cuerpo, spacing=10, scroll=ft.ScrollMode.AUTO, expand=True)
+        piezas = cabeza + (self._dias(filas) if self.modo == "dias" else self._ejercicios(filas))
+        piezas.append(ft.Container(height=12))
+        return ft.Column(piezas, spacing=10, scroll=ft.ScrollMode.AUTO, expand=True)

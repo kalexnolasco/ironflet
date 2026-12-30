@@ -1018,6 +1018,12 @@ class Storage:
             s.commit()
         return {"date": dia.isoformat(), **limpio}
 
+    def delete_measurements(self, on_date: str | date) -> None:
+        """Borra la fila entera de ese día, con las cinco medidas."""
+        with self._Session() as s:
+            s.execute(delete(Medida).where(Medida.fecha == _fecha(on_date)))
+            s.commit()
+
     def get_measurements(self, limit: int = 60) -> list[dict]:
         """Oldest first, same shape and ordering convention as `get_weights`."""
         with self._Session() as s:
@@ -1591,7 +1597,15 @@ class Storage:
 
     def clear_all(self):
         with self._Session() as s:
-            for modelo in (Entreno, NotaSesion, DuracionSesion, Peso, Perfil, Preferencia):
+            for modelo in (
+                Entreno,
+                NotaSesion,
+                DuracionSesion,
+                Peso,
+                Medida,
+                Perfil,
+                Preferencia,
+            ):
                 s.execute(delete(modelo))
             s.commit()
 

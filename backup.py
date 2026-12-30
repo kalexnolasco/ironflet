@@ -34,6 +34,9 @@ Version 5 adds one more section, `session_durations`, of
 v2, v3 or v4 file, which parses to "nothing was timed", which is the truth about
 every session logged before the chronometer was written down at all.
 
+Version 6 adds `measurements`, one row per day with the five tape measurements (`medidas`). The table had existed
+for months without travelling: a restore lost every waist and hip and said nothing.
+
 ## No primary keys travel
 
 Autoincrement ids are a property of *one* database. Copying them into another
@@ -125,6 +128,7 @@ from storage import (
     DuracionSesion,
     Entreno,
     Foto,
+    Medida,
     NotaSesion,
     Perfil,
     Peso,
@@ -152,7 +156,9 @@ from workout_draft import EPHEMERAL_PREF_KEYS
 # a hand-entered fact nothing can recompute, and a v4 build reading a v5 file
 # would import the workouts, drop every duration and report success. There is no
 # clock to re-run afterwards — the session is over.
-BACKUP_VERSION = 5
+#
+# v6 adds `measurements`, same reason again: a waist measured in January cannot be measured later.
+BACKUP_VERSION = 6
 
 APP_NAME = "ironflet"
 # "ironlog" is what the pre-rename builds wrote. Storage.import_all accepts it,
@@ -163,6 +169,7 @@ ACCEPTED_APPS = ("ironflet", "ironlog")
 TABLES = (
     "workouts",
     "weights",
+    "measurements",
     "session_notes",
     "session_durations",
     "photos",
@@ -251,6 +258,7 @@ def export_all(store: Storage) -> dict:
         }
         workouts = list(s.scalars(select(Entreno).order_by(Entreno.id)))
         weights = list(s.scalars(select(Peso).order_by(Peso.fecha)))
+        measurements = list(s.scalars(select(Medida).order_by(Medida.fecha)))
         session_notes = list(s.scalars(select(NotaSesion).order_by(NotaSesion.fecha)))
         session_durations = list(s.scalars(select(DuracionSesion).order_by(DuracionSesion.fecha)))
         photos = list(s.scalars(select(Foto).order_by(Foto.fecha)))
@@ -293,6 +301,14 @@ def export_all(store: Storage) -> dict:
         "weights": [
             {"date": p.fecha.isoformat(), "kg": float(p.kg), "timestamp": p.creado.timestamp()}
             for p in weights
+        ],
+        "measurements": [
+            {
+                "date": m.fecha.isoformat(),
+                **{campo: getattr(m, col) for campo, col in Storage.MEASUREMENTS.items()},
+                "timestamp": m.creado.timestamp(),
+            }
+            for m in measurements
         ],
         # The one table that is nothing but notes. Its own section rather than a
         # field on `workouts`, because a session note belongs to the day and can
@@ -605,6 +621,8 @@ def _parse(data) -> dict:
         "prefs": _parse_prefs(data.get("prefs")),
         "workouts": _parse_workouts(data),
         "weights": _parse_weights(data),
+        # v≤5 documents have no `measurements` key; absent parses to empty.
+        "measurements": _parse_measurements(data),
         # v2 and v3 documents have no `session_notes` key; absent parses to an
         # empty list, exactly like `nutrition` and `routines` below.
         "session_notes": _parse_session_notes(data),
@@ -685,6 +703,26 @@ def _parse_weights(data: Mapping) -> list[dict]:
             }
         )
     return out
+
+
+def _parse_measurements(data: Mapping) -> list[dict]:
+    """The `measurements` section: one row per day, last one wins, empty rows dropped."""
+    by_day: dict[date, dict] = {}
+    for i, m in enumerate(_rows(data, "measurements", "measurements")):
+        where = f"measurements[{i}]"
+        valores = {
+            col: None if m.get(campo) is None else _float(m[campo], f"{where}.{campo}")
+            for campo, col in Storage.MEASUREMENTS.items()
+        }
+        if all(v is None for v in valores.values()):
+            continue
+        day = _day(m.get("date"), f"{where}.date")
+        by_day[day] = {
+            "date": day,
+            "values": valores,
+            "created": _moment(m.get("timestamp"), f"{where}.timestamp"),
+        }
+    return list(by_day.values())
 
 
 def _parse_session_notes(data: Mapping) -> list[dict]:
@@ -1031,6 +1069,7 @@ def _wipe(s) -> None:
         DuracionSesion,
         Foto,
         Peso,
+        Medida,
         Perfil,
     ):
         s.execute(delete(model))
@@ -1245,6 +1284,15 @@ def _write_training(s, parsed: dict, counts: dict, *, wipe: bool) -> None:
         s.add(Peso(fecha=p["date"], kg=p["kg"], creado=p["created"]))
         counts["weights"] += 1
 
+    have_measurements: set[date] = set()
+    if not wipe:
+        have_measurements = set(s.scalars(select(Medida.fecha)))
+    for m in parsed["measurements"]:
+        if m["date"] in have_measurements:
+            continue
+        s.add(Medida(fecha=m["date"], creado=m["created"], **m["values"]))
+        counts["measurements"] += 1
+
     seen_workouts: set[tuple] = set()
     if not wipe:
         seen_workouts = {
@@ -1411,6 +1459,7 @@ def default_filename(when: float | None = None) -> str:
 _HEADLINE = (
     ("workouts", "entreno", "entrenos"),
     ("weights", "pesaje", "pesajes"),
+    ("measurements", "día con medidas", "días con medidas"),
     # Worth a line of its own even though it is a small table: it is one of the
     # two things in the file Alex entered by hand and nothing can regenerate.
     ("session_notes", "nota de sesión", "notas de sesión"),

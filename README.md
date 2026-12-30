@@ -32,7 +32,8 @@ datos viven en tu móvil.**
 3. **Plan** — tu rutina entera, fase a fase: series, descansos, los días y sus
    ejercicios. Entrena cualquier día desde aquí y mira su vídeo en TikTok.
 4. **Historial** — por días o por ejercicio, con tu récord de peso, el 1RM
-   estimado y su gráfica.
+   estimado y su gráfica. En **Mi cuerpo**, tu peso, IMC, estatura y edad, con el
+   historial de peso y las medidas de cintura y cadera. Todo se queda en tu móvil.
 5. **Máquinas** — elige una máquina del gimnasio y mira todos los ejercicios que se
    hacen en ella. Hay 39, con buscador y sin Internet; marca las de tu gimnasio y
    quedan arriba.

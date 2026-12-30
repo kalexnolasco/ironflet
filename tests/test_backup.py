@@ -51,6 +51,7 @@ from storage import (
     NOTE_MAX_LEN,
     DuracionSesion,
     Entreno,
+    Medida,
     NotaSesion,
     Perfil,
     Peso,
@@ -236,6 +237,7 @@ def populate(store: Storage) -> dict:
 
     add_weight(store, DAY, 82.4)
     add_weight(store, DAY - timedelta(days=7), 83.1)
+    store.save_measurement(DAY, waist=88.5, hip=101)
 
     chicken = add_food(store, "chicken", "Chicken breast", servings=(("1 fillet", 150.0),))
     egg = add_food(store, "egg", "Egg", kcal=143.0, servings=(("1 unit", 60.0),))
@@ -290,6 +292,7 @@ def counts_of(store: Storage) -> dict[str, int]:
     models = {
         "workouts": Entreno,
         "weights": Peso,
+        "measurements": Medida,
         "session_notes": NotaSesion,
         "session_durations": DuracionSesion,
         "profile": Perfil,
@@ -343,6 +346,7 @@ def test_counts_report_every_table(store, other):
     assert set(counts) == set(backup.TABLES)
     assert counts["workouts"] == 2
     assert counts["weights"] == 2
+    assert counts["measurements"] == 1
     assert counts["session_notes"] == 1
     assert counts["session_durations"] == 1
     assert counts["profile"] == 1
@@ -362,7 +366,7 @@ def test_summary_line_is_showable(store, other):
     counts = import_all(other, export_all(store))
 
     assert summary_line(counts) == (
-        "2 entrenos, 2 pesajes, 1 nota de sesión, 1 tiempo de sesión, "
+        "2 entrenos, 2 pesajes, 1 día con medidas, 1 nota de sesión, 1 tiempo de sesión, "
         "3 apuntes de comida, 2 alimentos, 1 rutina"
     )
     assert summary_line({}) == "nada"
@@ -377,7 +381,7 @@ def test_export_carries_provenance(store):
     doc = export_all(store)
 
     assert doc["app"] == "ironflet"
-    assert doc["version"] == BACKUP_VERSION == 5
+    assert doc["version"] == BACKUP_VERSION == 6
     assert doc["engine"] == "sqlite"
     assert doc["exported_at"] > 0
     assert doc["exported_at_iso"].startswith("20")
@@ -1172,3 +1176,21 @@ def test_the_v2_exporter_still_ignores_durations(store):
 
     assert "session_durations" not in doc
     assert doc["version"] == 2
+
+
+def test_a_v5_file_without_measurements_still_restores(store, other):
+    """Las copias de la 1.6 y anteriores no traen medidas: entran igual, sin ellas."""
+    populate(store)
+    doc = export_all(store)
+    del doc["measurements"]
+    doc["version"] = 5
+    counts = import_all(other, doc)
+    assert counts["weights"] == 2 and counts["measurements"] == 0
+    assert other.get_measurements() == []
+
+
+def test_merging_keeps_the_measurement_already_here(store, other):
+    populate(store)
+    other.save_measurement(DAY, waist=90)
+    import_all(other, export_all(store), wipe=False)
+    assert [m["waist"] for m in other.get_measurements()] == [90.0]

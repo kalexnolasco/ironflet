@@ -46,6 +46,7 @@ make apk      # rm -rf build && flet build apk (las tres ABI)
 | La sesión de entreno (cada ✓ guarda) | `sesion.py` | `ironflet-datos` |
 | Discos por lado y calentamiento | `barra.py` (la cuenta, en `gym_tools.py`) | `ironflet-datos` |
 | Sustitutos de un ejercicio | `substitutions.py`, `sesion.sustituir` | `ironflet-datos` |
+| Mi cuerpo: peso, IMC, estatura, edad | `cuerpo.py` (las cuentas), `pantallas/cuerpo.py` | `ironflet-pantallas` |
 | Máquinas y los ejercicios de cada una | `maquinas.py` (la lista), `pantallas/maquinas.py` | `ironflet-pantallas` |
 | Base, historial, copias | `storage.py`, `backup.py`, `analytics.py` | `ironflet-datos` |
 | Rutinas, ejercicios, técnica, clips, vídeos | `data.py`, `catalogo.py`, `nombres_es.py`, `tecnica.py`, `movimiento.py`, `videos_tiktok.py` | `ironflet-rutinas` |

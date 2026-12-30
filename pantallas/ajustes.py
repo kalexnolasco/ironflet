@@ -13,6 +13,7 @@ import nombres_es
 import sesion as S
 from data import active_routine, ofrecidas
 from pantallas.comun import aviso, confirmar
+from pantallas.cuerpo import resumen
 from theme import MARCO, THEME_PREF, C, Radius, boton, card, etiqueta, mono, texto, titulo
 from videos_tiktok import TIKTOK_HANDLE, TIKTOK_URL
 from views.shared_ui import dialog_width
@@ -294,6 +295,16 @@ class Ajustes:
                         spacing=4,
                         tight=True,
                     )
+                ),
+                etiqueta("Tu cuerpo"),
+                card(
+                    self._fila(
+                        ft.Icons.MONITOR_WEIGHT_OUTLINED,
+                        "Peso, IMC, estatura y edad",
+                        resumen(self.app.store),
+                        self.app.pantallas["historial"].ver_cuerpo,
+                    ),
+                    padding=ft.padding.symmetric(horizontal=14, vertical=4),
                 ),
                 etiqueta("Aspecto"),
                 ft.Row(

@@ -96,7 +96,7 @@ def test_cada_dia_de_cada_fase_se_puede_entrenar(app, rid):
 
 
 def test_la_app_vieja_no_asoma(app):
-    """Nada de comida, peso, cintura, fotos ni coach: solo entrenar."""
+    """Nada de comida, fotos ni coach. El peso sí volvió (1.7), pero solo en «Mi cuerpo»."""
     vistos = []
     for nombre in ("hoy", "plan", "maquinas", "historial", "ajustes"):
         app.ir(nombre)

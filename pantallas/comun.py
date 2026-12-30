@@ -133,3 +133,40 @@ def vacio(icono: str, titulo_txt: str, cuerpo: str, accion: ft.Control | None = 
 
 def separador() -> ft.Control:
     return ft.Container(height=1, bgcolor=C.border)
+
+
+def barras(valores: list[float], fmt: Callable[[float], str], alto: int = 140) -> ft.Control:
+    """Una barra por valor, la última en amarillo. Pone la cifra en la última, la más alta y la más baja."""
+    top, bajo = max(valores), min(valores)
+    suelo = max(0.0, bajo - (top - bajo) * 0.6 - 1)
+    columnas = []
+    for k, v in enumerate(valores):
+        ultimo = k == len(valores) - 1
+        columnas.append(
+            ft.Column(
+                [
+                    mono(fmt(v), size=8, color=C.text_muted, no_wrap=True)
+                    if ultimo or v in (top, bajo)
+                    else ft.Container(height=10),
+                    ft.Container(
+                        height=12 + (alto - 12) * ((v - suelo) / max(top - suelo, 0.01)),
+                        bgcolor=C.signal if ultimo else C.accent,
+                        border=ft.border.all(1.5, C.border_strong),
+                        border_radius=ft.border_radius.only(top_left=4, top_right=4),
+                    ),
+                ],
+                spacing=2,
+                alignment=ft.MainAxisAlignment.END,
+                horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
+                width=24,
+            )
+        )
+    return ft.Container(
+        content=ft.Row(
+            columnas,
+            spacing=5,
+            vertical_alignment=ft.CrossAxisAlignment.END,
+            scroll=ft.ScrollMode.AUTO,
+        ),
+        height=alto + 16,
+    )
