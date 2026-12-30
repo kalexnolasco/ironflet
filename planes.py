@@ -700,12 +700,156 @@ SAIYAJIN = Routine(
 )
 
 
+# ── 8. Guerrera ──────────────────────────────────────────────────────────
+# Para quien empieza y quiere caña: tres semanas de cuerpo entero para aprender y luego cuatro días, dos de glúteo y
+# pierna y dos de espalda y hombro (lo que dibuja la silueta). La dureza llega con la carga, no con la primera semana.
+
+GUERRERA_FASES = [
+    _fase(
+        1,
+        "1-3",
+        "Despierta",
+        "3 días: aprende y coge el hábito",
+        "2-3×10-12",
+        "1'30\" entre series",
+        "Tres días, uno sí y uno no. Acaba cada serie sabiendo que podrías hacer 2 o 3 más. Al terminar, 15' de cinta con cuesta, andando.",
+    ),
+    _fase(
+        2,
+        "4-7",
+        "Enciende",
+        "4 días: más series, más peso",
+        "3-4×8-15",
+        "2' los dos primeros / 1' el resto",
+        "Deja 1 o 2 repeticiones en reserva. Cuando llegues arriba en todas las series, sube el peso. Tras el torso, 20' de cinta con cuesta. Cada día, 8.000 pasos.",
+    ),
+    _fase(
+        3,
+        "8",
+        "Descarga",
+        "Recupera para lo que viene",
+        "2×8-15",
+        "1'30\" entre series",
+        "Mismos pesos y solo 2 series por ejercicio. Mide cintura y cadera, y hazte una foto.",
+    ),
+    _fase(
+        4,
+        "9-12",
+        "Revienta",
+        "Pesado y con intervalos",
+        "4×6-10 / 3×10-15",
+        "2'-3' los dos primeros / 1' el resto",
+        'Deja 1 repetición en reserva; en los dos últimos ejercicios, ve al límite sin perder la técnica. Tras el torso, 10\' de intervalos en bici: 20" fuerte y 40" suave. Cada día, 10.000 pasos.',
+    ),
+]
+_W_1 = TrainingDay(
+    "Cuerpo entero 1",
+    [
+        "Leg Press [3×10-12]",
+        "Front Lat Pulldown [3×10-12]",
+        "Hip Thrust [3×10-12]",
+        "Flat Machine Press [2×10-12]",
+        "Seated Leg Curl [2×10-12]",
+        "Plank [3×20-40]",
+    ],
+)
+_W_2 = TrainingDay(
+    "Cuerpo entero 2",
+    [
+        "Romanian Deadlift [3×10-12]",
+        "Machine Row [3×10-12]",
+        "Leg Extensions [2×12-15]",
+        "Seated DB Press [2×10-12]",
+        "Hyperextensions [2×10-12]",
+        "Floor Crunch [3×12-15]",
+    ],
+)
+_W_3 = TrainingDay(
+    "Cuerpo entero 3",
+    [
+        "Hip Thrust [3×10-12]",
+        "Seated Cable Row [3×10-12]",
+        "Leg Press [3×10-12]",
+        "DB Lunges [2×8-10]",
+        "Machine Lateral Raises [2×12-15]",
+        "Plank [3×20-40]",
+    ],
+)
+_W_GLUTEO_A = TrainingDay(
+    "Glúteo y pierna A",
+    [
+        "Hip Thrust [4×8-12]",
+        "Leg Press [3×10-12]",
+        "DB Lunges [3×10-12]",
+        "Seated Leg Curl [3×10-15]",
+        "Standing Calf Raise [3×12-15]",
+        "Cable Crunch [3×12-15]",
+    ],
+)
+_W_TORSO_A = TrainingDay(
+    "Espalda y hombro A",
+    [
+        "Front Lat Pulldown [4×8-12]",
+        "Incline DB Press [3×8-12]",
+        "Seated Cable Row [3×10-12]",
+        "Lateral Raises [4×12-20]",
+        "Rope Pushdown [2×12-15]",
+        "Plank [3×30-60]",
+    ],
+)
+_W_GLUTEO_B = TrainingDay(
+    "Glúteo y pierna B",
+    [
+        "Squat [4×8-12]",
+        "Romanian Deadlift [4×8-12]",
+        "Hip Thrust [3×12-15]",
+        "Leg Extensions [3×12-15]",
+        "Hyperextensions [3×12-15]",
+        "Leg Raises [3×10-15]",
+    ],
+)
+_W_TORSO_B = TrainingDay(
+    "Espalda y hombro B",
+    [
+        "Machine Row [3×10-12]",
+        "Seated DB Press [3×8-12]",
+        "V-Grip Lat Pulldown [3×10-12]",
+        "Cable Lateral Raises [3×12-20]",
+        "Face Pull [3×12-20]",
+        "DB Curl [2×12-15]",
+    ],
+)
+_W_BASE = [_W_GLUTEO_A, _W_TORSO_A, _W_GLUTEO_B, _W_TORSO_B]
+GUERRERA = Routine(
+    id="if-guerrera",
+    name="Guerrera",
+    description="Empezar fuerte · 3 días y luego 4 · 12 semanas · glúteo, pierna y espalda",
+    phases=GUERRERA_FASES,
+    days_by_phase={
+        1: [_W_1, _W_2, _W_3],
+        2: _W_BASE,
+        3: _dias(_W_BASE, lambda x: re.sub(r"\[\d+×", "[2×", x)),
+        4: _dias(_W_BASE, lambda x: x.replace("[4×8-12]", "[4×6-10]")),
+    },
+)
+
+
 #: Los planes de IronFlet, del más sencillo al más exigente.
-PLANES: list[Routine] = [DESDE_CERO, INTERMEDIO, AVANZADO, SAIYAJIN, FUERZA, DEFINIR, EXPRES]
+PLANES: list[Routine] = [
+    DESDE_CERO,
+    GUERRERA,
+    INTERMEDIO,
+    AVANZADO,
+    SAIYAJIN,
+    FUERZA,
+    DEFINIR,
+    EXPRES,
+]
 
 #: Días de gimnasio a la semana (Empezar desde cero alterna sus dos días A y B en tres sesiones).
 DIAS_SEMANA: dict[str, int] = {
     "if-desde-cero": 3,
+    "if-guerrera": 4,
     "if-intermedio": 4,
     "if-avanzado": 5,
     "if-super-saiyajin": 5,
@@ -717,6 +861,7 @@ DIAS_SEMANA: dict[str, int] = {
 #: Para quién es cada plan, en la web y en la app.
 PARA_QUIEN: dict[str, str] = {
     "if-desde-cero": "Nunca has entrenado con pesas, o hace años. Aprendes los movimientos con máquinas y llegas a los básicos con barra.",
+    "if-guerrera": "Empiezas ahora, quieres perder grasa y ganar glúteo, pierna y espalda, y no te asusta sudar. Tres semanas para aprender, y después cuatro días de verdad.",
     "if-intermedio": "Llevas uno a tres años y ya no avanzas con la rutina de siempre. Cuatro días y bloques que cambian el estímulo.",
     "if-avanzado": "Tienes la técnica y tu cuerpo se sabe tus rutinas. Cinco días, cada músculo dos veces y con ejercicios distintos.",
     "if-super-saiyajin": "Ya entrenas, estás en forma y quieres un cambio que se note. Más hombro, espalda y pecho alto, con su guía de comida.",

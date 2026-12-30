@@ -36,7 +36,7 @@ datos viven en tu móvil.**
 5. **Máquinas** — elige una máquina del gimnasio y mira todos los ejercicios que se
    hacen en ella. Hay 39, con buscador y sin Internet; marca las de tu gimnasio y
    quedan arriba.
-6. **Ajustes** — siete planes nuestros, uno por perfil (más abajo), modo
+6. **Ajustes** — ocho planes nuestros, uno por perfil (más abajo), modo
    claro u oscuro, y copia de seguridad para pasar tus datos a otro móvil.
 
 ## Instalar
@@ -46,7 +46,7 @@ desde el móvil y ábrelo (Android te pedirá permitir instalar desde el navegad
 
 ## La web y los planes
 
-[gym.kalexnolasco.com](https://gym.kalexnolasco.com) enseña los siete planes de IronFlet (`planes.py`), uno por
+[gym.kalexnolasco.com](https://gym.kalexnolasco.com) enseña los ocho planes de IronFlet (`planes.py`), uno por
 perfil: empezar desde cero, ganar músculo (intermedio y avanzado), Super Saiyajin, fuerza, perder grasa sin
 perder músculo y poco tiempo. Son nuestros, con sus tablas completas, y la app los lleva delante del resto de rutinas. `web/generar.py`
 hace la web con los mismos datos (`python3 web/generar.py` la deja en `web/_site/`) y el flujo `Web` la publica en

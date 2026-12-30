@@ -176,7 +176,7 @@ def portada() -> str:
   <div>
   <p class="antetitulo">Planes de gimnasio abiertos</p>
   <h1>Elige tu plan.<br><span class="verde">Apunta cada serie.</span></h1>
-  <p class="entrada">Siete planes nuestros, uno para cada momento: empezar, ganar músculo, fuerza, perder grasa o
+  <p class="entrada">Ocho planes nuestros, uno para cada momento: empezar, ganar músculo, fuerza, perder grasa o
   entrenar con poco tiempo. Con sus tablas completas y gratis, y la app IronFlet para seguirlos en el gimnasio.</p>
   <p class="acciones"><a class="boton" href="#planes">Ver los planes</a><a class="boton claro" href="{RELEASES}">Descargar la app (Android)</a></p>
   </div>
@@ -195,7 +195,7 @@ def portada() -> str:
 </section>
 
 <section class="comparar">
-  <h2>Los siete, de un vistazo</h2>
+  <h2>Los ocho, de un vistazo</h2>
   <div class="tabla"><table><thead><tr><th>Plan</th><th>Días</th><th>Semanas</th><th>Fases</th><th>Para quién</th></tr></thead><tbody>{filas}</tbody></table></div>
 </section>
 
@@ -250,7 +250,7 @@ def generar(destino: Path) -> None:
     (destino / "index.html").write_text(
         pagina(
             "IronFlet · planes de gimnasio",
-            "Siete planes de gimnasio gratis, uno por perfil, con sus tablas completas, y la app para seguirlos.",
+            "Ocho planes de gimnasio gratis, uno por perfil, con sus tablas completas, y la app para seguirlos.",
             portada(),
             "",
             "/",

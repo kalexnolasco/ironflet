@@ -82,3 +82,14 @@ def test_super_saiyajin_va_a_tope_desde_la_semana_1():
         for f in r.phases
     ]
     assert series == [93, 56, 93, 56]
+
+
+def test_guerrera_ensena_tres_dias_y_despues_aprieta():
+    r = planes.GUERRERA
+    assert [f.weeks for f in r.phases] == ["1-3", "4-7", "8", "9-12"]
+    assert [len(r.days_for_phase(f.id)) for f in r.phases] == [3, 4, 4, 4]
+    series = [
+        sum(parse_scheme(x, f.scheme).sets for d in r.days_for_phase(f.id) for x in d.exercises)
+        for f in r.phases
+    ]
+    assert series == [47, 75, 48, 75]

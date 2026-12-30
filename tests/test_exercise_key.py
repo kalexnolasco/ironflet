@@ -52,8 +52,10 @@ BOT = RAIZ.parent / "agente" / "entrenador" / "entrenos.py"
 # con los nombres de siempre (una sentadilla de cualquier plan cae en el mismo historial); los tres nuevos,
 # `Close-Grip Bench Press`, `Flat Machine Press` y `Machine Row`, ya estaban en el catálogo y en EXERCISE_IMAGE.
 # 2026-12-17: el plan Super Saiyajin sube CADENAS de 358 a 382 y deja CLAVES igual: ningún nombre nuevo.
-CADENAS_ESPERADAS = 382
-CLAVES_ESPERADAS = 103
+# 2026-12-30: el plan Guerrera sube CADENAS de 382 a 409 y CLAVES de 103 a 106: `Hyperextensions`, `Leg Raises` y
+# `V-Grip Lat Pulldown`, que ya estaban en el catálogo, con su técnica y su dibujo.
+CADENAS_ESPERADAS = 409
+CLAVES_ESPERADAS = 106
 
 
 def cadenas_de_ejercicio() -> set[str]:
