@@ -6,6 +6,10 @@ usa [SemVer](https://semver.org/).
 
 ## [Sin publicar]
 
+## [1.5.0] — 2026-12-30
+
+**Elige la máquina y mira qué ejercicios se hacen en ella.**
+
 ### Añadido
 
 - **Máquinas**, una pestaña nueva. Elige una de las 39 máquinas y mira todos los ejercicios que se hacen en ella. Con
