@@ -6,6 +6,10 @@ usa [SemVer](https://semver.org/).
 
 ## [Sin publicar]
 
+## [1.6.0] — 2026-12-30
+
+**Un plan nuevo: Guerrera.**
+
 ### Añadido
 
 - **Guerrera**, un plan nuevo de 12 semanas para empezar fuerte: tres semanas de cuerpo entero y luego cuatro días, con
