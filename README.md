@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![Versión](https://img.shields.io/badge/versión-1.0.0-0b7a3e?style=for-the-badge)
+![Versión](https://img.shields.io/badge/versión-1.7.0-0b7a3e?style=for-the-badge)
 ![Android](https://img.shields.io/badge/Android-APK-0b0f0c?style=for-the-badge&logo=android&logoColor=white)
 ![Gratis](https://img.shields.io/badge/gratis-sin%20anuncios-f7c948?style=for-the-badge)
 ![Idioma](https://img.shields.io/badge/interfaz-español-0b7a3e?style=for-the-badge)
